@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DzakkSystem V7</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+/* ═══════════════════════════════════════════════
+   DZAKKSYSTEM V7  ·  BLUE · BLACK · WHITE
+═══════════════════════════════════════════════ */
+:root {
+  --blue:  #2563eb;
+  --blt:   #3b82f6;
+  --ice:   #bfdbfe;
+  --white: #e8f4ff;
+  --green: #10b981;
+  --gold:  #f59e0b;
+
+  --bg:    #02060f;
+  --card:  rgba(5,14,34,.95);
+  --card2: rgba(3,8,22,.98);
+
+  --bdr:   rgba(255,255,255,.055);
+  --bbl:   rgba(59,130,246,.18);
+
+  --txt:   #e8f4ff;
+  --dim:   #0b1e36;
+  --sub:   #496486;
+  --mu2:   #7a9fbe;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  min-height:100vh;
+  font-family:'Inter',sans-serif;
+  color:var(--txt);
+  background:var(--bg);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* AMBIENT */
+.amb {
+  position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(37,99,235,.14) 0%, transparent 100%),
+    radial-gradient(ellipse 50% 40% at 5%   62%,  rgba(29,78,216,.06)  0%, transparent 100%),
+    radial-gradient(ellipse 40% 35% at 95%  80%,  rgba(59,130,246,.05) 0%, transparent 100%);
+}
+.amb::after {
+  content:''; position:absolute; inset:0;
+  background-image:radial-gradient(rgba(37,99,235,.07) 1px, transparent 1px);
+  background-size:22px 22px;
+  mask-image:linear-gradient(to bottom, #000 0%, transparent 65%);
+}
+
+/* WRAP */
+.wrap {
+  position:relative; z-index:1;
+  width:100%; max-width:480px; min-height:100vh;
+  margin:0 auto;
+  background:linear-gradient(180deg, rgba(4,11,26,.96) 0%, rgba(2,5,14,.99) 100%);
+  border-left:1px solid var(--bdr);
+  border-right:1px solid var(--bdr);
+  box-shadow:0 0 140px rgba(0,0,0,.9), 0 0 80px rgba(37,99,235,.04);
+}
+
+/* ── TOPBAR ── */
+.topbar {
+  position:absolute; top:12px; left:12px; right:12px; z-index:30;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:9px 16px;
+  background:rgba(3,8,22,.82);
+  backdrop-filter:blur(24px);
+  border:1px solid rgba(59,130,246,.11);
+  border-radius:14px;
+  box-shadow:0 8px 32px rgba(0,0,0,.28), inset 0 1px rgba(255,255,255,.04);
+}
+.tb-left { display:flex; align-items:center; gap:9px; }
+.sdot {
+  width:6px; height:6px; border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 8px var(--green), 0 0 22px rgba(16,185,129,.25);
+  animation:blink 2.6s ease-in-out infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.25} }
+.tb-left span { font-size:8px; letter-spacing:2.2px; color:#1a3050; text-transform:uppercase; }
+.tb-ver {
+  font-family:'Rajdhani',sans-serif;
+  font-size:11px; font-weight:700; letter-spacing:2px;
+  color:rgba(59,130,246,.68);
+}
+
+/* ── HERO — rounded bottom ── */
+.hero-outer {
+  position:relative; height:300px;
+  border-radius:0 0 44px 44px;
+  overflow:hidden;
+  box-shadow:0 20px 70px rgba(0,0,0,.5), 0 8px 30px rgba(37,99,235,.07);
+}
+.hero-outer video {
+  width:100%; height:100%; object-fit:cover;
+  opacity:.48; filter:saturate(.88) brightness(.92);
+}
+.hero-outer::before {
+  content:''; position:absolute; inset:0; z-index:1;
+  background:
+    linear-gradient(to bottom,
+      rgba(4,11,26,.22) 0%,
+      rgba(8,22,54,.1) 45%,
+      rgba(4,11,26,.98) 100%
+    ),
+    radial-gradient(ellipse 90% 48% at 50% 130%, rgba(3,8,20,.95) 35%, transparent 100%);
+}
+.hero-outer::after {
+  content:''; position:absolute; inset:0; z-index:2; pointer-events:none;
+  background:repeating-linear-gradient(0deg, rgba(0,0,0,.07) 0, rgba(0,0,0,.07) 1px, transparent 1px, transparent 5px);
+}
+.hero-glow {
+  position:absolute; bottom:-45px; left:50%; transform:translateX(-50%);
+  width:230px; height:110px; z-index:0;
+  background:radial-gradient(ellipse, rgba(37,99,235,.18), transparent 70%);
+  filter:blur(22px); pointer-events:none;
+}
+.hero-badge {
+  position:absolute; bottom:24px; left:18px; z-index:5;
+  display:inline-flex; align-items:center; gap:8px;
+  padding:7px 14px 7px 10px;
+  background:rgba(37,99,235,.08);
+  border:1px solid rgba(59,130,246,.2);
+  border-radius:9px;
+  font-size:7.5px; letter-spacing:1.8px;
+  color:rgba(147,197,253,.72);
+  backdrop-filter:blur(12px);
+}
+.hero-badge i { color:var(--blt); font-size:10px; }
+
+/* ── BRAND ── */
+.brand { padding:28px 22px 14px; text-align:center; }
+.brand h1 {
+  font-family:'Rajdhani',sans-serif;
+  font-size:48px; font-weight:700; letter-spacing:4px; line-height:.9;
+  background:linear-gradient(145deg, #f0f8ff 0%, #93c5fd 50%, #60a5fa 100%);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 28px rgba(37,99,235,.22));
+}
+.brand-orn { display:flex; align-items:center; justify-content:center; gap:12px; margin:16px auto 11px; }
+.b-line { width:40px; height:1px; background:linear-gradient(90deg, transparent, rgba(59,130,246,.36)); }
+.b-line:last-child { background:linear-gradient(270deg, transparent, rgba(59,130,246,.36)); }
+.b-gem {
+  width:6px; height:6px; background:var(--blt); transform:rotate(45deg);
+  box-shadow:0 0 12px var(--blt), 0 0 24px rgba(37,99,235,.3);
+}
+.brand-sub { font-size:8.5px; letter-spacing:3px; color:var(--dim); text-transform:uppercase; }
+
+/* ── ABOUT ── */
+.about {
+  margin:22px 18px; padding:20px 18px 20px 20px;
+  position:relative; border:1px solid var(--bbl);
+  border-radius:22px;
+  background:linear-gradient(135deg, rgba(8,20,50,.95), rgba(4,10,28,.98));
+  overflow:hidden;
+}
+.about::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:1px;
+  background:linear-gradient(90deg, transparent, rgba(59,130,246,.45), rgba(37,99,235,.22), transparent);
+}
+.about::after {
+  content:''; position:absolute; top:-20px; right:-20px;
+  width:100px; height:100px;
+  background:radial-gradient(circle, rgba(37,99,235,.1), transparent 70%);
+  pointer-events:none;
+}
+.about-head { display:flex; align-items:center; gap:12px; margin-bottom:14px; }
+.about-ico {
+  width:40px; height:40px; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  border-radius:13px; font-size:17px;
+  background:linear-gradient(135deg, rgba(37,99,235,.18), rgba(29,78,216,.1));
+  border:1px solid rgba(37,99,235,.22); color:#93c5fd;
+  box-shadow:0 0 24px rgba(37,99,235,.12);
+}
+.about-ttl { font-family:'Rajdhani',sans-serif; font-size:19px; font-weight:700; color:var(--txt); }
+.about p { font-size:12px; line-height:1.9; color:var(--mu2); }
+.about p b { color:#93c5fd; font-weight:600; }
+
+/* ── STATS ── */
+.stats { display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin:0 18px; }
+.stat {
+  padding:18px 8px 16px; text-align:center;
+  border:1px solid rgba(37,99,235,.1); border-radius:18px;
+  background:linear-gradient(145deg, rgba(6,16,40,.92), rgba(3,8,24,.97));
+  position:relative; overflow:hidden;
+  transition:transform .22s, border-color .22s;
+}
+.stat::after {
+  content:''; position:absolute; top:0; left:50%; transform:translateX(-50%);
+  width:55%; height:1px;
+  background:linear-gradient(90deg, transparent, rgba(59,130,246,.38), transparent);
+}
+.stat:hover { transform:translateY(-3px); border-color:rgba(37,99,235,.28); }
+.stat-ring {
+  width:40px; height:40px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  margin:0 auto 11px;
+  background:linear-gradient(135deg, rgba(37,99,235,.18), rgba(59,130,246,.08));
+  border:1px solid rgba(37,99,235,.2);
+  font-size:15px; color:#93c5fd;
+  box-shadow:0 0 20px rgba(37,99,235,.12);
+}
+.stat-v { font-family:'Rajdhani',sans-serif; font-size:13px; font-weight:700; display:block; color:var(--txt); }
+.stat-l { display:block; margin-top:3px; font-size:7px; letter-spacing:.9px; color:var(--dim); text-transform:uppercase; }
+
+/* ── SECTION HEADER ── */
+.sh { display:flex; align-items:center; gap:11px; margin:28px 18px 14px; }
+.sh-pip {
+  width:3px; height:16px; border-radius:3px; flex-shrink:0;
+  background:linear-gradient(to bottom, var(--blt), var(--ice));
+  box-shadow:0 0 14px rgba(37,99,235,.45);
+}
+.sh-text { font-family:'Rajdhani',sans-serif; font-size:13px; font-weight:700; letter-spacing:1.5px; color:var(--mu2); }
+.sh-rule { flex:1; height:1px; background:linear-gradient(90deg, rgba(37,99,235,.2), transparent); }
+
+/* ── LOGIN BUTTON (normal) ── */
+.btns { display:flex; flex-direction:column; gap:11px; padding:0 18px; }
+.btn {
+  display:flex; align-items:center; gap:14px;
+  padding:14px 16px; min-height:70px;
+  text-decoration:none; color:var(--txt);
+  border:1px solid var(--bdr); border-radius:20px;
+  background:linear-gradient(140deg, rgba(8,20,48,.92), rgba(4,10,24,.97));
+  position:relative; overflow:hidden;
+  transition:transform .22s, border-color .22s, box-shadow .22s;
+}
+.btn::after {
+  content:''; position:absolute; top:0; left:0; right:0; height:1px;
+  background:linear-gradient(90deg, transparent, rgba(255,255,255,.05), transparent);
+  opacity:0; transition:opacity .3s;
+}
+.btn:hover::after { opacity:1; }
+.btn:hover { transform:translateY(-2px); }
+.btn:active { transform:scale(.99); }
+.btn-ico {
+  width:48px; height:48px; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  border-radius:15px; font-size:20px; border:1px solid transparent;
+}
+.btn-body { flex:1; min-width:0; }
+.btn-nm { display:block; font-size:13.5px; font-weight:600; }
+.btn-ds { display:block; margin-top:4px; font-size:9px; color:var(--sub); }
+.btn-arr { font-size:10px; color:var(--sub); transition:transform .2s, color .2s; flex-shrink:0; }
+.btn:hover .btn-arr { transform:translateX(3px); color:var(--mu2); }
+
+.btn-login { border-color:var(--bbl); background:linear-gradient(140deg, rgba(12,28,70,.9), rgba(5,13,36,.97)); }
+.btn-login .btn-ico {
+  background:linear-gradient(135deg, rgba(37,99,235,.22), rgba(29,78,216,.1));
+  border-color:rgba(37,99,235,.26); color:#93c5fd;
+  box-shadow:0 0 24px rgba(37,99,235,.14);
+}
+.btn-login:hover { border-color:rgba(37,99,235,.4); box-shadow:0 12px 36px rgba(37,99,235,.12); }
+
+/* ═══════════════════════════════════════════
+   ORBIT — social media buttons rotating
+   around a center circle image
+═══════════════════════════════════════════ */
+.orbit-wrap { padding:0 18px; display:flex; justify-content:center; }
+
+.orbit-outer {
+  position:relative;
+  width:280px; height:280px;
+}
+
+/* Dashed orbit ring */
+.orbit-ring {
+  position:absolute; top:50%; left:50%;
+  width:222px; height:222px;
+  margin:-111px 0 0 -111px;
+  border-radius:50%;
+  border:1px dashed rgba(59,130,246,.18);
+  pointer-events:none;
+}
+
+/* Sweeping glow arc on the ring */
+.orbit-ring::before {
+  content:''; position:absolute; inset:-1px; border-radius:50%;
+  background:conic-gradient(
+    from 0deg,
+    rgba(37,99,235,.55) 0deg,
+    rgba(96,165,250,.18) 60deg,
+    transparent 130deg,
+    transparent 290deg,
+    rgba(37,99,235,.28) 360deg
+  );
+  -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - 2px), #000 100%);
+  mask:radial-gradient(farthest-side, transparent calc(100% - 2px), #000 100%);
+  animation:arcGlow 9s linear infinite;
+}
+@keyframes arcGlow { to { transform:rotate(360deg); } }
+
+/* Inner ring close around center image */
+.orbit-inner-ring {
+  position:absolute; top:50%; left:50%;
+  width:114px; height:114px; margin:-57px 0 0 -57px;
+  border-radius:50%;
+  border:1px solid rgba(59,130,246,.14);
+  pointer-events:none;
+}
+
+/* ── ROTATING TRACK ── */
+.orbit-track {
+  position:absolute; inset:0;
+  animation:orbitSpin 16s linear infinite;
+}
+@keyframes orbitSpin { to { transform:rotate(360deg); } }
+
+/*
+  Items positioned by translating from center (50%,50%).
+  Radius = 111px. 3 items equally at 0°(top), 120°(BR), 240°(BL).
+
+  Offset math: x = r*sin(θ),  y = -r*cos(θ)
+    θ=0°:    x=0,     y=-111  →  translate(-27px, -138px) [centering: -27 = -54/2]
+    θ=120°:  x=96.1,  y=55.5  →  translate(69px, 28.5px)   ≈ translate(69px, 29px)
+    θ=240°:  x=-96.1, y=55.5  →  translate(-123px, 29px)
+*/
+.oi-wrap { position:absolute; top:50%; left:50%; }
+.oi-1 { transform:translate(-27px, -138px); } /* top */
+.oi-2 { transform:translate(69px,   29px);  } /* bottom-right */
+.oi-3 { transform:translate(-123px, 29px);  } /* bottom-left */
+
+/* Button content — counter-rotates to stay upright */
+.oi-btn {
+  display:flex; flex-direction:column; align-items:center; gap:6px;
+  text-decoration:none;
+  animation:counterSpin 16s linear infinite;
+  transform-origin:27px 27px; /* pivot = center of the 54px circle */
+}
+@keyframes counterSpin { to { transform:rotate(-360deg); } }
+
+.oi-circle {
+  width:54px; height:54px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:23px; color:#fff;
+  backdrop-filter:blur(10px);
+  box-shadow:0 4px 22px rgba(0,0,0,.32);
+  transition:filter .22s, transform .22s;
+}
+.oi-btn:hover .oi-circle { filter:brightness(1.18); transform:scale(1.08); }
+
+.oi-lbl { font-size:7.5px; color:var(--mu2); white-space:nowrap; letter-spacing:.3px; line-height:1; }
+
+/* Platform colors */
+.wa-c { background:rgba(37,211,102,.14); border:1.5px solid rgba(37,211,102,.28); color:#25d366; }
+.tt-c { background:linear-gradient(135deg, rgba(105,201,208,.12), rgba(238,29,82,.09)); border:1.5px solid rgba(105,201,208,.24); }
+.yt-c { background:rgba(255,51,68,.12); border:1.5px solid rgba(255,51,68,.27); color:#ff4455; }
+
+/* ── CENTER IMAGE ── */
+.orbit-center {
+  position:absolute; top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  width:96px; height:96px; border-radius:50%;
+  overflow:hidden;
+  border:2.5px solid rgba(37,99,235,.38);
+  box-shadow:
+    0 0 0 5px rgba(37,99,235,.06),
+    0 0 30px rgba(37,99,235,.22),
+    0 0 60px rgba(37,99,235,.08);
+  background:rgba(4,12,30,.9);
+  z-index:5;
+}
+.orbit-center img { width:100%; height:100%; object-fit:cover; display:block; }
+
+/* ── NOTICE ── */
+.notice {
+  margin:24px 18px; padding:16px 16px 16px 20px;
+  display:flex; gap:13px; align-items:flex-start;
+  border:1px solid rgba(245,158,11,.1); border-radius:18px;
+  background:linear-gradient(135deg, rgba(20,12,3,.97), rgba(12,7,2,.99));
+  position:relative; overflow:hidden;
+}
+.notice::before {
+  content:''; position:absolute; top:0; left:0;
+  width:3px; height:100%;
+  background:linear-gradient(to bottom, var(--gold), rgba(245,158,11,.16));
+  border-radius:18px 0 0 18px;
+}
+.notice::after {
+  content:''; position:absolute; top:0; right:0;
+  width:60px; height:60px;
+  background:radial-gradient(circle at 100% 0%, rgba(245,158,11,.07), transparent 70%);
+}
+.notice-ic {
+  color:var(--gold); font-size:14px; margin-top:2px; flex-shrink:0;
+  filter:drop-shadow(0 0 8px rgba(245,158,11,.4));
+}
+.notice p { font-size:10.5px; line-height:1.82; color:#5a4e2e; }
+.notice p b { color:#8a7242; font-weight:600; }
+
+/* ── FOOTER ── */
+footer {
+  margin-top:30px; padding:22px 22px 40px;
+  text-align:center;
+  border-top:1px solid rgba(255,255,255,.032);
+}
+.ft-logo {
+  font-family:'Rajdhani',sans-serif;
+  font-size:15px; font-weight:700; letter-spacing:3px;
+  background:linear-gradient(90deg, #162840, #2d4a6e);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  margin-bottom:5px;
+}
+.ft-tag { font-size:9px; color:var(--dim); letter-spacing:1px; }
+.ft-copy { margin-top:10px; font-size:8px; color:#0c1e34; letter-spacing:.5px; }
+
+/* ── ANIMATIONS ── */
+.up { opacity:0; animation:fu .5s ease forwards; }
+@keyframes fu { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
+@media(prefers-reduced-motion:reduce) {
+  .up{animation:none;opacity:1} .sdot{animation:none}
+  .orbit-track,.oi-btn,.orbit-ring::before{animation:none}
+}
+@media(max-width:380px) {
+  .hero-outer{height:260px;border-radius:0 0 32px 32px}
+  .brand h1{font-size:40px}
+  .orbit-outer{width:250px;height:250px}
+  .orbit-ring{width:198px;height:198px;margin:-99px 0 0 -99px}
+  .orbit-inner-ring{width:102px;height:102px;margin:-51px 0 0 -51px}
+  .oi-1{transform:translate(-27px,-126px)}
+  .oi-2{transform:translate(58px,22px)}
+  .oi-3{transform:translate(-112px,22px)}
+}
+
+/* ═══════════════════════════════════════════
+   ACCESS APK OVERLAY
+═══════════════════════════════════════════ */
+#aOverlay {
+  position:fixed; inset:0; z-index:999999;
+  display:none; align-items:center; justify-content:center;
+  padding:20px; background:rgba(2,6,16,.96); backdrop-filter:blur(24px);
+}
+#aOverlay.active { display:flex; }
+.a-box {
+  position:relative; width:min(360px,100%);
+  padding:30px 22px 26px; border-radius:24px;
+  background:linear-gradient(145deg, rgba(8,20,50,.99), rgba(4,10,26,.99));
+  border:1px solid rgba(59,130,246,.13);
+  box-shadow:0 32px 100px rgba(0,0,0,.7), 0 0 70px rgba(37,99,235,.05);
+  text-align:center;
+}
+.a-box::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:1px;
+  background:linear-gradient(90deg, transparent, rgba(59,130,246,.42), rgba(37,99,235,.22), transparent);
+  border-radius:24px 24px 0 0;
+}
+.a-close {
+  position:absolute; top:10px; right:10px;
+  width:32px; height:32px; display:flex; align-items:center; justify-content:center;
+  border:1px solid rgba(255,255,255,.07); border-radius:9px;
+  background:rgba(255,255,255,.04); color:var(--mu2); font-size:18px; cursor:pointer; transition:.2s;
+}
+.a-close:hover { background:rgba(255,255,255,.1); color:#fff; }
+.a-icon { width:64px; height:64px; display:flex; align-items:center; justify-content:center; border-radius:20px; margin:0 auto 18px; font-size:26px; color:#fff; }
+.a-ttl { font-family:'Rajdhani',sans-serif; font-size:22px; font-weight:700; color:var(--txt); word-break:break-word; line-height:1.25; }
+.a-desc { margin-top:9px; font-size:11px; line-height:1.75; color:var(--mu2); }
+.a-badge {
+  display:inline-flex; align-items:center; gap:5px; margin-top:16px; padding:5px 11px;
+  border-radius:20px; border:1px solid rgba(255,255,255,.07); background:rgba(255,255,255,.03);
+  color:var(--sub); font-size:8px; letter-spacing:1px;
+}
+#aPinModal {
+  position:fixed; inset:0; z-index:1000000;
+  display:none; align-items:center; justify-content:center;
+  padding:20px; background:rgba(2,6,16,.97); backdrop-filter:blur(24px);
+}
+#aPinModal.active { display:flex; }
+.a-pin {
+  width:min(340px,92vw); padding:32px 24px 26px; text-align:center;
+  border:1px solid rgba(59,130,246,.2); border-radius:24px;
+  background:linear-gradient(145deg, rgba(8,20,50,.99), rgba(4,10,26,.99));
+  box-shadow:0 32px 100px rgba(0,0,0,.8), 0 0 70px rgba(37,99,235,.06);
+  position:relative;
+}
+.a-pin::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:1px;
+  background:linear-gradient(90deg, transparent, rgba(59,130,246,.5), transparent);
+  border-radius:24px 24px 0 0;
+}
+.a-pin-ttl { font-family:'Rajdhani',sans-serif; font-size:24px; font-weight:700; color:var(--txt); margin-bottom:7px; }
+.a-pin-desc { color:var(--mu2); font-size:11.5px; line-height:1.6; margin-bottom:20px; }
+#aPinInput {
+  width:100%; height:54px; border:1px solid rgba(59,130,246,.2); border-radius:14px; outline:none;
+  background:rgba(37,99,235,.06); color:var(--txt); text-align:center;
+  font-family:'Rajdhani',sans-serif; font-size:28px; font-weight:700; letter-spacing:10px; transition:.2s;
+}
+#aPinInput:focus { border-color:rgba(59,130,246,.5); box-shadow:0 0 0 3px rgba(37,99,235,.09); }
+.a-pin-acts { display:flex; gap:9px; margin-top:14px; }
+.a-pin-acts button {
+  flex:1; height:46px; border:0; border-radius:13px;
+  font-size:13px; font-weight:700; cursor:pointer; transition:opacity .2s;
+}
+.a-pin-acts button:hover { opacity:.83; }
+#aPinCancel { color:var(--mu2); background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.06); }
+#aPinSubmit {
+  color:#fff;
+  background:linear-gradient(135deg, var(--blue), #1d4ed8);
+  font-family:'Rajdhani',sans-serif; letter-spacing:.5px;
+  box-shadow:0 6px 22px rgba(37,99,235,.28);
+}
+.a-pin-err { min-height:18px; margin-top:10px; color:#ef4444; font-size:11.5px; }
+</style>
+</head>
+<body>
+
+<div class="amb"></div>
+
+<div class="wrap">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="tb-left"><span class="sdot"></span><span>System Online</span></div>
+    <div class="tb-ver">DzakkSystem // V7</div>
+  </div>
+
+  <!-- HERO — rounded bottom -->
+  <div class="hero-outer">
+    <video autoplay muted loop playsinline>
+      <source src="https://files.catbox.moe/3wxdgr.mp4" type="video/mp4">
+    </video>
+    <div class="hero-glow"></div>
+    <div class="hero-badge">
+      <i class="fa-solid fa-shield-halved"></i>
+      Security Education Platform
+    </div>
+  </div>
+
+  <!-- BRAND -->
+  <div class="brand up" style="animation-delay:.07s">
+    <h1>DzakkSystem V7</h1>
+    <div class="brand-orn">
+      <div class="b-line"></div>
+      <div class="b-gem"></div>
+      <div class="b-line"></div>
+    </div>
+    <div class="brand-sub">Security Education Platform</div>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="about up" style="animation-delay:.14s">
+    <div class="about-head">
+      <div class="about-ico"><i class="fa-solid fa-shield-halved"></i></div>
+      <div class="about-ttl">Tentang DzakkSystem</div>
+    </div>
+    <p>
+      Kami menyediakan fitur edukasi cara kerja <b>RAT</b> dan <b>Bug WhatsApp</b>
+      agar pengguna memahami mekanisme ancaman digital. Seluruh fitur dirancang sebagai
+      <b>simulasi</b> — DzakkSystem berkomitmen untuk tidak menyalahgunakan teknologi ini.
+    </p>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats up" style="animation-delay:.21s">
+    <div class="stat">
+      <div class="stat-ring"><i class="fa-solid fa-shield-halved"></i></div>
+      <span class="stat-v">Secure</span><span class="stat-l">Environment</span>
+    </div>
+    <div class="stat">
+      <div class="stat-ring"><i class="fa-solid fa-graduation-cap"></i></div>
+      <span class="stat-v">Edu</span><span class="stat-l">Platform</span>
+    </div>
+    <div class="stat">
+      <div class="stat-ring"><i class="fa-solid fa-bolt"></i></div>
+      <span class="stat-v">V7</span><span class="stat-l">System</span>
+    </div>
+  </div>
+
+  <!-- PLATFORM SECTION -->
+  <div class="sh up" style="animation-delay:.27s">
+    <div class="sh-pip"></div><span class="sh-text">Platform</span><div class="sh-rule"></div>
+  </div>
+
+  <div class="btns">
+    <!-- LOGIN — stays as a normal button -->
+    <a href="login.html" class="btn btn-login up" style="animation-delay:.32s">
+      <div class="btn-ico"><i class="fa-solid fa-fingerprint"></i></div>
+      <div class="btn-body">
+        <span class="btn-nm">Login To Platform</span>
+        <span class="btn-ds">Access your security dashboard</span>
+      </div>
+      <i class="fa-solid fa-chevron-right btn-arr"></i>
+    </a>
+  </div>
+
+  <!-- SOCIAL MEDIA SECTION — orbit widget -->
+  <div class="sh up" style="animation-delay:.38s">
+    <div class="sh-pip"></div><span class="sh-text">Dukung Kami</span><div class="sh-rule"></div>
+  </div>
+
+  <div class="orbit-wrap up" style="animation-delay:.43s">
+    <div class="orbit-outer">
+
+      <!-- Decorative rings -->
+      <div class="orbit-ring"></div>
+      <div class="orbit-inner-ring"></div>
+
+      <!-- Rotating track — carries all 3 buttons -->
+      <div class="orbit-track">
+
+        <!-- WA — top position (θ=0°) -->
+        <div class="oi-wrap oi-1">
+          <a href="https://whatsapp.com/channel/ISI_LINK_SALURAN" class="oi-btn">
+            <div class="oi-circle wa-c"><i class="fa-brands fa-whatsapp"></i></div>
+            <span class="oi-lbl">WhatsApp</span>
+          </a>
+        </div>
+
+        <!-- TikTok — bottom-right (θ=120°) -->
+        <div class="oi-wrap oi-2">
+          <a href="https://tiktok.com/@USERNAME" class="oi-btn">
+            <div class="oi-circle tt-c"><i class="fa-brands fa-tiktok"></i></div>
+            <span class="oi-lbl">TikTok</span>
+          </a>
+        </div>
+
+        <!-- YouTube — bottom-left (θ=240°) -->
+        <div class="oi-wrap oi-3">
+          <a href="https://youtube.com/@USERNAME" class="oi-btn">
+            <div class="oi-circle yt-c"><i class="fa-brands fa-youtube"></i></div>
+            <span class="oi-lbl">YouTube</span>
+          </a>
+        </div>
+
+      </div><!-- /orbit-track -->
+
+      <!-- Center image (ganti LINK_GAMBAR_DISINI) -->
+      <div class="orbit-center">
+          <img src="https://i.imgur.com/Bhqar8S.jpeg" alt="DzakkSystem"
+             onerror="this.style.display='none'">
+      </div>
+
+    </div>
+  </div>
+
+  <!-- NOTICE -->
+  <div class="notice up" style="animation-delay:.5s">
+    <i class="fa-solid fa-triangle-exclamation notice-ic"></i>
+    <p>
+      <b>Educational Purpose:</b>
+      Seluruh informasi pada platform ini ditujukan untuk edukasi dan peningkatan kesadaran keamanan digital.
+    </p>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="up" style="animation-delay:.55s">
+    <div class="ft-logo">DZAKKSYSTEM V7</div>
+    <div class="ft-tag">Security Education Platform</div>
+    <div class="ft-copy">© 2026 DzakkSystem · All Rights Reserved</div>
+  </footer>
+
+</div><!-- /wrap -->
+
+
+<!-- ═══════════════════════════════════════════
+     ACCESS APK OVERLAY
+═══════════════════════════════════════════ -->
+
+<div id="aOverlay" aria-hidden="true">
+  <div class="a-box">
+    <div id="aIcon" class="a-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+    <button id="aClose" class="a-close" type="button" aria-label="Masukkan PIN">×</button>
+    <div id="aTitle" class="a-ttl">APK Sedang Maintenance</div>
+    <div id="aDesc"  class="a-desc">Sistem sedang diperbaiki. Silakan tunggu sampai selesai.</div>
+    <div id="aBadge" class="a-badge">
+      <i class="fa-solid fa-lock"></i>
+      <span>LOCK UNTUK ROLE SELAIN OWNER</span>
+    </div>
+  </div>
+</div>
+
+<div id="aPinModal" aria-hidden="true">
+  <div class="a-pin">
+    <div class="a-pin-ttl">Masukkan PIN</div>
+    <div class="a-pin-desc">Masukkan PIN 4 digit untuk masuk ke APK.</div>
+    <input id="aPinInput" type="password" inputmode="numeric"
+           maxlength="4" autocomplete="off" placeholder="••••">
+    <div class="a-pin-acts">
+      <button id="aPinCancel" type="button">Batal</button>
+      <button id="aPinSubmit" type="button">Buka</button>
+    </div>
+    <div id="aPinErr" class="a-pin-err"></div>
+  </div>
+</div>
+
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-database.js";
+
+/* ── ganti src gambar di sini jika mau via script ──
+   contoh: document.querySelector('.orbit-center img').src = 'https://...';
+*/
+
+const cfg = {
+  apiKey:            "AIzaSyCpRQdXEDX57Nr3fk0vo8_jvdPl5SpbA",
+  authDomain:        "penyimpanan-87946.firebaseapp.com",
+  databaseURL:       "https://penyimpanan-87946-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId:         "penyimpanan-87946",
+  storageBucket:     "penyimpanan-87946.firebasestorage.app",
+  messagingSenderId: "645444224007",
+  appId:             "1:645444224007:web:dd54504e128448bb5216a2",
+  measurementId:     "G-0570XVQ4JV"
+};
+
+const app = initializeApp(cfg, "accessApkIndexApp");
+const db  = getDatabase(app);
+
+const overlay  = document.getElementById("aOverlay");
+const pinModal = document.getElementById("aPinModal");
+const pinInput = document.getElementById("aPinInput");
+const pinErr   = document.getElementById("aPinErr");
+
+let currentPin = "0000", locked = false, bypassed = false;
+
+const hide = () => {
+  overlay.classList.remove("active"); overlay.setAttribute("aria-hidden","true");
+  pinModal.classList.remove("active"); pinModal.setAttribute("aria-hidden","true");
+};
+const openPin = () => {
+  pinErr.textContent = ""; pinInput.value = "";
+  pinModal.classList.add("active"); pinModal.setAttribute("aria-hidden","false");
+  setTimeout(() => pinInput.focus(), 30);
+};
+const closePin = () => {
+  pinModal.classList.remove("active"); pinModal.setAttribute("aria-hidden","true");
+};
+const submitPin = () => {
+  const pin = pinInput.value.replace(/\D/g,"").slice(0,4);
+  if(pin.length !== 4){ pinErr.textContent = "PIN harus tepat 4 digit."; return; }
+  if(pin === currentPin){ bypassed = true; closePin(); hide(); return; }
+  pinErr.textContent = "PIN salah.";
+  pinInput.value = ""; pinInput.focus();
+};
+const apply = data => {
+  if(!data || data.enabled !== true){ hide(); return; }
+  const title   = String(data.title       || "APK Sedang Maintenance");
+  const desc    = String(data.description || "Sistem sedang diperbaiki. Silakan tunggu sampai selesai.");
+  const iconCls = String(data.icon        || "fa-triangle-exclamation").replace(/[^a-z0-9-]/gi,"");
+  const logoClr = /^#[0-9a-fA-F]{6}$/.test(String(data.logoColor||"")) ? data.logoColor : "#2563eb";
+  const txtClr  = /^#[0-9a-fA-F]{6}$/.test(String(data.textColor||"")) ? data.textColor : "#e8f4ff";
+  const iconEl  = document.getElementById("aIcon");
+  iconEl.innerHTML = `<i class="fa-solid ${iconCls}"></i>`;
+  iconEl.style.background = logoClr;
+  const t = document.getElementById("aTitle"); t.textContent = title; t.style.color = txtClr;
+  const d = document.getElementById("aDesc");  d.textContent = desc;  d.style.color = txtClr;
+  document.getElementById("aBadge").style.display = data.locked === true ? "inline-flex" : "none";
+  currentPin = String(data.pin || "0000").replace(/\D/g,"").slice(0,4);
+  if(currentPin.length !== 4) currentPin = "0000";
+  locked = data.locked === true;
+  if(bypassed){ hide(); return; }
+  overlay.classList.add("active"); overlay.setAttribute("aria-hidden","false");
+};
+
+document.getElementById("aClose").addEventListener("click", openPin);
+document.getElementById("aPinCancel").addEventListener("click", closePin);
+document.getElementById("aPinSubmit").addEventListener("click", submitPin);
+pinInput.addEventListener("input", () => { pinInput.value = pinInput.value.replace(/\D/g,"").slice(0,4); });
+pinInput.addEventListener("keydown", e => { if(e.key==="Enter") submitPin(); if(e.key==="Escape") closePin(); });
+document.addEventListener("keydown", e => {
+  if(overlay.classList.contains("active") && locked && !pinModal.classList.contains("active"))
+    if(e.key!=="Tab") e.preventDefault();
+}, true);
+document.addEventListener("click", e => {
+  if(!overlay.classList.contains("active") || !locked) return;
+  if(e.target.closest("#aOverlay") || e.target.closest("#aPinModal")) return;
+  e.preventDefault(); e.stopPropagation();
+}, true);
+onValue(ref(db,"access_apk"), snap => {
+  apply(snap.exists() ? snap.val() : null);
+}, err => { console.error("Firebase:", err); hide(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,575 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --gold: #f5c542;
+    --gold-light: #ffe18a;
+    --bg: #08090c;
+    --card: #12141a;
+    --muted: #858995;
+    --border: rgba(255,255,255,.09);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    padding: 25px 16px;
+    font-family: 'Inter', sans-serif;
+    color: white;
+    background:
+        radial-gradient(ellipse at 50% -10%, rgba(245,197,66,.15), transparent 45%),
+        #08090c;
+}
+
+.container {
+    width: 100%;
+    max-width: 470px;
+    margin: 0 auto;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.back-btn {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 16px;
+    color: #eee;
+    background: #17191f;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.back-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    transform: translateY(-2px);
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #a4a7af;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #36d98a;
+    box-shadow: 0 0 10px #36d98a;
+}
+
+.hero {
+    margin-bottom: 25px;
+}
+
+.hero-label {
+    display: inline-block;
+    color: var(--gold);
+    background: rgba(245,197,66,.09);
+    border: 1px solid rgba(245,197,66,.2);
+    border-radius: 30px;
+    padding: 7px 12px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: clamp(27px, 7vw, 35px);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    line-height: 1.2;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin-top: 10px;
+}
+
+.form-card {
+    background: linear-gradient(145deg, #171920, #101116);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 23px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.35);
+}
+
+.card-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 22px;
+}
+
+.heading-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: rgba(245,197,66,.12);
+    color: var(--gold);
+    font-size: 20px;
+}
+
+.card-heading h2 {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.card-heading p {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.field {
+    margin-bottom: 19px;
+}
+
+.field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #d8d9df;
+    margin-bottom: 9px;
+}
+
+.input-wrap {
+    position: relative;
+}
+
+.input-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #858995;
+    font-size: 16px;
+    pointer-events: none;
+}
+
+input, select {
+    width: 100%;
+    height: 49px;
+    padding: 0 14px 0 42px;
+    color: white;
+    background: #0c0e13;
+    border: 1px solid #292c35;
+    border-radius: 11px;
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+    transition: .2s;
+}
+
+select {
+    appearance: none;
+    cursor: pointer;
+    padding-right: 35px;
+}
+
+select option {
+    background: #15171d;
+    color: white;
+}
+
+input::placeholder {
+    color: #666b77;
+}
+
+input:focus, select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(245,197,66,.08);
+}
+
+.select-wrap::after {
+    content: "⌄";
+    position: absolute;
+    right: 15px;
+    top: 12px;
+    color: var(--gold);
+    font-size: 19px;
+    pointer-events: none;
+}
+
+.create-btn {
+    width: 100%;
+    height: 51px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(110deg, #f2bd35, #ffdf79);
+    color: #17130a;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    cursor: pointer;
+    box-shadow: 0 7px 25px rgba(245,197,66,.16);
+    transition: .2s;
+    margin-top: 5px;
+}
+
+.create-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(245,197,66,.25);
+}
+
+.create-btn:disabled {
+    opacity: .6;
+    cursor: wait;
+    transform: none;
+}
+
+.message {
+    display: none;
+    margin-top: 16px;
+    padding: 13px;
+    border-radius: 10px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.message.show {
+    display: block;
+}
+
+.message.success {
+    background: rgba(54,217,138,.09);
+    border: 1px solid rgba(54,217,138,.2);
+    color: #6ce5a9;
+}
+
+.message.error {
+    background: rgba(255,75,75,.09);
+    border: 1px solid rgba(255,75,75,.2);
+    color: #ff8585;
+}
+
+.result {
+    display: none;
+    margin-top: 20px;
+    padding: 19px;
+    background: #0c1511;
+    border: 1px solid rgba(54,217,138,.2);
+    border-radius: 15px;
+    animation: appear .3s ease;
+}
+
+.result.show {
+    display: block;
+}
+
+.result-title {
+    color: #6ce5a9;
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 14px;
+}
+
+.result-data {
+    padding: 13px;
+    background: rgba(0,0,0,.25);
+    border-radius: 9px;
+    color: #d5e4dc;
+    font-size: 12px;
+    line-height: 2;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.copy-btn {
+    width: 100%;
+    height: 43px;
+    margin-top: 13px;
+    border: 1px solid rgba(108,229,169,.25);
+    border-radius: 9px;
+    background: rgba(54,217,138,.1);
+    color: #6ce5a9;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.copy-btn:hover {
+    background: rgba(54,217,138,.18);
+}
+
+.footer {
+    text-align: center;
+    color: #555a65;
+    font-size: 10px;
+    margin-top: 23px;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width: 380px) {
+    .form-card { padding: 18px; }
+    .hero h1 { font-size: 27px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="topbar">
+        <button class="back-btn" onclick="location.href='home.html'">
+            ← <span>BACK</span>
+        </button>
+
+        <div class="status">
+            <span class="status-dot"></span>
+            ACCOUNT PANEL
+        </div>
+    </div>
+
+    <div class="hero">
+        <div class="hero-label">ACCOUNT MANAGEMENT</div>
+        <h1>Create New<br><span>Account.</span></h1>
+        <p>Buat akun baru dengan mudah. Lengkapi informasi akun di bawah ini.</p>
+    </div>
+
+    <div class="form-card">
+
+        <div class="card-heading">
+            <div class="heading-icon">✦</div>
+            <div>
+                <h2>Account Details</h2>
+                <p>Masukkan detail akun baru</p>
+            </div>
+        </div>
+
+        <form id="createForm">
+
+            <div class="field">
+                <label>USERNAME</label>
+                <div class="input-wrap">
+                    <span class="input-icon">♙</span>
+                    <input type="text" id="username"
+                        placeholder="Masukkan username" required>
+                </div>
+            </div>
+
+            <div class="field">
+                <label>PASSWORD</label>
+                <div class="input-wrap">
+                    <span class="input-icon">⌑</span>
+                    <input type="text" id="password"
+                        placeholder="Masukkan password" required>
+                </div>
+            </div>
+
+            <div class="field">
+                <label>ACCOUNT ROLE</label>
+                <div class="input-wrap select-wrap">
+                    <span class="input-icon">♜</span>
+                    <select id="role" required>
+                        <option value="">Pilih role akun</option>
+                        <option value="co admin">Co Admin - Rp5.000</option>
+                        <option value="admin">Admin - Rp10.000</option>
+                        <option value="TK">TK - Rp25.000</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="field">
+                <label>ACCOUNT DURATION</label>
+                <div class="input-wrap select-wrap">
+                    <span class="input-icon">◷</span>
+                    <select id="duration">
+                        <option value="permanent">Permanen</option>
+                        <option value="1">1 Hari</option>
+                        <option value="7">7 Hari</option>
+                        <option value="30">30 Hari</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" class="create-btn" id="createButton">
+                ✦ &nbsp; CREATE ACCOUNT
+            </button>
+
+        </form>
+
+        <div id="message" class="message"></div>
+
+        <div id="result" class="result">
+            <div class="result-title">✓ ACCOUNT CREATED SUCCESSFULLY</div>
+            <div id="accountInfo" class="result-data"></div>
+            <button class="copy-btn" onclick="copyAccount()">
+                COPY ACCOUNT DATA
+            </button>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        ACCOUNT MANAGEMENT PANEL
+    </div>
+
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+
+import {
+    getDatabase,
+    ref,
+    get,
+    set
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-database.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyCpPRQdXEDX57Nr3fk0vo8_jvdPl5SPaB",
+    authDomain: "penyimpanan-87946.firebaseapp.com",
+    databaseURL: "https://penyimpanan-87946-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "penyimpanan-87946",
+    storageBucket: "penyimpanan-87946.firebasestorage.app",
+    messagingSenderId: "645444224007",
+    appId: "1:645444224007:web:dd54504e128448bb5216a",
+    measurementId: "G-0570XVQ4JV"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+const form = document.getElementById("createForm");
+const message = document.getElementById("message");
+const result = document.getElementById("result");
+const accountInfo = document.getElementById("accountInfo");
+const createButton = document.getElementById("createButton");
+
+let copiedAccount = "";
+
+function showMessage(text, type) {
+    message.textContent = text;
+    message.className = "message show " + type;
+}
+
+form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value.trim();
+    const role = document.getElementById("role").value;
+    const duration = document.getElementById("duration").value;
+
+    if (!username || !password || !role) {
+        showMessage("Lengkapi semua data terlebih dahulu.", "error");
+        return;
+    }
+
+    const key = username.toLowerCase().replace(/[.#$/\[\]]/g, "_");
+    const accountRef = ref(db, "users/" + key);
+
+    createButton.disabled = true;
+    createButton.textContent = "CREATING ACCOUNT...";
+    message.className = "message";
+    result.classList.remove("show");
+
+    try {
+        const snapshot = await get(accountRef);
+
+        if (snapshot.exists()) {
+            showMessage("Username sudah digunakan. Silakan pilih username lain.", "error");
+            return;
+        }
+
+        const now = Date.now();
+
+        const expiredAt = duration === "permanent"
+            ? 0
+            : now + Number(duration) * 86400000;
+
+        const accountData = {
+            username: username,
+            password: password,
+            role: role,
+            createdAt: now,
+            expiredAt: expiredAt,
+            banned: false
+        };
+
+        await set(accountRef, accountData);
+
+        copiedAccount =
+            "AKUN TELAH DIBUAT✅ " + "\n"+
+            "Username: " + username + "\n" +
+            "Password: " + password + "\n" +
+            "Role: " + role + "\n" +
+            "Masa Aktif: " +
+            (duration === "permanent" ? "Permanen" : duration + " Hari");
+
+        accountInfo.textContent = copiedAccount;
+        result.classList.add("show");
+
+        showMessage("Akun berhasil dibuat dan disimpan ke database.", "success");
+
+        form.reset();
+
+    } catch (error) {
+        console.error(error);
+        showMessage("Gagal membuat akun: " + error.message, "error");
+    } finally {
+        createButton.disabled = false;
+        createButton.innerHTML = "✦ &nbsp; CREATE ACCOUNT";
+    }
+});
+
+window.copyAccount = async function() {
+    if (!copiedAccount) return;
+
+    try {
+        await navigator.clipboard.writeText(copiedAccount);
+        showMessage("Data akun berhasil disalin!", "success");
+    } catch (error) {
+        showMessage("Gagal menyalin. Browser mungkin tidak mengizinkan akses clipboard.", "error");
+    }
+};
+</script>
+
+</body>
+</html>

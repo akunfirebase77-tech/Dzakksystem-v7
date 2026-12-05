@@ -1,0 +1,4122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<title>Private Chat | DzakkSystem</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    -webkit-tap-highlight-color:transparent;
+}
+
+:root{
+    --blue:#1683ff;
+    --blue2:#0069d9;
+    --bg:#02060b;
+    --panel:rgba(5,12,21,.84);
+    --panel2:rgba(10,20,33,.92);
+    --border:rgba(105,165,255,.16);
+    --text:#f4f7fc;
+    --muted:#8190a4;
+    --green:#2bd17c;
+    --red:#ff4f5f;
+    --orange:#ff7618;
+}
+
+html,
+body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+body{
+    font-family:"Poppins",sans-serif;
+    color:var(--text);
+    background:#02060b;
+}
+
+/* =========================
+   BACKGROUND
+========================= */
+
+.chat-background{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+
+    background-image:url("https://i.imgur.com/TDqaTnc.jpeg");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+
+    transform:scale(1.02);
+
+    z-index:-3;
+}
+
+.bg-overlay{
+    position:fixed;
+    inset:0;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(2,7,13,.72) 0%,
+            rgba(2,7,13,.43) 38%,
+            rgba(2,7,13,.68) 100%
+        ),
+        radial-gradient(
+            circle at 50% 30%,
+            transparent 0%,
+            rgba(0,0,0,.24) 75%
+        );
+
+    z-index:-2;
+}
+
+.bg-blur{
+    position:fixed;
+    inset:-30px;
+
+    backdrop-filter:blur(1.5px);
+    -webkit-backdrop-filter:blur(1.5px);
+
+    z-index:-1;
+    pointer-events:none;
+}
+
+/* =========================
+   APP
+========================= */
+
+.app{
+    width:100%;
+    height:100dvh;
+
+    display:flex;
+    flex-direction:column;
+
+    overflow:hidden;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.chat-header{
+    min-height:76px;
+
+    padding:
+        calc(9px + env(safe-area-inset-top))
+        12px
+        9px;
+
+    display:flex;
+    align-items:center;
+    gap:9px;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(3,9,17,.94),
+            rgba(3,9,17,.82)
+        );
+
+    border-bottom:1px solid rgba(120,175,255,.13);
+
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+
+    box-shadow:
+        0 8px 35px rgba(0,0,0,.2);
+
+    position:relative;
+    z-index:20;
+}
+
+.back-btn{
+    width:40px;
+    height:40px;
+
+    flex:none;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border:1px solid rgba(100,160,255,.12);
+    border-radius:12px;
+
+    background:rgba(18,31,49,.68);
+    color:#dbe9fb;
+
+    cursor:pointer;
+    transition:.2s;
+}
+
+.back-btn:active{
+    transform:scale(.92);
+}
+
+/* PROFILE */
+
+.header-profile{
+    flex:1;
+    min-width:0;
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.header-avatar{
+    width:43px;
+    height:43px;
+
+    flex:none;
+
+    border-radius:14px;
+
+    object-fit:cover;
+
+    background:#0c1726;
+
+    border:1px solid rgba(105,170,255,.24);
+
+    box-shadow:
+        0 4px 16px rgba(0,0,0,.25);
+}
+
+.profile-info{
+    min-width:0;
+
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+}
+
+.user-name{
+    display:flex;
+    align-items:center;
+    gap:5px;
+
+    min-width:0;
+
+    font-size:13px;
+    font-weight:600;
+}
+
+.user-name-text{
+    overflow:hidden;
+    white-space:nowrap;
+    text-overflow:ellipsis;
+}
+
+.verified{
+    flex:none;
+    color:#3da4ff;
+    font-size:11px;
+}
+
+.user-status{
+    display:flex;
+    align-items:center;
+    gap:5px;
+
+    color:var(--muted);
+    font-size:9px;
+
+    white-space:nowrap;
+}
+
+.status-dot{
+    width:6px;
+    height:6px;
+
+    border-radius:50%;
+
+    background:#687486;
+
+    flex:none;
+}
+
+.status-dot.online{
+    background:var(--green);
+
+    box-shadow:
+        0 0 8px rgba(43,209,124,.6);
+}
+
+/* HEADER RIGHT */
+
+.header-actions{
+    display:flex;
+    align-items:center;
+    gap:6px;
+}
+
+/* STREAK */
+
+.streak-display{
+    min-width:49px;
+    height:39px;
+
+    padding:0 9px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:5px;
+
+    border-radius:12px;
+
+    background:rgba(25,31,39,.75);
+    border:1px solid rgba(255,255,255,.08);
+
+    color:#758092;
+
+    font-size:11px;
+    font-weight:600;
+
+    transition:.25s;
+}
+
+.streak-display i{
+    font-size:14px;
+}
+
+.streak-display.active{
+    color:#ff791c;
+
+    background:rgba(255,91,10,.1);
+
+    border-color:
+        rgba(255,113,25,.3);
+
+    box-shadow:
+        0 0 18px rgba(255,80,0,.06);
+}
+
+/* GAME BUTTON */
+
+.header-btn{
+    width:39px;
+    height:39px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:12px;
+
+    border:1px solid rgba(100,160,255,.13);
+
+    background:rgba(18,31,49,.68);
+
+    color:#d9e8fb;
+
+    cursor:pointer;
+}
+
+.header-btn:active{
+    transform:scale(.93);
+}
+
+/* =========================
+   MESSAGES
+========================= */
+
+.messages{
+    flex:1;
+
+    overflow-y:auto;
+    overflow-x:hidden;
+
+    padding:
+        18px
+        12px
+        14px;
+
+    scroll-behavior:smooth;
+}
+
+.messages::-webkit-scrollbar{
+    width:4px;
+}
+
+.messages::-webkit-scrollbar-thumb{
+    background:rgba(130,170,220,.22);
+    border-radius:20px;
+}
+
+.empty-chat{
+    min-height:100%;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+
+    text-align:center;
+
+    color:var(--muted);
+
+    gap:9px;
+}
+
+.empty-chat-icon{
+    width:58px;
+    height:58px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:18px;
+
+    background:rgba(10,40,72,.58);
+
+    border:1px solid rgba(70,145,255,.17);
+
+    color:#3897ff;
+
+    font-size:23px;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,.18);
+}
+
+.empty-chat strong{
+    color:#e4edf9;
+    font-size:13px;
+}
+
+.empty-chat span{
+    color:#78879a;
+    font-size:10px;
+}
+
+/* =========================
+   MESSAGE
+========================= */
+
+.message-row{
+    width:100%;
+
+    display:flex;
+
+    margin:4px 0;
+}
+
+.message-row.mine{
+    justify-content:flex-end;
+}
+
+.message-row.theirs{
+    justify-content:flex-start;
+}
+
+.message{
+    max-width:min(78%,430px);
+
+    padding:
+        9px
+        11px
+        6px;
+
+    border-radius:16px;
+
+    word-break:break-word;
+    overflow-wrap:anywhere;
+
+    font-size:12.5px;
+    line-height:1.5;
+
+    box-shadow:
+        0 6px 20px rgba(0,0,0,.16);
+
+    animation:
+        messageIn .18s ease;
+}
+
+@keyframes messageIn{
+    from{
+        opacity:0;
+        transform:translateY(4px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.message-row.mine .message{
+    background:
+        linear-gradient(
+            145deg,
+            #1488fa,
+            #075fbe
+        );
+
+    border:
+        1px solid rgba(100,190,255,.16);
+
+    border-bottom-right-radius:5px;
+}
+
+.message-row.theirs .message{
+    background:
+        rgba(12,25,41,.91);
+
+    border:
+        1px solid rgba(90,150,220,.13);
+
+    border-bottom-left-radius:5px;
+}
+
+.message-time{
+    display:flex;
+    justify-content:flex-end;
+    align-items:center;
+
+    gap:4px;
+
+    margin-top:3px;
+
+    font-size:8px;
+
+    opacity:.62;
+}
+
+.message-check{
+    font-size:8px;
+}
+
+/* =========================
+   INPUT
+========================= */
+
+.input-area{
+    padding:
+        8px
+        10px
+        calc(9px + env(safe-area-inset-bottom));
+
+    background:
+        rgba(3,8,14,.91);
+
+    border-top:
+        1px solid rgba(110,165,240,.12);
+
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+
+    position:relative;
+    z-index:20;
+}
+
+.input-wrap{
+    width:100%;
+    max-width:900px;
+
+    margin:auto;
+
+    display:flex;
+    align-items:flex-end;
+
+    gap:7px;
+}
+
+.message-input{
+    flex:1;
+
+    min-height:44px;
+    max-height:125px;
+
+    resize:none;
+
+    outline:none;
+
+    border:
+        1px solid rgba(95,155,230,.17);
+
+    border-radius:15px;
+
+    padding:
+        11px
+        13px;
+
+    background:
+        rgba(12,24,39,.88);
+
+    color:#fff;
+
+    font-family:inherit;
+    font-size:12px;
+
+    transition:.2s;
+
+    box-shadow:
+        inset 0 1px rgba(255,255,255,.025);
+}
+
+.message-input:focus{
+    border-color:
+        rgba(35,140,255,.48);
+
+    box-shadow:
+        0 0 0 3px rgba(20,120,255,.055);
+}
+
+.message-input::placeholder{
+    color:#68778b;
+}
+
+.send-btn{
+    width:44px;
+    height:44px;
+
+    flex:none;
+
+    border:0;
+    border-radius:14px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #1789ff,
+            #0062ca
+        );
+
+    color:#fff;
+
+    cursor:pointer;
+
+    box-shadow:
+        0 7px 20px rgba(0,100,220,.22);
+
+    transition:.18s;
+}
+
+.send-btn:active{
+    transform:scale(.91);
+}
+
+.send-btn:disabled{
+    opacity:.5;
+}
+
+/* =========================
+   GAME MENU
+========================= */
+
+.game-menu{
+    position:absolute;
+
+    right:10px;
+    bottom:68px;
+
+    width:220px;
+
+    padding:7px;
+
+    background:
+        rgba(5,13,23,.97);
+
+    border:
+        1px solid rgba(90,155,240,.19);
+
+    border-radius:17px;
+
+    box-shadow:
+        0 18px 50px rgba(0,0,0,.5);
+
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+
+    display:none;
+
+    z-index:50;
+}
+
+.game-menu.show{
+    display:block;
+
+    animation:
+        menuIn .16s ease;
+}
+
+@keyframes menuIn{
+    from{
+        opacity:0;
+        transform:translateY(5px) scale(.98);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+.game-menu-title{
+    padding:
+        8px
+        10px
+        6px;
+
+    color:#77869a;
+
+    font-size:9px;
+    text-transform:uppercase;
+
+    letter-spacing:1px;
+}
+
+.game-option{
+    width:100%;
+
+    display:flex;
+    align-items:center;
+
+    gap:10px;
+
+    padding:10px;
+
+    border:0;
+    border-radius:11px;
+
+    background:transparent;
+
+    color:#e6f0ff;
+
+    text-align:left;
+
+    font-family:inherit;
+
+    cursor:pointer;
+}
+
+.game-option:active{
+    background:rgba(30,100,180,.16);
+}
+
+.game-option i{
+    width:31px;
+    height:31px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:10px;
+
+    background:
+        rgba(0,110,255,.12);
+
+    color:#45a2ff;
+}
+
+.game-option span{
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+}
+
+.game-option strong{
+    font-size:11px;
+}
+
+.game-option small{
+    color:#728196;
+    font-size:9px;
+}
+
+/* =========================
+   GAME CARD
+========================= */
+
+.game-container{
+    width:100%;
+
+    display:flex;
+    justify-content:center;
+
+    margin:
+        8px 0;
+}
+
+.game-card{
+    width:min(330px,94%);
+
+    position:relative;
+
+    padding:14px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(10,27,47,.97),
+            rgba(4,12,21,.98)
+        );
+
+    border:
+        1px solid rgba(75,150,255,.22);
+
+    border-radius:19px;
+
+    box-shadow:
+        0 17px 50px rgba(0,0,0,.35),
+        inset 0 1px rgba(255,255,255,.035);
+
+    animation:
+        gameIn .18s ease;
+}
+
+@keyframes gameIn{
+    from{
+        opacity:0;
+        transform:translateY(5px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.game-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    margin-bottom:11px;
+}
+
+.game-title{
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+    font-size:12px;
+    font-weight:600;
+}
+
+.game-title i{
+    color:#3e9cff;
+}
+
+.game-close{
+    width:29px;
+    height:29px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border:
+        1px solid rgba(255,255,255,.07);
+
+    border-radius:9px;
+
+    background:
+        rgba(255,255,255,.035);
+
+    color:#8390a2;
+
+    cursor:pointer;
+}
+
+.game-close:active{
+    transform:scale(.9);
+}
+
+.game-players{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    gap:7px;
+
+    margin-bottom:11px;
+
+    font-size:9px;
+    color:#8190a4;
+}
+
+.player-x{
+    color:#42a3ff;
+}
+
+.player-o{
+    color:#ff7485;
+}
+
+.game-board{
+    width:225px;
+    max-width:100%;
+    aspect-ratio:1;
+
+    margin:auto;
+
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+
+    gap:6px;
+}
+
+.game-cell{
+    width:100%;
+    aspect-ratio:1;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border:
+        1px solid rgba(90,150,230,.14);
+
+    border-radius:11px;
+
+    background:
+        rgba(7,20,35,.92);
+
+    color:#fff;
+
+    font-size:25px;
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.14s;
+}
+
+.game-cell:not(:disabled):active{
+    transform:scale(.92);
+}
+
+.game-cell:not(:disabled):hover{
+    background:
+        rgba(20,75,130,.4);
+
+    border-color:
+        rgba(50,145,255,.4);
+}
+
+.game-cell:disabled{
+    cursor:default;
+}
+
+.game-cell.x{
+    color:#43a4ff;
+}
+
+.game-cell.o{
+    color:#ff7586;
+}
+
+.game-turn{
+    margin-top:11px;
+
+    text-align:center;
+
+    color:#8997aa;
+
+    font-size:9px;
+}
+
+.game-actions{
+    display:flex;
+    justify-content:center;
+
+    gap:7px;
+
+    margin-top:10px;
+}
+
+.small-game-btn{
+    padding:
+        8px
+        12px;
+
+    border:
+        1px solid rgba(70,145,255,.16);
+
+    border-radius:9px;
+
+    background:
+        rgba(15,40,70,.72);
+
+    color:#cfe3ff;
+
+    font-family:inherit;
+    font-size:9px;
+
+    cursor:pointer;
+}
+
+/* =========================
+   INVITATION
+========================= */
+
+.invite-text{
+    margin:
+        8px 0
+        11px;
+
+    color:#8997aa;
+
+    font-size:10px;
+
+    line-height:1.5;
+}
+
+.invite-actions{
+    display:flex;
+    gap:7px;
+}
+
+.invite-actions button{
+    flex:1;
+
+    padding:9px;
+
+    border:
+        1px solid rgba(70,145,255,.16);
+
+    border-radius:9px;
+
+    background:
+        rgba(20,55,90,.7);
+
+    color:#dceaff;
+
+    font-family:inherit;
+    font-size:9px;
+
+    cursor:pointer;
+}
+
+.invite-actions .accept{
+    background:
+        rgba(20,130,75,.14);
+
+    color:#52dd91;
+
+    border-color:
+        rgba(50,220,130,.2);
+}
+
+.invite-actions .decline{
+    background:
+        rgba(150,35,45,.1);
+
+    color:#ff7580;
+}
+
+/* =========================
+   STREAK INVITE
+========================= */
+
+.streak-invite{
+    width:min(330px,94%);
+
+    padding:14px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(40,24,9,.96),
+            rgba(20,12,5,.98)
+        );
+
+    border:
+        1px solid rgba(255,110,20,.2);
+
+    border-radius:16px;
+}
+
+.streak-invite .invite-title{
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+    font-size:11px;
+    font-weight:600;
+}
+
+.streak-invite .invite-title i{
+    color:#ff781b;
+}
+
+/* =========================
+   TOAST
+========================= */
+
+.toast{
+    position:fixed;
+
+    left:50%;
+    bottom:84px;
+
+    transform:
+        translate(-50%,20px);
+
+    max-width:90%;
+
+    padding:
+        9px
+        14px;
+
+    border:
+        1px solid rgba(90,150,230,.18);
+
+    border-radius:11px;
+
+    background:
+        rgba(6,13,23,.96);
+
+    color:#e9f2ff;
+
+    font-size:10px;
+
+    opacity:0;
+    pointer-events:none;
+
+    transition:.22s;
+
+    z-index:100;
+}
+
+.toast.show{
+    opacity:1;
+
+    transform:
+        translate(-50%,0);
+}
+
+/* =========================
+   LOADING
+========================= */
+
+.loading{
+    position:fixed;
+    inset:0;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+
+    gap:10px;
+
+    background:#03070d;
+
+    z-index:200;
+}
+
+.loading i{
+    color:#1683ff;
+    font-size:24px;
+}
+
+.loading span{
+    color:#77869a;
+    font-size:10px;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:420px){
+
+    .chat-header{
+        gap:7px;
+    }
+
+    .back-btn{
+        width:38px;
+        height:38px;
+    }
+
+    .header-avatar{
+        width:40px;
+        height:40px;
+        border-radius:13px;
+    }
+
+    .user-name{
+        font-size:12px;
+    }
+
+    .streak-display{
+        min-width:44px;
+        height:37px;
+        padding:0 7px;
+    }
+
+    .header-btn{
+        width:37px;
+        height:37px;
+    }
+
+    .message{
+        max-width:84%;
+    }
+
+    .messages{
+        padding-left:9px;
+        padding-right:9px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="chat-background"></div>
+<div class="bg-overlay"></div>
+<div class="bg-blur"></div>
+
+<div class="app">
+
+    <!-- HEADER -->
+    <header class="chat-header">
+
+        <button
+            class="back-btn"
+            id="backBtn"
+            title="Kembali">
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+        </button>
+
+        <div class="header-profile">
+
+            <img
+                id="friendAvatar"
+                class="header-avatar"
+                src="https://i.imgur.com/P1qJoOk.png"
+                alt="Profile">
+
+            <div class="profile-info">
+
+                <div class="user-name">
+
+                    <span
+                        id="friendName"
+                        class="user-name-text">
+                        Loading...
+                    </span>
+
+                    <i
+                        id="verifiedIcon"
+                        class="fa-solid fa-circle-check verified"
+                        style="display:none">
+                    </i>
+
+                </div>
+
+                <div class="user-status">
+
+                    <span
+                        id="statusDot"
+                        class="status-dot">
+                    </span>
+
+                    <span id="friendStatus">
+                        Offline
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="header-actions">
+
+            <div
+                id="streakDisplay"
+                class="streak-display"
+                title="Streak">
+
+                <i class="fa-solid fa-fire"></i>
+
+                <span id="streakCount">
+                    0
+                </span>
+
+            </div>
+
+            <button
+                id="gameMenuBtn"
+                class="header-btn"
+                title="Game">
+
+                <i class="fa-solid fa-circle-question"></i>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- MESSAGES -->
+    <main
+        id="messages"
+        class="messages">
+
+        <div
+            id="emptyChat"
+            class="empty-chat">
+
+            <div class="empty-chat-icon">
+                <i class="fa-regular fa-comments"></i>
+            </div>
+
+            <strong>
+                Belum ada pesan
+            </strong>
+
+            <span>
+                Mulai percakapan dengan temanmu.
+            </span>
+
+        </div>
+
+    </main>
+
+
+    <!-- GAME MENU -->
+    <div
+        id="gameMenu"
+        class="game-menu">
+
+        <div class="game-menu-title">
+            Permainan
+        </div>
+
+        <button
+            id="tttInviteBtn"
+            class="game-option">
+
+            <i class="fa-solid fa-gamepad"></i>
+
+            <span>
+
+                <strong>
+                    Tic Tac Toe
+                </strong>
+
+                <small>
+                    Undang teman bermain
+                </small>
+
+            </span>
+
+        </button>
+
+    </div>
+
+
+    <!-- INPUT -->
+    <footer class="input-area">
+
+        <div class="input-wrap">
+
+            <textarea
+                id="messageInput"
+                class="message-input"
+                rows="1"
+                placeholder="Tulis pesan..."
+                autocomplete="off"
+                spellcheck="true">
+            </textarea>
+
+            <button
+                id="sendBtn"
+                class="send-btn"
+                title="Kirim">
+
+                <i class="fa-solid fa-paper-plane"></i>
+
+            </button>
+
+        </div>
+
+    </footer>
+
+</div>
+
+
+<div
+    id="toast"
+    class="toast">
+</div>
+
+
+<div
+    id="loading"
+    class="loading">
+
+    <i class="fa-solid fa-circle-notch fa-spin"></i>
+
+    <span>
+        Membuka chat...
+    </span>
+
+</div>
+
+
+<script type="module">
+
+import {
+    initializeApp
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+
+import {
+    getDatabase,
+    ref,
+    get,
+    set,
+    update,
+    push,
+    onValue,
+    serverTimestamp,
+    onDisconnect,
+    runTransaction
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-database.js";
+
+
+/* =========================================================
+   FIREBASE
+========================================================= */
+
+const firebaseConfig = {
+
+    apiKey:
+        "AIzaSyCpPRQdXEDX57Nr3fk0vo8_jvdPl5SPbA",
+
+    authDomain:
+        "penyimpanan-87946.firebaseapp.com",
+
+    databaseURL:
+        "https://penyimpanan-87946-default-rtdb.asia-southeast1.firebasedatabase.app",
+
+    projectId:
+        "penyimpanan-87946",
+
+    storageBucket:
+        "penyimpanan-87946.firebasestorage.app",
+
+    messagingSenderId:
+        "645444224007",
+
+    appId:
+        "1:645444224007:web:dd54504e128448bb5216a2",
+
+    measurementId:
+        "G-0570XVQ4JV"
+};
+
+const app =
+    initializeApp(firebaseConfig);
+
+const db =
+    getDatabase(app);
+
+
+/* =========================================================
+   ELEMENTS
+========================================================= */
+
+const messagesEl =
+    document.getElementById("messages");
+
+const emptyChat =
+    document.getElementById("emptyChat");
+
+const messageInput =
+    document.getElementById("messageInput");
+
+const sendBtn =
+    document.getElementById("sendBtn");
+
+const backBtn =
+    document.getElementById("backBtn");
+
+const friendAvatar =
+    document.getElementById("friendAvatar");
+
+const friendName =
+    document.getElementById("friendName");
+
+const friendStatus =
+    document.getElementById("friendStatus");
+
+const statusDot =
+    document.getElementById("statusDot");
+
+const verifiedIcon =
+    document.getElementById("verifiedIcon");
+
+const streakDisplay =
+    document.getElementById("streakDisplay");
+
+const streakCount =
+    document.getElementById("streakCount");
+
+const toast =
+    document.getElementById("toast");
+
+const loading =
+    document.getElementById("loading");
+
+const gameMenu =
+    document.getElementById("gameMenu");
+
+const gameMenuBtn =
+    document.getElementById("gameMenuBtn");
+
+const tttInviteBtn =
+    document.getElementById("tttInviteBtn");
+
+
+/* =========================================================
+   ACCOUNT
+========================================================= */
+
+function normalizeUsername(value){
+
+    return String(value || "")
+        .trim()
+        .toLowerCase();
+}
+
+const me =
+    normalizeUsername(
+        localStorage.getItem("username")
+    );
+
+const params =
+    new URLSearchParams(
+        window.location.search
+    );
+
+const queryUser =
+    normalizeUsername(
+        params.get("user")
+    );
+
+const storedUser =
+    normalizeUsername(
+        localStorage.getItem("chatWith")
+    );
+
+const friendKey =
+    queryUser || storedUser;
+
+if(friendKey){
+
+    localStorage.setItem(
+        "chatWith",
+        friendKey
+    );
+}
+
+if(!me || !friendKey){
+
+    window.location.href =
+        "friends.html";
+}
+
+function getChatId(a,b){
+
+    return [
+        normalizeUsername(a),
+        normalizeUsername(b)
+    ]
+    .sort()
+    .join("_");
+}
+
+const chatId =
+    getChatId(me,friendKey);
+
+
+/* =========================================================
+   STATE
+========================================================= */
+
+let meData = null;
+let friendData = null;
+
+let currentMessages = [];
+
+let currentChatData = {};
+
+let currentGameId = null;
+
+let streakSyncLock = false;
+
+let toastTimer = null;
+
+let hiddenGames =
+    new Set();
+
+
+/* =========================================================
+   HIDDEN GAME STORAGE
+========================================================= */
+
+const hiddenStorageKey =
+    `hiddenTttGames_${chatId}`;
+
+function loadHiddenGames(){
+
+    try{
+
+        const raw =
+            localStorage.getItem(
+                hiddenStorageKey
+            );
+
+        if(!raw){
+            return;
+        }
+
+        const parsed =
+            JSON.parse(raw);
+
+        if(Array.isArray(parsed)){
+
+            hiddenGames =
+                new Set(parsed);
+        }
+
+    }catch(error){
+
+        hiddenGames =
+            new Set();
+    }
+}
+
+function saveHiddenGames(){
+
+    localStorage.setItem(
+        hiddenStorageKey,
+        JSON.stringify(
+            [...hiddenGames]
+        )
+    );
+}
+
+loadHiddenGames();
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+function showToast(text){
+
+    clearTimeout(toastTimer);
+
+    toast.textContent =
+        text;
+
+    toast.classList.add("show");
+
+    toastTimer =
+        setTimeout(()=>{
+            toast.classList.remove(
+                "show"
+            );
+        },2300);
+}
+
+
+/* =========================================================
+   BACK
+========================================================= */
+
+backBtn.onclick = () => {
+
+    window.location.href =
+        "friends.html";
+};
+
+
+/* =========================================================
+   LOAD USERS
+========================================================= */
+
+async function loadUsers(){
+
+    const snapshot =
+        await get(
+            ref(db,"users")
+        );
+
+    if(!snapshot.exists()){
+
+        throw new Error(
+            "Data pengguna tidak ditemukan."
+        );
+    }
+
+    const users =
+        snapshot.val();
+
+    meData =
+        users[me];
+
+    friendData =
+        users[friendKey];
+
+    if(!meData){
+
+        throw new Error(
+            "Akun kamu tidak ditemukan."
+        );
+    }
+
+    if(!friendData){
+
+        throw new Error(
+            "Teman tidak ditemukan."
+        );
+    }
+
+    renderFriendProfile();
+}
+
+
+/* =========================================================
+   FRIEND PROFILE
+========================================================= */
+
+function renderFriendProfile(){
+
+    const name =
+        friendData.displayName ||
+        friendData.username ||
+        friendKey;
+
+    friendName.textContent =
+        name;
+
+    /*
+       Profile image
+    */
+
+    friendAvatar.src =
+        friendData.profileImage ||
+        "https://i.imgur.com/P1qJoOk.png";
+
+    friendAvatar.onerror =
+        () => {
+
+            friendAvatar.src =
+                "https://i.imgur.com/P1qJoOk.png";
+        };
+
+
+    /*
+       Verified
+    */
+
+    const role =
+        String(
+            friendData.role || ""
+        ).toLowerCase();
+
+    if(
+        role === "owner" ||
+        role === "co-owner"
+    ){
+
+        verifiedIcon.style.display =
+            "inline-block";
+
+    }else{
+
+        verifiedIcon.style.display =
+            "none";
+    }
+
+    updateFriendStatus(
+        friendData.status || {}
+    );
+}
+
+
+/* =========================================================
+   FRIEND STATUS
+========================================================= */
+
+function updateFriendStatus(status){
+
+    const online =
+        status?.online === true;
+
+    if(online){
+
+        statusDot.classList.add(
+            "online"
+        );
+
+        friendStatus.textContent =
+            "Online";
+
+    }else{
+
+        statusDot.classList.remove(
+            "online"
+        );
+
+        if(status?.lastSeen){
+
+            friendStatus.textContent =
+                "Terakhir aktif " +
+                formatLastSeen(
+                    status.lastSeen
+                );
+
+        }else{
+
+            friendStatus.textContent =
+                "Offline";
+        }
+    }
+}
+
+
+function formatLastSeen(timestamp){
+
+    const date =
+        new Date(
+            Number(timestamp)
+        );
+
+    if(
+        Number.isNaN(
+            date.getTime()
+        )
+    ){
+
+        return "Offline";
+    }
+
+    const diff =
+        Math.floor(
+            (Date.now() - date.getTime())
+            / 1000
+        );
+
+    if(diff < 60){
+        return "baru saja";
+    }
+
+    if(diff < 3600){
+
+        return (
+            Math.floor(diff / 60) +
+            " menit lalu"
+        );
+    }
+
+    if(diff < 86400){
+
+        return (
+            Math.floor(diff / 3600) +
+            " jam lalu"
+        );
+    }
+
+    return date.toLocaleDateString(
+        "id-ID",
+        {
+            day:"2-digit",
+            month:"short"
+        }
+    );
+}
+
+
+/* =========================================================
+   OWN PRESENCE
+========================================================= */
+
+function setupPresence(){
+
+    const connectedRef =
+        ref(db,".info/connected");
+
+    const statusRef =
+        ref(
+            db,
+            `users/${me}/status`
+        );
+
+    onValue(
+        connectedRef,
+        async snapshot => {
+
+            if(snapshot.val() !== true){
+                return;
+            }
+
+            await onDisconnect(
+                statusRef
+            ).set({
+
+                online:false,
+
+                lastSeen:
+                    serverTimestamp()
+            });
+
+            await set(
+                statusRef,
+                {
+
+                    online:true,
+
+                    lastSeen:
+                        serverTimestamp()
+                }
+            );
+        }
+    );
+}
+
+
+/* =========================================================
+   FRIEND STATUS REALTIME
+========================================================= */
+
+function listenFriendStatus(){
+
+    onValue(
+        ref(
+            db,
+            `users/${friendKey}/status`
+        ),
+        snapshot => {
+
+            updateFriendStatus(
+                snapshot.val() || {}
+            );
+        }
+    );
+}
+
+
+/* =========================================================
+   CHAT DATA
+========================================================= */
+
+function listenChatData(){
+
+    onValue(
+        ref(
+            db,
+            `privateChats/${chatId}`
+        ),
+        snapshot => {
+
+            currentChatData =
+                snapshot.val() || {};
+
+            renderStreak(
+                currentChatData.streak || {}
+            );
+
+            renderGame();
+
+            renderStreakInvite();
+        }
+    );
+}
+
+
+/* =========================================================
+   MESSAGES
+========================================================= */
+
+function listenMessages(){
+
+    onValue(
+        ref(
+            db,
+            `privateChats/${chatId}/messages`
+        ),
+        async snapshot => {
+
+            const data =
+                snapshot.val() || {};
+
+            currentMessages =
+                Object.entries(data)
+                    .map(
+                        ([id,value]) => ({
+                            id,
+                            ...(value || {})
+                        })
+                    )
+                    .sort(
+                        (a,b) =>
+                            Number(
+                                a.timestamp || 0
+                            ) -
+                            Number(
+                                b.timestamp || 0
+                            )
+                    );
+
+            renderMessages();
+
+            await syncStreakFromMessages();
+        }
+    );
+}
+
+
+/* =========================================================
+   RENDER MESSAGES
+========================================================= */
+
+function renderMessages(){
+
+    messagesEl.innerHTML = "";
+
+    if(!currentMessages.length){
+
+        messagesEl.appendChild(
+            emptyChat
+        );
+
+        emptyChat.style.display =
+            "flex";
+
+    }else{
+
+        emptyChat.style.display =
+            "none";
+
+        currentMessages.forEach(
+            message => {
+
+                const row =
+                    document.createElement(
+                        "div"
+                    );
+
+                const mine =
+                    normalizeUsername(
+                        message.sender
+                    ) === me;
+
+                row.className =
+                    "message-row " +
+                    (
+                        mine
+                            ? "mine"
+                            : "theirs"
+                    );
+
+                const bubble =
+                    document.createElement(
+                        "div"
+                    );
+
+                bubble.className =
+                    "message";
+
+                const content =
+                    document.createElement(
+                        "div"
+                    );
+
+                content.textContent =
+                    message.text || "";
+
+                const time =
+                    document.createElement(
+                        "div"
+                    );
+
+                time.className =
+                    "message-time";
+
+                time.textContent =
+                    formatTime(
+                        message.timestamp
+                    );
+
+                if(mine){
+
+                    const check =
+                        document.createElement(
+                            "i"
+                        );
+
+                    check.className =
+                        "fa-solid fa-check-double message-check";
+
+                    time.appendChild(
+                        check
+                    );
+                }
+
+                bubble.appendChild(
+                    content
+                );
+
+                bubble.appendChild(
+                    time
+                );
+
+                row.appendChild(
+                    bubble
+                );
+
+                messagesEl.appendChild(
+                    row
+                );
+            }
+        );
+    }
+
+    renderGame();
+
+    renderStreakInvite();
+
+    scrollToBottom();
+}
+
+
+/* =========================================================
+   TIME
+========================================================= */
+
+function formatTime(timestamp){
+
+    if(!timestamp){
+        return "";
+    }
+
+    const date =
+        new Date(
+            Number(timestamp)
+        );
+
+    if(
+        Number.isNaN(
+            date.getTime()
+        )
+    ){
+
+        return "";
+    }
+
+    return date.toLocaleTimeString(
+        "id-ID",
+        {
+            hour:"2-digit",
+            minute:"2-digit"
+        }
+    );
+}
+
+
+/* =========================================================
+   SCROLL
+========================================================= */
+
+function scrollToBottom(){
+
+    requestAnimationFrame(
+        () => {
+
+            messagesEl.scrollTop =
+                messagesEl.scrollHeight;
+        }
+    );
+}
+
+
+/* =========================================================
+   SEND
+========================================================= */
+
+async function sendMessage(){
+
+    const text =
+        messageInput.value.trim();
+
+    if(!text){
+        return;
+    }
+
+
+    /*
+       COMMAND
+    */
+
+    if(text.startsWith("/")){
+
+        const handled =
+            await processCommand(
+                text
+            );
+
+        messageInput.value = "";
+
+        resizeTextarea();
+
+        if(!handled){
+
+            showToast(
+                "Command tidak valid"
+            );
+        }
+
+        return;
+    }
+
+
+    try{
+
+        sendBtn.disabled =
+            true;
+
+        const messagesRef =
+            ref(
+                db,
+                `privateChats/${chatId}/messages`
+            );
+
+        const newMessage =
+            push(messagesRef);
+
+        await set(
+            newMessage,
+            {
+
+                sender:me,
+
+                text:text,
+
+                timestamp:
+                    serverTimestamp()
+            }
+        );
+
+
+        await set(
+            ref(
+                db,
+                `privateChats/${chatId}/meta/lastReadAt/${me}`
+            ),
+            serverTimestamp()
+        );
+
+        messageInput.value = "";
+
+        resizeTextarea();
+
+        scrollToBottom();
+
+    }catch(error){
+
+        console.error(error);
+
+        showToast(
+            "Pesan gagal dikirim."
+        );
+
+    }finally{
+
+        sendBtn.disabled =
+            false;
+    }
+}
+
+
+/* =========================================================
+   COMMAND SYSTEM
+========================================================= */
+
+function isPrivileged(){
+
+    const role =
+        String(
+            meData?.role || ""
+        ).toLowerCase();
+
+    return (
+        role === "owner" ||
+        role === "co-owner" ||
+        role === "admin"
+    );
+}
+
+
+function matchStreakPlus(text){
+
+    return text.match(
+        /^\/streakplus\s+(\d+)$/i
+    );
+}
+
+
+function matchStreakMinus(text){
+
+    return text.match(
+        /^\/streakminus\s+(\d+)$/i
+    );
+}
+
+
+async function processCommand(text){
+
+    const plus =
+        matchStreakPlus(text);
+
+    const minus =
+        matchStreakMinus(text);
+
+    if(!plus && !minus){
+
+        return false;
+    }
+
+    if(!isPrivileged()){
+
+        showToast(
+            "Command tidak tersedia."
+        );
+
+        return true;
+    }
+
+    const amount =
+        Number(
+            (plus || minus)[1]
+        );
+
+    if(
+        !Number.isSafeInteger(amount) ||
+        amount <= 0
+    ){
+
+        showToast(
+            "Command tidak valid"
+        );
+
+        return true;
+    }
+
+    await changeStreak(
+        plus
+            ? "plus"
+            : "minus",
+        amount
+    );
+
+    return true;
+}
+
+
+/* =========================================================
+   CHANGE STREAK
+========================================================= */
+
+async function changeStreak(
+    type,
+    amount
+){
+
+    try{
+
+        const streakRef =
+            ref(
+                db,
+                `privateChats/${chatId}/streak`
+            );
+
+        let resultCount = 0;
+
+        await runTransaction(
+            streakRef,
+            current => {
+
+                current =
+                    current || {};
+
+                const oldCount =
+                    Number(
+                        current.count || 0
+                    );
+
+                let newCount;
+
+                if(type === "plus"){
+
+                    newCount =
+                        oldCount + amount;
+
+                }else{
+
+                    newCount =
+                        Math.max(
+                            0,
+                            oldCount - amount
+                        );
+                }
+
+                resultCount =
+                    newCount;
+
+                return {
+
+                    ...current,
+
+                    count:
+                        newCount,
+
+                    enabled:
+                        newCount > 0,
+
+                    lastCompletedDate:
+                        dateKey(),
+
+                    manual:true
+                };
+            }
+        );
+
+        showToast(
+
+            type === "plus"
+
+                ? `Streak +${amount} • Sekarang ${resultCount}`
+
+                : `Streak -${amount} • Sekarang ${resultCount}`
+        );
+
+    }catch(error){
+
+        console.error(error);
+
+        showToast(
+            "Gagal mengubah streak."
+        );
+    }
+}
+
+
+/* =========================================================
+   DATE
+========================================================= */
+
+function dateKey(
+    date = new Date()
+){
+
+    const y =
+        date.getFullYear();
+
+    const m =
+        String(
+            date.getMonth() + 1
+        ).padStart(2,"0");
+
+    const d =
+        String(
+            date.getDate()
+        ).padStart(2,"0");
+
+    return `${y}-${m}-${d}`;
+}
+
+
+function addDays(
+    date,
+    amount
+){
+
+    const copy =
+        new Date(date);
+
+    copy.setDate(
+        copy.getDate() + amount
+    );
+
+    return copy;
+}
+
+
+/* =========================================================
+   STREAK CALCULATION
+========================================================= */
+
+function getDailyParticipation(){
+
+    const days = {};
+
+    currentMessages.forEach(
+        message => {
+
+            const sender =
+                normalizeUsername(
+                    message.sender
+                );
+
+            if(
+                sender !== me &&
+                sender !== friendKey
+            ){
+                return;
+            }
+
+            if(!message.timestamp){
+                return;
+            }
+
+            const day =
+                dateKey(
+                    new Date(
+                        Number(
+                            message.timestamp
+                        )
+                    )
+                );
+
+            if(!days[day]){
+                days[day] = {};
+            }
+
+            days[day][sender] =
+                true;
+        }
+    );
+
+    return days;
+}
+
+
+function getCompletedDates(){
+
+    const days =
+        getDailyParticipation();
+
+    const completed =
+        new Set();
+
+    Object.keys(days)
+        .forEach(
+            day => {
+
+                if(
+                    days[day]?.[me] &&
+                    days[day]?.[friendKey]
+                ){
+
+                    completed.add(day);
+                }
+            }
+        );
+
+    return completed;
+}
+
+
+function calculateRealStreak(){
+
+    const completed =
+        getCompletedDates();
+
+    const today =
+        dateKey();
+
+    const yesterday =
+        dateKey(
+            addDays(
+                new Date(),
+                -1
+            )
+        );
+
+    let anchor = null;
+
+    if(
+        completed.has(today)
+    ){
+
+        anchor =
+            today;
+
+    }else if(
+        completed.has(yesterday)
+    ){
+
+        anchor =
+            yesterday;
+
+    }else{
+
+        return {
+
+            count:0,
+
+            lastCompletedDate:null,
+
+            alive:false
+        };
+    }
+
+    let count = 0;
+
+    let cursor =
+        new Date(anchor);
+
+    while(
+        completed.has(
+            dateKey(cursor)
+        )
+    ){
+
+        count++;
+
+        cursor =
+            addDays(
+                cursor,
+                -1
+            );
+    }
+
+    return {
+
+        count,
+
+        lastCompletedDate:
+            anchor,
+
+        alive:true
+    };
+}
+
+
+/* =========================================================
+   STREAK SYNC
+========================================================= */
+
+async function syncStreakFromMessages(){
+
+    if(streakSyncLock){
+        return;
+    }
+
+    const streak =
+        currentChatData.streak || {};
+
+    if(
+        streak.enabled !== true
+    ){
+        return;
+    }
+
+    /*
+       Command manual tidak langsung
+       ditimpa kalkulasi otomatis.
+    */
+
+    if(
+        streak.manual === true
+    ){
+        return;
+    }
+
+    const calculated =
+        calculateRealStreak();
+
+    const currentCount =
+        Number(
+            streak.count || 0
+        );
+
+    const currentDate =
+        streak.lastCompletedDate ||
+        null;
+
+    if(
+        currentCount ===
+            calculated.count &&
+        currentDate ===
+            calculated.lastCompletedDate
+    ){
+
+        return;
+    }
+
+    try{
+
+        streakSyncLock =
+            true;
+
+        await update(
+            ref(
+                db,
+                `privateChats/${chatId}/streak`
+            ),
+            {
+
+                count:
+                    calculated.count,
+
+                enabled:
+                    calculated.alive,
+
+                lastCompletedDate:
+                    calculated.lastCompletedDate,
+
+                manual:false
+            }
+        );
+
+    }catch(error){
+
+        console.error(
+            "Streak sync:",
+            error
+        );
+
+    }finally{
+
+        streakSyncLock =
+            false;
+    }
+}
+
+
+/* =========================================================
+   RENDER STREAK
+========================================================= */
+
+function renderStreak(streak){
+
+    const count =
+        Number(
+            streak.count || 0
+        );
+
+    streakCount.textContent =
+        count;
+
+    if(
+        streak.enabled === true &&
+        count > 0
+    ){
+
+        streakDisplay.classList.add(
+            "active"
+        );
+
+    }else{
+
+        streakDisplay.classList.remove(
+            "active"
+        );
+    }
+}
+
+
+/* =========================================================
+   STREAK INVITE
+========================================================= */
+
+function renderStreakInvite(){
+
+    const invite =
+        currentChatData.streakInvite;
+
+    if(!invite){
+        return;
+    }
+
+    if(
+        normalizeUsername(
+            invite.from
+        ) === me
+    ){
+        return;
+    }
+
+    const old =
+        document.querySelector(
+            ".streak-invite"
+        );
+
+    if(old){
+        old.remove();
+    }
+
+    const container =
+        document.createElement(
+            "div"
+        );
+
+    container.className =
+        "game-container streak-invite";
+
+    container.innerHTML = `
+
+        <div class="streak-invite">
+
+            <div class="invite-title">
+
+                <i class="fa-solid fa-fire"></i>
+
+                Streak Invitation
+
+            </div>
+
+            <div class="invite-text">
+
+                ${escapeHtml(
+                    invite.from ||
+                    friendKey
+                )}
+
+                ingin memulai streak denganmu.
+
+            </div>
+
+            <div class="invite-actions">
+
+                <button
+                    class="accept"
+                    data-streak-accept>
+
+                    <i class="fa-solid fa-check"></i>
+
+                    Terima
+
+                </button>
+
+                <button
+                    class="decline"
+                    data-streak-decline>
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                    Tolak
+
+                </button>
+
+            </div>
+
+        </div>
+    `;
+
+    messagesEl.appendChild(
+        container
+    );
+
+    container
+        .querySelector(
+            "[data-streak-accept]"
+        )
+        .onclick =
+        acceptStreakInvite;
+
+    container
+        .querySelector(
+            "[data-streak-decline]"
+        )
+        .onclick =
+        declineStreakInvite;
+}
+
+
+/* =========================================================
+   ACCEPT STREAK
+========================================================= */
+
+async function acceptStreakInvite(){
+
+    await update(
+        ref(db),
+        {
+
+            [`privateChats/${chatId}/streak`]:{
+
+                enabled:true,
+
+                count:1,
+
+                lastCompletedDate:
+                    dateKey(),
+
+                manual:false,
+
+                participants:{
+
+                    [me]:{
+                        lastMessageDate:
+                            dateKey()
+                    },
+
+                    [friendKey]:{
+                        lastMessageDate:
+                            dateKey()
+                    }
+                }
+            },
+
+            [`privateChats/${chatId}/streakInvite`]:
+                null
+        }
+    );
+
+    showToast(
+        "Streak berhasil dimulai."
+    );
+}
+
+
+/* =========================================================
+   DECLINE STREAK
+========================================================= */
+
+async function declineStreakInvite(){
+
+    await set(
+        ref(
+            db,
+            `privateChats/${chatId}/streakInvite`
+        ),
+        null
+    );
+
+    showToast(
+        "Undangan streak ditolak."
+    );
+}
+
+
+/* =========================================================
+   TIC TAC TOE INVITE
+========================================================= */
+
+async function inviteTicTacToe(){
+
+    gameMenu.classList.remove(
+        "show"
+    );
+
+    const gamesRef =
+        ref(
+            db,
+            `privateChats/${chatId}/games/ticTacToe`
+        );
+
+    const game =
+        push(gamesRef);
+
+    const gameId =
+        game.key;
+
+    await set(
+        game,
+        {
+
+            playerX:me,
+
+            playerO:friendKey,
+
+            board:[
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+
+            turn:me,
+
+            status:"invited",
+
+            winner:"",
+
+            invitedBy:me,
+
+            timestamp:
+                serverTimestamp()
+        }
+    );
+
+    hiddenGames.delete(
+        gameId
+    );
+
+    saveHiddenGames();
+
+    currentGameId =
+        gameId;
+
+    showToast(
+        "Undangan Tic Tac Toe dikirim."
+    );
+}
+
+
+/* =========================================================
+   GET GAMES
+========================================================= */
+
+function getGameEntries(){
+
+    const games =
+        currentChatData
+            ?.games
+            ?.ticTacToe ||
+        {};
+
+    return Object.entries(
+        games
+    )
+    .map(
+        ([id,game]) => ({
+            id,
+            ...(game || {})
+        })
+    )
+    .sort(
+        (a,b) =>
+            Number(
+                a.timestamp || 0
+            ) -
+            Number(
+                b.timestamp || 0
+            )
+    );
+}
+
+
+function chooseGame(){
+
+    const games =
+        getGameEntries();
+
+    if(!games.length){
+        return null;
+    }
+
+    /*
+       Kalau ada game aktif,
+       prioritaskan game tersebut.
+    */
+
+    if(currentGameId){
+
+        const active =
+            games.find(
+                game =>
+                    game.id ===
+                    currentGameId &&
+                    !hiddenGames.has(
+                        game.id
+                    )
+            );
+
+        if(active){
+            return active;
+        }
+    }
+
+
+    const playing =
+        games
+            .filter(
+                game =>
+                    game.status === "playing" &&
+                    !hiddenGames.has(
+                        game.id
+                    )
+            )
+            .at(-1);
+
+    if(playing){
+        return playing;
+    }
+
+
+    const incoming =
+        games
+            .filter(
+                game =>
+                    game.status === "invited" &&
+                    normalizeUsername(
+                        game.invitedBy
+                    ) !== me &&
+                    !hiddenGames.has(
+                        game.id
+                    )
+            )
+            .at(-1);
+
+    if(incoming){
+        return incoming;
+    }
+
+
+    const latest =
+        games
+            .filter(
+                game =>
+                    !hiddenGames.has(
+                        game.id
+                    )
+            )
+            .at(-1);
+
+    return latest || null;
+}
+
+
+/* =========================================================
+   RENDER GAME
+========================================================= */
+
+function renderGame(){
+
+    const old =
+        document.querySelector(
+            ".game-container:not(.streak-invite)"
+        );
+
+    if(old){
+        old.remove();
+    }
+
+    const game =
+        chooseGame();
+
+    if(!game){
+        return;
+    }
+
+    currentGameId =
+        game.id;
+
+    const container =
+        document.createElement(
+            "div"
+        );
+
+    container.className =
+        "game-container";
+
+    const card =
+        document.createElement(
+            "div"
+        );
+
+    card.className =
+        "game-card";
+
+
+    /* INVITATION */
+
+    if(
+        game.status === "invited"
+    ){
+
+        const incoming =
+            normalizeUsername(
+                game.invitedBy
+            ) !== me;
+
+        if(incoming){
+
+            card.innerHTML = `
+
+                <div class="game-head">
+
+                    <div class="game-title">
+
+                        <i class="fa-solid fa-gamepad"></i>
+
+                        Tic Tac Toe
+
+                    </div>
+
+                    <button
+                        class="game-close"
+                        data-game-close>
+
+                        <i class="fa-solid fa-xmark"></i>
+
+                    </button>
+
+                </div>
+
+                <div class="invite-text">
+
+                    ${escapeHtml(
+                        game.invitedBy ||
+                        friendKey
+                    )}
+
+                    mengundangmu bermain.
+
+                </div>
+
+                <div class="invite-actions">
+
+                    <button
+                        class="accept"
+                        data-game-accept>
+
+                        <i class="fa-solid fa-check"></i>
+
+                        Terima
+
+                    </button>
+
+                    <button
+                        class="decline"
+                        data-game-decline>
+
+                        <i class="fa-solid fa-xmark"></i>
+
+                        Tolak
+
+                    </button>
+
+                </div>
+            `;
+
+            container.appendChild(
+                card
+            );
+
+            messagesEl.appendChild(
+                container
+            );
+
+            card
+                .querySelector(
+                    "[data-game-close]"
+                )
+                .onclick =
+                () =>
+                    hideGame(
+                        game.id
+                    );
+
+            card
+                .querySelector(
+                    "[data-game-accept]"
+                )
+                .onclick =
+                () =>
+                    acceptGame(
+                        game.id
+                    );
+
+            card
+                .querySelector(
+                    "[data-game-decline]"
+                )
+                .onclick =
+                () =>
+                    declineGame(
+                        game.id
+                    );
+
+            return;
+        }
+
+
+        /* INVITE YANG DIKIRIM */
+
+        card.innerHTML = `
+
+            <div class="game-head">
+
+                <div class="game-title">
+
+                    <i class="fa-solid fa-gamepad"></i>
+
+                    Tic Tac Toe
+
+                </div>
+
+                <button
+                    class="game-close"
+                    data-game-close>
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                </button>
+
+            </div>
+
+            <div class="invite-text">
+
+                Menunggu
+                ${escapeHtml(friendKey)}
+                menerima undangan...
+
+            </div>
+        `;
+
+        container.appendChild(
+            card
+        );
+
+        messagesEl.appendChild(
+            container
+        );
+
+        card
+            .querySelector(
+                "[data-game-close]"
+            )
+            .onclick =
+            () =>
+                hideGame(
+                    game.id
+                );
+
+        return;
+    }
+
+
+    /* GAME */
+
+    const board =
+        normalizeBoard(
+            game.board
+        );
+
+    const playing =
+        game.status === "playing";
+
+    let turnText = "";
+
+    if(playing){
+
+        turnText =
+            normalizeUsername(
+                game.turn
+            ) === me
+
+                ? "Giliran kamu"
+
+                : `Giliran ${
+                    game.turn
+                }`;
+
+    }else{
+
+        if(
+            game.winner === "draw"
+        ){
+
+            turnText =
+                "Permainan seri";
+
+        }else if(
+            game.winner
+        ){
+
+            turnText =
+                normalizeUsername(
+                    game.winner
+                ) === me
+
+                    ? "Kamu menang"
+
+                    : `${game.winner} menang`;
+
+        }else{
+
+            turnText =
+                "Permainan selesai";
+        }
+    }
+
+
+    card.innerHTML = `
+
+        <div class="game-head">
+
+            <div class="game-title">
+
+                <i class="fa-solid fa-gamepad"></i>
+
+                Tic Tac Toe
+
+            </div>
+
+            <button
+                class="game-close"
+                data-game-close
+                title="Tutup">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+
+        <div class="game-players">
+
+            <span class="player-x">
+
+                ${escapeHtml(
+                    game.playerX || ""
+                )}
+
+                [X]
+
+            </span>
+
+            <span>
+                vs
+            </span>
+
+            <span class="player-o">
+
+                ${escapeHtml(
+                    game.playerO || ""
+                )}
+
+                [O]
+
+            </span>
+
+        </div>
+
+
+        <div class="game-board">
+
+            ${board.map(
+                (cell,index) => `
+
+                <button
+                    class="
+                        game-cell
+                        ${
+                            cell === "X"
+                                ? "x"
+                                : cell === "O"
+                                    ? "o"
+                                    : ""
+                        }
+                    "
+                    data-cell="${index}"
+                    ${
+                        (
+                            !!cell ||
+                            !playing ||
+                            normalizeUsername(
+                                game.turn
+                            ) !== me
+                        )
+                            ? "disabled"
+                            : ""
+                    }>
+
+                    ${cell || ""}
+
+                </button>
+
+            `).join("")}
+
+        </div>
+
+
+        <div class="game-turn">
+
+            ${escapeHtml(
+                turnText
+            )}
+
+        </div>
+
+
+        ${
+            !playing
+                ? `
+
+                <div class="game-actions">
+
+                    <button
+                        class="small-game-btn"
+                        data-rematch>
+
+                        <i class="fa-solid fa-rotate"></i>
+
+                        Main Lagi
+
+                    </button>
+
+                </div>
+
+                `
+                : ""
+        }
+    `;
+
+    container.appendChild(
+        card
+    );
+
+    messagesEl.appendChild(
+        container
+    );
+
+
+    card
+        .querySelector(
+            "[data-game-close]"
+        )
+        .onclick =
+        () =>
+            hideGame(
+                game.id
+            );
+
+
+    card
+        .querySelectorAll(
+            "[data-cell]"
+        )
+        .forEach(
+            button => {
+
+                button.onclick =
+                    () => {
+
+                        const index =
+                            Number(
+                                button.dataset.cell
+                            );
+
+                        makeMove(
+                            game.id,
+                            index
+                        );
+                    };
+            }
+        );
+
+
+    const rematch =
+        card.querySelector(
+            "[data-rematch]"
+        );
+
+    if(rematch){
+
+        rematch.onclick =
+            () =>
+                rematchGame(
+                    game
+                );
+    }
+}
+
+
+/* =========================================================
+   BOARD
+========================================================= */
+
+function normalizeBoard(board){
+
+    return Array.from(
+        {length:9},
+        (_,index) =>
+            board?.[index] || ""
+    );
+}
+
+
+/* =========================================================
+   HIDE GAME
+========================================================= */
+
+function hideGame(gameId){
+
+    hiddenGames.add(
+        gameId
+    );
+
+    saveHiddenGames();
+
+    if(
+        currentGameId === gameId
+    ){
+
+        currentGameId =
+            null;
+    }
+
+    renderGame();
+}
+
+
+/* =========================================================
+   ACCEPT GAME
+========================================================= */
+
+async function acceptGame(gameId){
+
+    const gameRef =
+        ref(
+            db,
+            `privateChats/${chatId}/games/ticTacToe/${gameId}`
+        );
+
+    await runTransaction(
+        gameRef,
+        current => {
+
+            if(!current){
+                return;
+            }
+
+            if(
+                current.status !== "invited"
+            ){
+                return;
+            }
+
+            if(
+                normalizeUsername(
+                    current.invitedBy
+                ) === me
+            ){
+                return;
+            }
+
+            return {
+
+                ...current,
+
+                status:"playing",
+
+                turn:
+                    current.playerX
+            };
+        }
+    );
+
+    hiddenGames.delete(
+        gameId
+    );
+
+    saveHiddenGames();
+
+    currentGameId =
+        gameId;
+
+    showToast(
+        "Game dimulai."
+    );
+}
+
+
+/* =========================================================
+   DECLINE GAME
+========================================================= */
+
+async function declineGame(gameId){
+
+    await update(
+        ref(db),
+        {
+
+            [`privateChats/${chatId}/games/ticTacToe/${gameId}/status`]:
+                "declined",
+
+            [`privateChats/${chatId}/games/ticTacToe/${gameId}/winner`]:
+                "declined"
+        }
+    );
+
+    hideGame(
+        gameId
+    );
+
+    showToast(
+        "Undangan ditolak."
+    );
+}
+
+
+/* =========================================================
+   MAKE MOVE
+========================================================= */
+
+async function makeMove(
+    gameId,
+    index
+){
+
+    if(
+        !Number.isInteger(index) ||
+        index < 0 ||
+        index > 8
+    ){
+
+        return;
+    }
+
+    const gameRef =
+        ref(
+            db,
+            `privateChats/${chatId}/games/ticTacToe/${gameId}`
+        );
+
+    await runTransaction(
+        gameRef,
+        current => {
+
+            if(!current){
+                return;
+            }
+
+            if(
+                current.status !== "playing"
+            ){
+
+                return;
+            }
+
+            if(
+                normalizeUsername(
+                    current.turn
+                ) !== me
+            ){
+
+                return;
+            }
+
+            const board =
+                normalizeBoard(
+                    current.board
+                );
+
+            if(board[index]){
+                return;
+            }
+
+            const mark =
+                normalizeUsername(
+                    current.playerX
+                ) === me
+                    ? "X"
+                    : "O";
+
+            board[index] =
+                mark;
+
+            const winnerMark =
+                checkWinnerMark(
+                    board
+                );
+
+            let status =
+                "playing";
+
+            let winner =
+                "";
+
+            let nextTurn =
+                normalizeUsername(
+                    current.playerX
+                ) === me
+                    ? current.playerO
+                    : current.playerX;
+
+
+            if(winnerMark){
+
+                status =
+                    "finished";
+
+                winner =
+                    winnerMark === "X"
+                        ? current.playerX
+                        : current.playerO;
+
+                nextTurn =
+                    "";
+
+            }else if(
+                board.every(Boolean)
+            ){
+
+                status =
+                    "finished";
+
+                winner =
+                    "draw";
+
+                nextTurn =
+                    "";
+            }
+
+
+            return {
+
+                ...current,
+
+                board,
+
+                turn:
+                    nextTurn,
+
+                status,
+
+                winner
+            };
+        }
+    );
+}
+
+
+/* =========================================================
+   CHECK WINNER
+========================================================= */
+
+function checkWinnerMark(board){
+
+    const wins = [
+
+        [0,1,2],
+        [3,4,5],
+        [6,7,8],
+
+        [0,3,6],
+        [1,4,7],
+        [2,5,8],
+
+        [0,4,8],
+        [2,4,6]
+    ];
+
+    for(
+        const [
+            a,
+            b,
+            c
+        ]
+        of wins
+    ){
+
+        if(
+            board[a] &&
+            board[a] === board[b] &&
+            board[a] === board[c]
+        ){
+
+            return board[a];
+        }
+    }
+
+    return "";
+}
+
+
+/* =========================================================
+   REMATCH
+========================================================= */
+
+async function rematchGame(){
+
+    const gamesRef =
+        ref(
+            db,
+            `privateChats/${chatId}/games/ticTacToe`
+        );
+
+    const game =
+        push(gamesRef);
+
+    const gameId =
+        game.key;
+
+    await set(
+        game,
+        {
+
+            playerX:me,
+
+            playerO:friendKey,
+
+            board:[
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+            ],
+
+            turn:me,
+
+            status:"invited",
+
+            winner:"",
+
+            invitedBy:me,
+
+            timestamp:
+                serverTimestamp()
+        }
+    );
+
+    hiddenGames.delete(
+        gameId
+    );
+
+    saveHiddenGames();
+
+    currentGameId =
+        gameId;
+
+    showToast(
+        "Undangan rematch dikirim."
+    );
+}
+
+
+/* =========================================================
+   ESCAPE HTML
+========================================================= */
+
+function escapeHtml(value){
+
+    return String(
+        value ?? ""
+    )
+    .replaceAll(
+        "&",
+        "&amp;"
+    )
+    .replaceAll(
+        "<",
+        "&lt;"
+    )
+    .replaceAll(
+        ">",
+        "&gt;"
+    )
+    .replaceAll(
+        '"',
+        "&quot;"
+    )
+    .replaceAll(
+        "'",
+        "&#039;"
+    );
+}
+
+
+/* =========================================================
+   TEXTAREA
+========================================================= */
+
+function resizeTextarea(){
+
+    messageInput.style.height =
+        "auto";
+
+    messageInput.style.height =
+        Math.min(
+            messageInput.scrollHeight,
+            125
+        ) + "px";
+}
+
+messageInput.addEventListener(
+    "input",
+    resizeTextarea
+);
+
+
+/* =========================================================
+   ENTER
+========================================================= */
+
+messageInput.addEventListener(
+    "keydown",
+    event => {
+
+        if(
+            event.key === "Enter" &&
+            !event.shiftKey
+        ){
+
+            event.preventDefault();
+
+            sendMessage();
+        }
+    }
+);
+
+
+/* =========================================================
+   SEND BUTTON
+========================================================= */
+
+sendBtn.onclick =
+    sendMessage;
+
+
+/* =========================================================
+   GAME MENU
+========================================================= */
+
+gameMenuBtn.onclick =
+    event => {
+
+        event.stopPropagation();
+
+        gameMenu.classList.toggle(
+            "show"
+        );
+    };
+
+
+gameMenu.onclick =
+    event => {
+
+        event.stopPropagation();
+    };
+
+
+document.addEventListener(
+    "click",
+    () => {
+
+        gameMenu.classList.remove(
+            "show"
+        );
+    }
+);
+
+
+tttInviteBtn.onclick =
+    inviteTicTacToe;
+
+
+/* =========================================================
+   MARK READ
+========================================================= */
+
+async function markChatRead(){
+
+    try{
+
+        await set(
+            ref(
+                db,
+                `privateChats/${chatId}/meta/lastReadAt/${me}`
+            ),
+            serverTimestamp()
+        );
+
+    }catch(error){
+
+        console.error(
+            "Read state:",
+            error
+        );
+    }
+}
+
+
+/* =========================================================
+   INIT
+========================================================= */
+
+async function init(){
+
+    try{
+
+        await loadUsers();
+
+        setupPresence();
+
+        listenFriendStatus();
+
+        listenChatData();
+
+        listenMessages();
+
+        await markChatRead();
+
+        loading.style.display =
+            "none";
+
+    }catch(error){
+
+        console.error(error);
+
+        loading.innerHTML = `
+
+            <i class="fa-solid fa-triangle-exclamation"></i>
+
+            <span>
+                ${escapeHtml(
+                    error.message ||
+                    "Chat gagal dibuka."
+                )}
+            </span>
+
+        `;
+    }
+}
+
+init();
+
+</script>
+
+</body>
+</html>

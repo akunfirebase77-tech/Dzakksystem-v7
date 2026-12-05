@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lovers Percen | DzakkSystem</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+body {
+    /* Background Pinky Gradient */
+    background: linear-gradient(135deg, #fff0f5 0%, #ffc0cb 100%);
+    color: #d63384; /* Pink Tua untuk teks */
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%; max-width: 450px;
+    background: rgba(255, 255, 255, 0.8); /* Putih Transparan */
+    backdrop-filter: blur(20px);
+    border: 2px solid #fff;
+    border-radius: 30px;
+    padding: 40px 30px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(255, 105, 180, 0.3); /* Bayangan Pink */
+    position: relative;
+    z-index: 1;
+}
+
+h2 { 
+    font-size: 28px; font-weight: 800; margin-bottom: 5px; 
+    color: #ff1493; /* Deep Pink */
+    letter-spacing: 1px; 
+}
+p.subtitle { font-size: 14px; color: #db7093; margin-bottom: 30px; font-weight: 500; }
+
+/* AREA INPUT DENGAN LOVE DI TENGAH */
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px; /* Jarak antar elemen */
+    margin-bottom: 40px;
+}
+
+.textbox {
+    width: 100%;
+    background: #fff;
+    border: 2px solid #ffb7c5; /* Border Pink Muda */
+    color: #d63384;
+    padding: 15px;
+    border-radius: 15px;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+    font-weight: 600;
+}
+.textbox::placeholder { color: #ffb7c5; }
+.textbox:focus { border-color: #ff1493; box-shadow: 0 0 10px rgba(255, 20, 147, 0.2); }
+
+/* LOVE ICON DI TENGAH (Dijauhkan) */
+.love-center {
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px; height: 60px;
+    background: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    border: 3px solid #ffb7c5;
+    z-index: 5;
+    transition: all 0.5s ease;
+    box-shadow: 0 5px 15px rgba(255, 105, 180, 0.2);
+}
+
+.love-icon { font-size: 28px; color: #ffb7c5; transition: 0.5s; }
+
+/* EFEK SAAT HASIL MUNCUL */
+.love-center.active {
+    border-color: #ff1493;
+    background: #ffebf3;
+    box-shadow: 0 0 25px rgba(255, 20, 147, 0.6);
+    animation: heartbeat 1.2s infinite;
+}
+.love-center.active .love-icon { color: #ff1493; text-shadow: 0 0 10px #ff1493; }
+
+@keyframes heartbeat {
+    0% { transform: translate(-50%, -50%) scale(1); }
+    15% { transform: translate(-50%, -50%) scale(1.15); }
+    30% { transform: translate(-50%, -50%) scale(1); }
+    45% { transform: translate(-50%, -50%) scale(1.15); }
+    60% { transform: translate(-50%, -50%) scale(1); }
+}
+
+/* TOMBOL ACTION */
+.btn-group { display: flex; gap: 15px; }
+
+.btn-check {
+    flex: 2;
+    background: linear-gradient(90deg, #ff69b4, #ff1493);
+    color: #fff;
+    border: none;
+    padding: 15px;
+    border-radius: 15px;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: 0.3s;
+    box-shadow: 0 10px 20px rgba(255, 20, 147, 0.3);
+}
+.btn-check:hover { transform: translateY(-2px); box-shadow: 0 15px 30px rgba(255, 20, 147, 0.5); }
+
+.btn-cancel {
+    flex: 1;
+    background: #fff;
+    color: #ff69b4;
+    border: 2px solid #ffb7c5;
+    padding: 15px;
+    border-radius: 15px;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.btn-cancel:hover { background: #fff0f5; border-color: #ff1493; }
+
+/* HASIL PERSENTASE */
+.result-area {
+    margin-top: 30px;
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.percentage-text {
+    font-size: 50px; font-weight: 800;
+    color: #ff1493;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 0px #fff;
+}
+.message-text { font-size: 15px; color: #db7093; line-height: 1.6; font-weight: 600; }
+
+/* FOOTER TEXT */
+.footer-text {
+    margin-top: 30px;
+    font-size: 12px;
+    color: #ff69b4;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    opacity: 0.8;
+}
+
+.back-link {
+    display: block; margin-top: 15px;
+    color: #db7093; text-decoration: none; font-size: 13px;
+    transition: 0.3s;
+}
+.back-link:hover { color: #ff1493; }
+
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Lovers Calculator</h2>
+    <p class="subtitle">Cek takdir cinta kalian </p>
+
+    <div class="input-wrapper">
+        <input type="text" id="name1" class="textbox" placeholder="Nama Kamu">
+        
+        <!-- LOVE DI TENGAH -->
+        <div class="love-center" id="loveIcon">
+            <i class="fa-solid fa-heart love-icon"></i>
+        </div>
+
+        <input type="text" id="name2" class="textbox" placeholder="Nama Dia">
+    </div>
+
+    <div class="btn-group">
+        <button onclick="calculateLove()" class="btn-check">Cek Sekarang</button>
+        <button onclick="resetForm()" class="btn-cancel">Batal</button>
+    </div>
+
+    <div class="result-area" id="resultArea">
+        <div class="percentage-text" id="percentValue">0%</div>
+        <div class="message-text" id="loveMessage">...</div>
+    </div>
+
+    <div class="footer-text">
+        tes kecocokan kamu sama crush
+    </div>
+
+    <a href="home.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Kembali ke Home</a>
+</div>
+
+<script>
+function calculateLove() {
+    const name1 = document.getElementById('name1').value.trim();
+    const name2 = document.getElementById('name2').value.trim();
+    const loveIcon = document.getElementById('loveIcon');
+    const resultArea = document.getElementById('resultArea');
+    const percentValue = document.getElementById('percentValue');
+    const loveMessage = document.getElementById('loveMessage');
+
+    if (!name1 || !name2) {
+        alert("Isi dulu nama kamu dan dia dong! ");
+        return;
+    }
+
+    // Reset Animasi
+    loveIcon.classList.remove('active');
+    resultArea.style.display = 'none';
+
+    // Simulasi Loading Angka Naik
+    let tempPercent = 0;
+    const interval = setInterval(() => {
+        tempPercent += Math.floor(Math.random() * 5) + 2;
+        if (tempPercent > 100) tempPercent = 100;
+        percentValue.innerText = tempPercent + "%";
+    }, 30);
+
+    setTimeout(() => {
+        clearInterval(interval);
+        
+        // LOGIKA PROBABILITAS TINGGI (Range 50 - 100)
+        // Math.random() * 51 menghasilkan 0-50, ditambah 50 jadi 50-100
+        const finalPercent = Math.floor(Math.random() * 51) + 50; 
+        
+        percentValue.innerText = finalPercent + "%";
+        resultArea.style.display = 'block';
+        
+        // Aktifkan Animasi Love Merah/Pink
+        loveIcon.classList.add('active');
+
+        // Pesan Lucu
+        let msg = "";
+        if (finalPercent < 70) {
+            msg = "Hmm, masih butuh usaha keras nih biar dapetin hatinya! ";
+        } else if (finalPercent < 90) {
+            msg = "Wihh! Kalian cocok banget! Gaspolin aja langsung! ";
+        } else {
+            msg = "ANJIRRRR! DEFINISI JODOH DUNIA AKHIRAT! NIKAHIN SEKARANG! ";
+        }
+        loveMessage.innerText = msg;
+
+    }, 1200); // Loading 1.2 detik
+}
+
+function resetForm() {
+    document.getElementById('name1').value = "";
+    document.getElementById('name2').value = "";
+    document.getElementById('resultArea').style.display = "none";
+    document.getElementById('loveIcon').classList.remove('active');
+    document.getElementById('percentValue').innerText = "0%";
+}
+</script>
+
+</body>
+</html>

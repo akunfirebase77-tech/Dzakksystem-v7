@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Detail Pertanyaan | Anonymous</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #000;
+    color: #fff;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 500px;
+    margin: 0 auto;
+    padding-bottom: 110px;
+}
+
+/* HEADER */
+.header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.back-btn {
+    color: #666;
+    text-decoration: none;
+    font-size: 20px;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    color: #fff;
+}
+
+.header h2 {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* KARTU PERTANYAAN UTAMA */
+.main-question {
+    background: #0a0a0a;
+    border: 1px solid #333;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.q-label {
+    font-size: 10px;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.q-text {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: #fff;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.q-meta {
+    margin-top: 15px;
+    font-size: 11px;
+    color: #777;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.question-bubble-btn {
+    margin-top: 18px;
+}
+
+/* DAFTAR JAWABAN */
+.section-title {
+    font-size: 12px;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #222;
+    padding-bottom: 8px;
+}
+
+.reply-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.reply-card {
+    background: #0f0f0f;
+    border-left: 3px solid #fff;
+    padding: 15px;
+    border-radius: 0 8px 8px 0;
+    position: relative;
+}
+
+.reply-user {
+    font-size: 12px;
+    font-weight: 700;
+    color: #888;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-wrap: anywhere;
+}
+
+.reply-user i {
+    font-size: 10px;
+    color: #777;
+    flex-shrink: 0;
+}
+
+.reply-text {
+    font-size: 14px;
+    color: #ddd;
+    line-height: 1.6;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+/* TOMBOL BUBBLE */
+.btn-make-bubble {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 9px 14px;
+    border-radius: 22px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+.btn-make-bubble:hover {
+    background: #fff;
+    color: #000;
+    border-color: #fff;
+}
+
+.btn-make-bubble:active {
+    transform: scale(0.97);
+}
+
+.empty-reply {
+    text-align: center;
+    color: #555;
+    font-size: 13px;
+    padding: 20px 0;
+    font-style: italic;
+}
+
+/* INPUT BALASAN */
+.input-area {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(0,0,0,0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: 1px solid #222;
+    padding: 15px 20px;
+    display: flex;
+    gap: 10px;
+    z-index: 100;
+}
+
+.input-area input {
+    flex: 1;
+    min-width: 0;
+    background: #111;
+    border: 1px solid #333;
+    color: #fff;
+    padding: 12px 15px;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+}
+
+.input-area input:focus {
+    border-color: #fff;
+}
+
+.send-btn {
+    background: #fff;
+    color: #000;
+    border: none;
+    width: 45px;
+    min-width: 45px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.send-btn:hover {
+    background: #ccc;
+}
+
+.send-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 360px) {
+    body {
+        padding: 15px;
+    }
+
+    .main-question {
+        padding: 20px;
+    }
+
+    .header h2 {
+        font-size: 17px;
+    }
+
+    .input-area {
+        padding: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <a href="lihat.html" class="back-btn" aria-label="Kembali ke daftar pertanyaan">
+            <i class="fa-solid fa-arrow-left"></i>
+        </a>
+        <h2>RUANG OBROLAN</h2>
+    </div>
+
+    <!-- PERTANYAAN UTAMA -->
+    <div class="main-question">
+        <span class="q-label">Pertanyaan Masuk</span>
+
+        <div class="q-text" id="displayQuestion">Memuat...</div>
+
+        <div class="q-meta">
+            <span id="displayDate">-</span>
+            <span>Oleh: Anonim</span>
+        </div>
+
+        <!-- TOMBOL BUBBLE UNTUK PERTANYAAN ASLI -->
+        <div class="question-bubble-btn">
+            <a href="#" id="questionBubbleBtn" class="btn-make-bubble">
+                <i class="fa-solid fa-image"></i>
+                Buat Bubble
+            </a>
+        </div>
+    </div>
+
+    <!-- DAFTAR JAWABAN -->
+    <div class="section-title">Jawaban Dari User Lain</div>
+
+    <div id="replyList" class="reply-list">
+        <div class="empty-reply">Memuat jawaban...</div>
+    </div>
+
+</div>
+
+<!-- INPUT BALASAN -->
+<div class="input-area">
+    <input
+        type="text"
+        id="replyInput"
+        placeholder="Tulis jawabanmu disini..."
+        autocomplete="off"
+        maxlength="2000"
+    >
+
+    <button id="sendBtn" class="send-btn" aria-label="Kirim jawaban">
+        <i class="fa-solid fa-paper-plane"></i>
+    </button>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+
+import {
+    getDatabase,
+    ref,
+    onValue,
+    push,
+    set
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-database.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyCP0yuDkZlZteBq9dhQKkOGSOzxdwmgDAU",
+    authDomain: "deng-deng-deng-deng.firebaseapp.com",
+    databaseURL: "https://deng-deng-deng-deng-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "deng-deng-deng-deng",
+    storageBucket: "deng-deng-deng-deng.firebasestorage.app",
+    messagingSenderId: "973147508574",
+    appId: "1:973147508574:web:5f85580edf52d738f4c9cf"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+const urlParams = new URLSearchParams(window.location.search);
+const questionId = urlParams.get("id");
+
+const myUsername = localStorage.getItem("username") || "Guest";
+
+const displayQuestion = document.getElementById("displayQuestion");
+const displayDate = document.getElementById("displayDate");
+const questionBubbleBtn = document.getElementById("questionBubbleBtn");
+const replyList = document.getElementById("replyList");
+const replyInput = document.getElementById("replyInput");
+const sendBtn = document.getElementById("sendBtn");
+
+let questionLoaded = false;
+
+/* MEMBUAT URL BUBBLE */
+function createBubbleUrl(text) {
+    const params = new URLSearchParams();
+
+    params.set("text", text);
+    params.set("id", questionId);
+
+    return "bubble2.html?" + params.toString();
+}
+
+/* TOMBOL BUBBLE PERTANYAAN UTAMA */
+questionBubbleBtn.addEventListener("click", (event) => {
+    event.preventDefault();
+
+    const text = displayQuestion.textContent.trim();
+
+    if (!questionLoaded || !text || text === "Pertanyaan telah dihapus.") {
+        alert("Pertanyaan belum tersedia.");
+        return;
+    }
+
+    window.location.href = createBubbleUrl(text);
+});
+
+/* VALIDASI ID */
+if (!questionId) {
+    alert("ID Pertanyaan tidak ditemukan!");
+    window.location.replace("lihat.html");
+} else {
+
+    /* LOAD PERTANYAAN DAN JAWABAN SECARA REALTIME */
+    const qRef = ref(db, `questions/${questionId}`);
+
+    onValue(qRef, (snapshot) => {
+        const data = snapshot.val();
+
+        if (!data) {
+            questionLoaded = false;
+            displayQuestion.textContent = "Pertanyaan telah dihapus.";
+            displayDate.textContent = "-";
+            questionBubbleBtn.style.display = "none";
+            replyList.replaceChildren();
+
+            const empty = document.createElement("div");
+            empty.className = "empty-reply";
+            empty.textContent = "Pertanyaan ini tidak tersedia.";
+            replyList.appendChild(empty);
+
+            return;
+        }
+
+        questionLoaded = true;
+
+        /* DATA PERTANYAAN */
+        displayQuestion.textContent = data.text || "(Pertanyaan kosong)";
+
+        const date = new Date(data.timestamp);
+
+        displayDate.textContent = Number.isNaN(date.getTime())
+            ? "-"
+            : date.toLocaleDateString("id-ID", {
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            });
+
+        questionBubbleBtn.style.display = "inline-flex";
+
+        /* DATA BALASAN */
+        replyList.replaceChildren();
+
+        const replies = data.replies
+            ? Object.entries(data.replies)
+            : [];
+
+        if (replies.length === 0) {
+            const empty = document.createElement("div");
+            empty.className = "empty-reply";
+            empty.textContent = "Belum ada yang menjawab.";
+            replyList.appendChild(empty);
+            return;
+        }
+
+        replies.forEach(([replyId, rep]) => {
+            const div = document.createElement("div");
+            div.className = "reply-card";
+
+            const isMe = rep.user === myUsername;
+            const userLabel = rep.user || "Anonim";
+
+            const userRow = document.createElement("div");
+            userRow.className = "reply-user";
+
+            const userIcon = document.createElement("i");
+            userIcon.className = "fa-solid fa-user";
+            userIcon.style.color = isMe ? "#fff" : "#777";
+
+            const userName = document.createElement("span");
+            userName.textContent = isMe
+                ? `${userLabel} (Kamu)`
+                : userLabel;
+
+            userRow.append(userIcon, userName);
+
+            const replyText = document.createElement("div");
+            replyText.className = "reply-text";
+            replyText.textContent = rep.text || "";
+
+            const bubbleButton = document.createElement("a");
+            bubbleButton.className = "btn-make-bubble";
+            bubbleButton.href = createBubbleUrl(rep.text || "");
+            bubbleButton.innerHTML =
+                '<i class="fa-solid fa-image"></i> Buat Bubble';
+
+            div.append(userRow, replyText, bubbleButton);
+            replyList.appendChild(div);
+        });
+    }, (error) => {
+        console.error("Gagal memuat pertanyaan:", error);
+
+        displayQuestion.textContent = "Gagal memuat pertanyaan.";
+
+        replyList.replaceChildren();
+
+        const errorMessage = document.createElement("div");
+        errorMessage.className = "empty-reply";
+        errorMessage.textContent = "Periksa koneksi internet lalu coba lagi.";
+
+        replyList.appendChild(errorMessage);
+    });
+
+    /* KIRIM BALASAN */
+    sendBtn.addEventListener("click", sendReply);
+
+    replyInput.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+            sendReply();
+        }
+    });
+
+    async function sendReply() {
+        const text = replyInput.value.trim();
+
+        if (!text || sendBtn.disabled) {
+            return;
+        }
+
+        sendBtn.disabled = true;
+        sendBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
+
+        try {
+            const newReplyRef = push(
+                ref(db, `questions/${questionId}/replies`)
+            );
+
+            await set(newReplyRef, {
+                text: text,
+                user: myUsername,
+                timestamp: Date.now()
+            });
+
+            replyInput.value = "";
+        } catch (error) {
+            console.error("Gagal mengirim jawaban:", error);
+            alert("Gagal mengirim jawaban. Coba lagi.");
+        } finally {
+            sendBtn.disabled = false;
+            sendBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i>';
+        }
+    }
+}
+</script>
+
+</body>
+</html>

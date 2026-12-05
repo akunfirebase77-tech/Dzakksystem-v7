@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TikTok Downloader | DzakkSystem</title>
+
+<style>
+@font-face {
+    font-family: 'MADE Evolve Sans';
+    src: url('./fonts/MADE Evolve Sans Medium EVO (PERSONAL USE).otf') format('opentype');
+    font-display: swap;
+}
+
+:root {
+    --bg: #080808;
+    --panel: #111111;
+    --border: #302020;
+    --red: #ff3030;
+    --red-dark: #a90000;
+    --text: #f7f7f7;
+    --muted: #999999;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    padding: 18px 13px 35px;
+    color: var(--text);
+    background:
+        radial-gradient(ellipse at top, #351010 0%, transparent 43%),
+        var(--bg);
+    font-family: 'MADE Evolve Sans', Arial, sans-serif;
+}
+
+button, input, a { font: inherit; }
+button { cursor: pointer; }
+
+.container {
+    max-width: 760px;
+    width: 100%;
+    margin: auto;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.logo {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    color: white;
+    background: var(--red);
+    border-radius: 13px;
+    font-size: 23px;
+    font-weight: bold;
+    box-shadow: 0 0 24px #ff303033;
+}
+
+.brand-name { font-size: 14px; }
+
+.brand-sub {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 4px;
+}
+
+.back {
+    color: white;
+    background: #171111;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 13px;
+    text-decoration: none;
+    font-size: 11px;
+}
+
+.hero {
+    padding: 45px 0 28px;
+    text-align: center;
+}
+
+.badge {
+    display: inline-block;
+    padding: 7px 12px;
+    border: 1px solid #572222;
+    border-radius: 30px;
+    color: #ff7777;
+    background: #240d0d;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    margin-bottom: 17px;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 7vw, 47px);
+    letter-spacing: -1.4px;
+}
+
+.hero h1 span { color: var(--red); }
+
+.hero p {
+    max-width: 440px;
+    margin: 12px auto 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.panel {
+    padding: 21px;
+    margin-bottom: 16px;
+    background: rgba(17,17,17,.97);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+}
+
+.section-title {
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+.section-desc {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+.input-label {
+    display: block;
+    font-size: 11px;
+    margin-bottom: 9px;
+}
+
+.input-row {
+    display: flex;
+    gap: 8px;
+}
+
+.url-input {
+    width: 100%;
+    min-width: 0;
+    padding: 14px;
+    outline: none;
+    color: white;
+    background: #090909;
+    border: 1px solid #393030;
+    border-radius: 10px;
+    font-size: 11px;
+}
+
+.url-input:focus { border-color: var(--red); }
+.url-input::placeholder { color: #666; }
+
+.paste-btn {
+    flex-shrink: 0;
+    padding: 0 14px;
+    color: white;
+    background: #241111;
+    border: 1px solid #572222;
+    border-radius: 10px;
+    font-size: 11px;
+}
+
+.download-btn {
+    width: 100%;
+    margin-top: 12px;
+    padding: 15px;
+    color: white;
+    background: linear-gradient(110deg, #d50000, #ff3838);
+    border: 0;
+    border-radius: 11px;
+    font-size: 12px;
+    font-weight: bold;
+    box-shadow: 0 5px 22px #ff00001c;
+}
+
+.download-btn:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.status {
+    display: none;
+    padding: 12px;
+    margin-top: 13px;
+    border-radius: 9px;
+    font-size: 10px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.status.info {
+    display: block;
+    color: #ddd;
+    background: #191919;
+    border: 1px solid #383838;
+}
+
+.status.success {
+    display: block;
+    color: #b3f5c0;
+    background: #102016;
+    border: 1px solid #284b32;
+}
+
+.status.error {
+    display: block;
+    color: #ffbaba;
+    background: #251010;
+    border: 1px solid #542323;
+}
+
+.result {
+    display: none;
+}
+
+.video-box {
+    overflow: hidden;
+    border: 1px solid #3a2525;
+    border-radius: 13px;
+    background: #080808;
+}
+
+.video-box video {
+    display: block;
+    width: 100%;
+    max-height: 520px;
+    background: #000;
+}
+
+.video-placeholder {
+    min-height: 180px;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 25px;
+    color: #777;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.play-icon {
+    font-size: 35px;
+    color: var(--red);
+    margin-bottom: 10px;
+}
+
+.info-box {
+    margin-top: 13px;
+    padding: 13px;
+    border: 1px solid #302020;
+    border-radius: 10px;
+    background: #0b0b0b;
+}
+
+.info-label {
+    color: #888;
+    font-size: 9px;
+    margin-bottom: 6px;
+}
+
+.info-value {
+    font-size: 11px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin-top: 13px;
+}
+
+.action-link {
+    display: block;
+    padding: 13px 8px;
+    text-align: center;
+    color: white;
+    background: #241010;
+    border: 1px solid #652020;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 10px;
+}
+
+.action-link.primary {
+    background: var(--red);
+    border-color: var(--red);
+}
+
+.note {
+    margin-top: 12px;
+    color: #777;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.footer {
+    padding: 15px 5px 0;
+    text-align: center;
+    color: #666;
+    font-size: 10px;
+    line-height: 1.9;
+}
+
+.footer strong {
+    color: #aaa;
+    font-weight: normal;
+}
+
+@media (max-width: 520px) {
+    .panel { padding: 15px; }
+    .hero { padding-top: 34px; }
+    .input-row { flex-direction: column; }
+    .paste-btn { min-height: 42px; }
+}
+</style>
+</head>
+
+<body>
+<main class="container">
+
+<header class="topbar">
+    <div class="brand">
+        <div class="logo">D</div>
+        <div>
+            <div class="brand-name">DzakkSystem</div>
+            <div class="brand-sub">TikTok Video Downloader</div>
+        </div>
+    </div>
+    <a href="tools.html" class="back">← Kembali</a>
+</header>
+
+<section class="hero">
+    <div class="badge">VIDEO DOWNLOADER</div>
+    <h1>TikTok <span>Downloader.</span></h1>
+    <p>
+        Tempel link video TikTok, proses, lalu buka hasil video
+        dan unduh jika tautan download tersedia.
+    </p>
+</section>
+
+<section class="panel">
+    <h2 class="section-title">Masukkan Link Video</h2>
+    <p class="section-desc">
+        Salin link video TikTok yang ingin diproses.
+    </p>
+
+    <label for="tiktokUrl" class="input-label">URL Video TikTok</label>
+
+    <div class="input-row">
+        <input
+            id="tiktokUrl"
+            class="url-input"
+            type="url"
+            placeholder="https://www.tiktok.com/@user/video/..."
+            autocomplete="url"
+        >
+        <button class="paste-btn" id="pasteBtn" type="button">
+            Tempel Link
+        </button>
+    </div>
+
+    <button class="download-btn" id="processBtn" type="button">
+        ↓ Proses Video
+    </button>
+
+    <div class="status" id="statusBox" role="status"
+        aria-live="polite"></div>
+</section>
+
+<section class="panel result" id="resultPanel">
+    <h2 class="section-title">Hasil Video</h2>
+    <p class="section-desc">
+        Periksa hasilnya sebelum membuka tautan unduhan.
+    </p>
+
+    <div class="video-box" id="videoBox">
+        <div class="video-placeholder" id="videoPlaceholder">
+            <div>
+                <div class="play-icon">▶</div>
+                Preview video akan muncul di sini jika URL media tersedia.
+            </div>
+        </div>
+        <video id="videoPreview" controls playsinline
+            preload="metadata" hidden></video>
+    </div>
+
+    <div class="info-box">
+        <div class="info-label">JUDUL / DESKRIPSI</div>
+        <div class="info-value" id="videoTitle">
+            Belum tersedia
+        </div>
+    </div>
+
+    <div class="info-box">
+        <div class="info-label">PEMILIK VIDEO</div>
+        <div class="info-value" id="videoAuthor">
+            Belum tersedia
+        </div>
+    </div>
+
+    <div class="actions">
+        <a href="#" class="action-link primary" id="openDownload"
+            target="_blank" rel="noopener noreferrer" hidden>
+            ↗ Buka Download
+        </a>
+        <button type="button" class="action-link" id="copyBtn">
+            Salin Link Hasil
+        </button>
+    </div>
+
+    <p class="note">
+        Jika tautan hasil tidak bisa diputar langsung, gunakan tombol
+        Buka Download. Ketersediaan hasil bergantung pada respons API.
+    </p>
+</section>
+
+<footer class="footer">
+    <strong>DzakkSystem Tools</strong><br>
+    Simple. Clean. Creative.
+</footer>
+
+</main>
+
+<script>
+// =============================================
+// MASUKIN API LU AJG
+// Ganti placeholder dengan API key baru milik lu.
+// Jangan gunakan key yang sudah terlanjur terekspos.
+// =============================================
+const API_KEY = "lio_137f896d923563bd07d3c2c57bfd992f";
+
+const API_BASE =
+    "https://liora-mmxxvi.my.id/api/downloader/tiktok";
+
+const $ = id => document.getElementById(id);
+
+const urlInput = $("tiktokUrl");
+const pasteBtn = $("pasteBtn");
+const processBtn = $("processBtn");
+const statusBox = $("statusBox");
+const resultPanel = $("resultPanel");
+const videoPreview = $("videoPreview");
+const videoPlaceholder = $("videoPlaceholder");
+const videoTitle = $("videoTitle");
+const videoAuthor = $("videoAuthor");
+const openDownload = $("openDownload");
+const copyBtn = $("copyBtn");
+
+let resultDownloadUrl = "";
+
+function showStatus(message, type = "info") {
+    statusBox.className = "status " + type;
+    statusBox.textContent = message;
+}
+
+function isHttpUrl(value) {
+    try {
+        const url = new URL(value);
+        return url.protocol === "https:" ||
+               url.protocol === "http:";
+    } catch {
+        return false;
+    }
+}
+
+function findString(object, keys, depth = 0) {
+    if (!object || typeof object !== "object" || depth > 5) {
+        return "";
+    }
+
+    for (const key of keys) {
+        const value = object[key];
+
+        if (typeof value === "string" && value.trim()) {
+            if (/^(https?:\/\/)/i.test(value.trim()) ||
+                ["title", "desc", "description", "caption",
+                 "author", "nickname", "username", "name"].includes(key)) {
+                return value.trim();
+            }
+        }
+    }
+
+    for (const value of Object.values(object)) {
+        if (value && typeof value === "object") {
+            const found = findString(value, keys, depth + 1);
+            if (found) return found;
+        }
+    }
+
+    return "";
+}
+
+function findMediaUrl(data) {
+    const keys = [
+        "download_url",
+        "downloadUrl",
+        "video_url",
+        "videoUrl",
+        "play_url",
+        "playUrl",
+        "play",
+        "nowm",
+        "no_watermark",
+        "url"
+    ];
+
+    function walk(obj, depth = 0) {
+        if (!obj || typeof obj !== "object" || depth > 6) {
+            return "";
+        }
+
+        for (const key of keys) {
+            const value = obj[key];
+
+            if (
+                typeof value === "string" &&
+                /^https?:\/\//i.test(value) &&
+                /\.(mp4|m3u8|webm)(\?|#|$)/i.test(value)
+            ) {
+                return value;
+            }
+        }
+
+        for (const value of Object.values(obj)) {
+            if (value && typeof value === "object") {
+                const found = walk(value, depth + 1);
+                if (found) return found;
+            }
+        }
+
+        return "";
+    }
+
+    return walk(data);
+}
+
+function findAnyDownloadUrl(data) {
+    const direct = findMediaUrl(data);
+    if (direct) return direct;
+
+    const keys = [
+        "download_url", "downloadUrl", "video_url",
+        "videoUrl", "play_url", "playUrl", "nowm"
+    ];
+
+    function walk(obj, depth = 0) {
+        if (!obj || typeof obj !== "object" || depth > 5) {
+            return "";
+        }
+
+        for (const key of keys) {
+            const value = obj[key];
+            if (typeof value === "string" &&
+                /^https?:\/\//i.test(value)) {
+                return value;
+            }
+        }
+
+        for (const value of Object.values(obj)) {
+            if (value && typeof value === "object") {
+                const found = walk(value, depth + 1);
+                if (found) return found;
+            }
+        }
+
+        return "";
+    }
+
+    return walk(data);
+}
+
+function resetResult() {
+    resultPanel.style.display = "none";
+    videoPreview.pause();
+    videoPreview.removeAttribute("src");
+    videoPreview.load();
+    videoPreview.hidden = true;
+    videoPlaceholder.hidden = false;
+    openDownload.hidden = true;
+    openDownload.removeAttribute("href");
+    videoTitle.textContent = "Belum tersedia";
+    videoAuthor.textContent = "Belum tersedia";
+    resultDownloadUrl = "";
+}
+
+pasteBtn.addEventListener("click", async () => {
+    try {
+        const text = await navigator.clipboard.readText();
+        if (!text) {
+            showStatus("Clipboard kosong.", "error");
+            return;
+        }
+
+        urlInput.value = text.trim();
+        showStatus("Link berhasil ditempel.", "success");
+    } catch {
+        showStatus(
+            "Clipboard tidak bisa diakses. Tempel link secara manual ke kolom.",
+            "error"
+        );
+    }
+});
+
+async function processVideo() {
+    const videoUrl = urlInput.value.trim();
+
+    if (!API_KEY.trim() || API_KEY === "MASUKIN API LU AJG") {
+        showStatus(
+            'API Key belum diisi. Cari "MASUKIN API LU AJG" di script.',
+            "error"
+        );
+        return;
+    }
+
+    if (!videoUrl || !isHttpUrl(videoUrl)) {
+        showStatus("Masukkan URL video yang valid.", "error");
+        return;
+    }
+
+    if (!/tiktok\.com$/i.test(new URL(videoUrl).hostname) &&
+        !/\.tiktok\.com$/i.test(new URL(videoUrl).hostname)) {
+        showStatus("Masukkan link dari domain TikTok.", "error");
+        return;
+    }
+
+    processBtn.disabled = true;
+    processBtn.textContent = "Memproses...";
+    resetResult();
+    showStatus("Menghubungi API downloader...", "info");
+
+    try {
+        const endpoint = new URL(API_BASE);
+        endpoint.searchParams.set("apikey", API_KEY.trim());
+        endpoint.searchParams.set("url", videoUrl);
+
+        const response = await fetch(endpoint.toString(), {
+            method: "GET",
+            headers: { "Accept": "application/json" }
+        });
+
+        const rawText = await response.text();
+        let data;
+
+        try {
+            data = JSON.parse(rawText);
+        } catch {
+            throw new Error(
+                "Respons API bukan JSON. HTTP " + response.status +
+                ". Periksa endpoint dan konfigurasi API."
+            );
+        }
+
+        if (!response.ok) {
+            throw new Error(
+                "API error HTTP " + response.status + ": " +
+                (data.message || data.error || "Permintaan gagal.")
+            );
+        }
+
+        if (data.success === false || data.status === false) {
+            throw new Error(
+                data.message || data.error ||
+                "API tidak berhasil memproses video."
+            );
+        }
+
+        const downloadUrl = findAnyDownloadUrl(data);
+        const title = findString(data, [
+            "title", "desc", "description", "caption"
+        ]);
+        const author = findString(data, [
+            "nickname", "author", "username", "name"
+        ]);
+
+        resultPanel.style.display = "block";
+        videoTitle.textContent = title || "Judul tidak disediakan API";
+        videoAuthor.textContent = author || "Info kreator tidak disediakan API";
+
+        if (downloadUrl) {
+            resultDownloadUrl = downloadUrl;
+            openDownload.href = downloadUrl;
+            openDownload.hidden = false;
+
+            videoPreview.src = downloadUrl;
+            videoPreview.hidden = false;
+            videoPlaceholder.hidden = true;
+
+            videoPreview.onerror = () => {
+                videoPreview.hidden = true;
+                videoPlaceholder.hidden = false;
+                videoPlaceholder.textContent =
+                    "Preview tidak tersedia. Coba tombol Buka Download.";
+            };
+
+            showStatus(
+                "Berhasil mendapat respons API. Periksa hasil di bawah.",
+                "success"
+            );
+
+            resultPanel.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        } else {
+            showStatus(
+                "API merespons, tetapi URL video tidak ditemukan pada struktur JSON yang dikenal. Periksa respons API di console browser.",
+                "error"
+            );
+
+            console.log("Respons API TikTok:", data);
+        }
+
+    } catch (error) {
+        console.error("TikTok downloader error:", error);
+
+        let message = error.message || "Terjadi kesalahan.";
+
+        if (error instanceof TypeError ||
+            /failed to fetch|networkerror/i.test(message)) {
+            message =
+                "Request gagal. Periksa internet dan dukungan CORS API pada browser/WebView.";
+        }
+
+        showStatus(message, "error");
+
+    } finally {
+        processBtn.disabled = false;
+        processBtn.textContent = "↓ Proses Video";
+    }
+}
+
+processBtn.addEventListener("click", processVideo);
+
+urlInput.addEventListener("keydown", event => {
+    if (event.key === "Enter") processVideo();
+});
+
+copyBtn.addEventListener("click", async () => {
+    if (!resultDownloadUrl) {
+        showStatus("Belum ada link download yang tersedia.", "error");
+        return;
+    }
+
+    try {
+        await navigator.clipboard.writeText(resultDownloadUrl);
+        showStatus("Link hasil berhasil disalin.", "success");
+    } catch {
+        showStatus(
+            "Gagal menyalin otomatis. Buka tautan download lalu salin dari browser.",
+            "error"
+        );
+    }
+});
+</script>
+</body>
+</html>

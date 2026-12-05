@@ -1,0 +1,719 @@
+<!DOCTYPE html><html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050505">
+<title>Anonymous Chat | DzakkSystem</title><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"><style>
+:root {
+    --bg: #050505;
+    --card: #0b0b0b;
+    --white: #ffffff;
+    --muted: #777777;
+    --border: rgba(255,255,255,0.10);
+    --glow: rgba(255,255,255,0.07);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--white);
+    overflow-x: hidden;
+    padding: 25px 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* BACKGROUND EFFECT */
+body::before {
+    content: "";
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    top: -180px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255,255,255,0.055);
+    filter: blur(100px);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 250px;
+    height: 250px;
+    bottom: -160px;
+    right: -100px;
+    background: rgba(180,180,180,0.04);
+    filter: blur(90px);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.container {
+    width: 100%;
+    max-width: 440px;
+    position: relative;
+    z-index: 1;
+    animation: appear .8s ease both;
+}
+
+/* TOP BAR */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 42px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.brand-icon {
+    width: 39px;
+    height: 39px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    color: #000;
+    border-radius: 12px;
+    font-size: 17px;
+}
+
+.brand-text {
+    text-align: left;
+}
+
+.brand-name {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.brand-sub {
+    font-size: 10px;
+    color: #686868;
+    margin-top: 1px;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.025);
+    padding: 8px 11px;
+    border-radius: 30px;
+    font-size: 9px;
+    color: #aaa;
+    letter-spacing: .5px;
+}
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 9px rgba(255,255,255,.7);
+    animation: pulse 1.8s infinite;
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.hero-icon-wrap {
+    width: 105px;
+    height: 105px;
+    margin: 0 auto 24px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-ring {
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 32px;
+    transform: rotate(45deg);
+    animation: ringFloat 6s ease-in-out infinite;
+}
+
+.hero-ring::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1px dashed rgba(255,255,255,.13);
+    border-radius: 25px;
+}
+
+.hero-icon {
+    width: 76px;
+    height: 76px;
+    border-radius: 25px;
+    background: linear-gradient(145deg, #242424, #080808);
+    border: 1px solid rgba(255,255,255,.23);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 31px;
+    color: white;
+    box-shadow: 0 0 35px rgba(255,255,255,.08),
+                inset 0 1px 0 rgba(255,255,255,.12);
+    position: relative;
+    z-index: 1;
+}
+
+.hero-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    font-weight: 600;
+    color: #aaa;
+    border: 1px solid var(--border);
+    padding: 7px 12px;
+    border-radius: 30px;
+    margin-bottom: 15px;
+}
+
+.hero-label i {
+    font-size: 9px;
+    color: white;
+}
+
+.title {
+    font-size: clamp(32px, 9vw, 43px);
+    font-weight: 900;
+    letter-spacing: 4px;
+    line-height: 1.2;
+    background: linear-gradient(180deg, #fff 25%, #777 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    max-width: 310px;
+    margin: 13px auto 0;
+    color: #777;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.9;
+}
+
+.subtitle span {
+    color: #ddd;
+}
+
+/* SECTION LABEL */
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 13px;
+    padding: 0 3px;
+}
+
+.section-title {
+    font-size: 10px;
+    color: #888;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.section-number {
+    font-size: 10px;
+    color: #444;
+    letter-spacing: 1px;
+}
+
+/* MENU CARDS */
+.menu-btn {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 19px;
+    min-height: 105px;
+    background: linear-gradient(135deg, #101010, #080808);
+    border: 1px solid var(--border);
+    border-radius: 19px;
+    margin-bottom: 12px;
+    text-decoration: none;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    transition: border-color .3s ease,
+                transform .3s ease,
+                background .3s ease,
+                box-shadow .3s ease;
+    animation: cardAppear .65s ease both;
+}
+
+.menu-btn:nth-of-type(2) {
+    animation-delay: .12s;
+}
+
+.menu-btn:nth-of-type(3) {
+    animation-delay: .22s;
+}
+
+.menu-btn::before {
+    content: "";
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    right: -70px;
+    top: -80px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.045);
+    filter: blur(25px);
+    transition: .4s;
+}
+
+.menu-btn:hover {
+    border-color: rgba(255,255,255,.38);
+    background: linear-gradient(135deg, #171717, #090909);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 35px rgba(0,0,0,.35),
+                0 0 20px rgba(255,255,255,.025);
+}
+
+.menu-btn:hover::before {
+    background: rgba(255,255,255,.12);
+}
+
+.menu-btn:active {
+    transform: scale(.98);
+}
+
+.menu-icon {
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 16px;
+    background: linear-gradient(145deg, #222, #101010);
+    font-size: 20px;
+    color: #fff;
+    position: relative;
+    z-index: 1;
+    transition: .3s;
+}
+
+.menu-btn:hover .menu-icon {
+    background: #fff;
+    color: #000;
+    border-color: #fff;
+}
+
+.btn-content {
+    text-align: left;
+    flex: 1;
+    min-width: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.btn-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    letter-spacing: .1px;
+}
+
+.mini-badge {
+    font-size: 8px;
+    font-weight: 600;
+    color: #aaa;
+    border: 1px solid #333;
+    border-radius: 5px;
+    padding: 3px 5px;
+    letter-spacing: .5px;
+}
+
+.btn-desc {
+    display: block;
+    font-size: 10px;
+    color: #777;
+    font-weight: 400;
+    line-height: 1.8;
+    transition: color .3s;
+}
+
+.menu-btn:hover .btn-desc {
+    color: #aaa;
+}
+
+.arrow-box {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #292929;
+    border-radius: 11px;
+    color: #777;
+    font-size: 12px;
+    position: relative;
+    z-index: 1;
+    transition: .3s;
+}
+
+.menu-btn:hover .arrow-box {
+    background: white;
+    color: black;
+    border-color: white;
+    transform: rotate(-45deg);
+}
+
+/* PRIVACY INFO */
+.privacy-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 15px;
+    margin-top: 22px;
+    background: rgba(255,255,255,.025);
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 15px;
+    text-align: left;
+}
+
+.privacy-icon {
+    color: #aaa;
+    font-size: 15px;
+    margin-top: 2px;
+}
+
+.privacy-text {
+    font-size: 10px;
+    line-height: 1.9;
+    color: #777;
+}
+
+.privacy-text strong {
+    color: #ccc;
+    font-weight: 600;
+}
+
+/* FOOTER */
+.footer {
+    margin-top: 31px;
+    padding-top: 21px;
+    border-top: 1px solid rgba(255,255,255,.07);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.footer-brand {
+    text-align: left;
+    color: #555;
+    font-size: 9px;
+    line-height: 1.8;
+    letter-spacing: .5px;
+}
+
+.footer-brand strong {
+    color: #aaa;
+    font-weight: 700;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 13px;
+    border: 1px solid #292929;
+    border-radius: 11px;
+    color: #999;
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 500;
+    transition: .3s;
+}
+
+.back-link:hover {
+    background: white;
+    border-color: white;
+    color: black;
+}
+
+.back-link i {
+    font-size: 11px;
+}
+
+/* ANIMATIONS */
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+        box-shadow: 0 0 9px rgba(255,255,255,.7);
+    }
+    50% {
+        opacity: .35;
+        box-shadow: 0 0 2px rgba(255,255,255,.2);
+    }
+}
+
+@keyframes ringFloat {
+    0%, 100% {
+        transform: rotate(45deg) scale(1);
+    }
+    50% {
+        transform: rotate(55deg) scale(1.04);
+    }
+}
+
+/* MOBILE */
+@media (max-width: 380px) {
+    body {
+        padding: 22px 14px;
+    }
+
+    .topbar {
+        margin-bottom: 35px;
+    }
+
+    .hero-icon-wrap {
+        width: 90px;
+        height: 90px;
+    }
+
+    .hero-icon {
+        width: 67px;
+        height: 67px;
+        font-size: 27px;
+        border-radius: 21px;
+    }
+
+    .menu-btn {
+        padding: 15px;
+        gap: 11px;
+    }
+
+    .menu-icon {
+        width: 47px;
+        height: 47px;
+        font-size: 18px;
+    }
+
+    .btn-title {
+        font-size: 12px;
+    }
+
+    .btn-desc {
+        font-size: 9px;
+    }
+
+    .arrow-box {
+        width: 29px;
+        height: 29px;
+    }
+}
+
+/* REDUCE MOTION */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style></head><body><main class="container"><!-- TOP BAR -->
+<header class="topbar">
+
+    <div class="brand">
+        <div class="brand-icon">
+            <i class="fa-solid fa-mask"></i>
+        </div>
+
+        <div class="brand-text">
+            <div class="brand-name">DZAKKSYSTEM</div>
+            <div class="brand-sub">Anonymous Platform</div>
+        </div>
+    </div>
+
+    <div class="status">
+        <span class="status-dot"></span>
+        SYSTEM READY
+    </div>
+
+</header>
+
+<!-- HERO -->
+<section class="hero">
+
+    <div class="hero-icon-wrap">
+        <div class="hero-ring"></div>
+
+        <div class="hero-icon">
+            <i class="fa-solid fa-user-secret"></i>
+        </div>
+    </div>
+
+    <div class="hero-label">
+        <i class="fa-solid fa-lock"></i>
+        YOUR SECRET SPACE
+    </div>
+
+    <h1 class="title">ANONYMOUS</h1>
+
+    <p class="subtitle">
+        Punya sesuatu yang pengen diungkapin?
+        <span>Spill aja secara anonim.</span>
+        Siapa tahu ada pesan rahasia buat lu. 👀
+    </p>
+
+</section>
+
+<!-- MENU -->
+<section class="menu-section">
+
+    <div class="section-heading">
+        <span class="section-title">Pilih Menu</span>
+        <span class="section-number">01 — 02</span>
+    </div>
+
+    <!-- CREATE QUESTION -->
+    <a href="pertanyaan.html" class="menu-btn">
+
+        <div class="menu-icon">
+            <i class="fa-solid fa-paper-plane"></i>
+        </div>
+
+        <div class="btn-content">
+            <span class="btn-title">
+                Buat Pertanyaan
+                <span class="mini-badge">CREATE</span>
+            </span>
+
+            <span class="btn-desc">
+                Kirim pertanyaan dan mulai obrolan rahasia.
+            </span>
+        </div>
+
+        <div class="arrow-box">
+            <i class="fa-solid fa-arrow-right"></i>
+        </div>
+
+    </a>
+
+    <!-- VIEW ANSWERS -->
+    <a href="lihat.html" class="menu-btn">
+
+        <div class="menu-icon">
+            <i class="fa-solid fa-envelope-open-text"></i>
+        </div>
+
+        <div class="btn-content">
+            <span class="btn-title">
+                Lihat Jawaban
+                <span class="mini-badge">INBOX</span>
+            </span>
+
+            <span class="btn-desc">
+                Cek pesan masuk. Siapa tahu ada yang confess. 👀
+            </span>
+        </div>
+
+        <div class="arrow-box">
+            <i class="fa-solid fa-arrow-right"></i>
+        </div>
+
+    </a>
+
+</section>
+
+<!-- PRIVACY NOTICE -->
+<div class="privacy-box">
+
+    <div class="privacy-icon">
+        <i class="fa-solid fa-shield-halved"></i>
+    </div>
+
+    <p class="privacy-text">
+        <strong>Jaga rahasia, jaga kepercayaan.</strong><br>
+        Gunakan fitur ini dengan bijak. Hindari membagikan
+        informasi pribadi atau mengirim pesan yang menyakiti orang lain.
+    </p>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="footer-brand">
+        POWERED BY<br>
+        <strong>DZAKKSYSTEM V7</strong>
+    </div>
+
+    <a href="home.html" class="back-link">
+        <i class="fa-solid fa-arrow-left"></i>
+        Kembali
+    </a>
+
+</footer>
+
+</main></body>
+</html>

@@ -1,0 +1,1213 @@
+<!DOCTYPE html><html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050505">
+<title>Buat Pertanyaan | DzakkSystem</title><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"><style>
+:root {
+    --bg: #050505;
+    --card: #0d0d0d;
+    --border: rgba(255,255,255,.10);
+    --white: #fff;
+    --muted: #777;
+    --green: #25D366;
+    --red: #ff5050;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 24px 16px 35px;
+    background: var(--bg);
+    color: var(--white);
+    overflow-x: hidden;
+    position: relative;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    top: -200px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255,255,255,.055);
+    filter: blur(100px);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 250px;
+    height: 250px;
+    bottom: -180px;
+    right: -100px;
+    background: rgba(255,255,255,.035);
+    filter: blur(90px);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+button, textarea {
+    font: inherit;
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.container {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+    animation: appear .6s ease both;
+}
+
+/* HEADER */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    background: #fff;
+    color: #000;
+    font-size: 17px;
+}
+
+.brand-name {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.brand-sub {
+    margin-top: 2px;
+    color: #666;
+    font-size: 9px;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    color: #aaa;
+    font-size: 9px;
+    white-space: nowrap;
+}
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #fff;
+}
+
+/* HERO */
+
+.hero {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.hero-icon {
+    width: 78px;
+    height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 25px;
+    background: linear-gradient(145deg,#222,#080808);
+    box-shadow: 0 0 35px rgba(255,255,255,.06);
+    font-size: 29px;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 13px;
+    padding: 7px 12px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    color: #aaa;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: clamp(25px,7vw,34px);
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    line-height: 1.4;
+}
+
+.hero h1 span {
+    color: #777;
+}
+
+.hero p {
+    max-width: 330px;
+    margin: 10px auto 0;
+    color: #777;
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+/* FORM */
+
+.form-card {
+    padding: 21px;
+    margin-bottom: 28px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: linear-gradient(145deg,#111,#080808);
+    box-shadow: 0 15px 40px rgba(0,0,0,.2);
+}
+
+.card-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.heading-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 1px solid #292929;
+    border-radius: 13px;
+    background: #171717;
+    font-size: 17px;
+}
+
+.heading-title {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.heading-desc {
+    margin-top: 3px;
+    color: #777;
+    font-size: 10px;
+}
+
+.field-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+    color: #aaa;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.char-count {
+    color: #666;
+    font-size: 10px;
+    font-weight: 400;
+}
+
+.textbox {
+    width: 100%;
+    min-height: 125px;
+    padding: 15px;
+    resize: vertical;
+    outline: none;
+    border: 1px solid #292929;
+    border-radius: 13px;
+    background: #070707;
+    color: #fff;
+    font-size: 12px;
+    line-height: 1.9;
+    transition: border-color .25s, box-shadow .25s;
+}
+
+.textbox::placeholder {
+    color: #505050;
+}
+
+.textbox:focus {
+    border-color: #777;
+    box-shadow: 0 0 0 3px rgba(255,255,255,.035);
+}
+
+.form-hint {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 11px;
+    color: #666;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.form-hint i {
+    margin-top: 3px;
+}
+
+.btn-create {
+    width: 100%;
+    min-height: 49px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 18px;
+    padding: 13px 16px;
+    border: 1px solid #fff;
+    border-radius: 12px;
+    background: #fff;
+    color: #000;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.btn-create:hover {
+    transform: translateY(-2px);
+    border-color: #d8d8d8;
+    background: #d8d8d8;
+}
+
+.btn-create:active {
+    transform: scale(.98);
+}
+
+.btn-create:disabled {
+    opacity: .6;
+    cursor: wait;
+    transform: none;
+}
+
+/* LIST HEADER */
+
+.list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.list-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.list-heading-icon {
+    width: 39px;
+    height: 39px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #292929;
+    border-radius: 12px;
+    background: #111;
+    font-size: 15px;
+}
+
+.list-heading h2 {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.list-heading p {
+    margin-top: 3px;
+    color: #666;
+    font-size: 9px;
+}
+
+.count-badge {
+    min-width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 10px;
+    border: 1px solid #292929;
+    border-radius: 11px;
+    background: #151515;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* QUESTION CARD */
+
+.question-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    margin-bottom: 11px;
+    border: 1px solid #222;
+    border-radius: 16px;
+    background: linear-gradient(135deg,#101010,#080808);
+    animation: cardIn .35s ease both;
+    transition: border-color .25s, transform .25s;
+}
+
+.question-card:hover {
+    border-color: #414141;
+    transform: translateY(-2px);
+}
+
+.q-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.q-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+    color: #777;
+    font-size: 9px;
+}
+
+.q-text {
+    display: block;
+    color: #eee;
+    font-size: 12px;
+    line-height: 1.8;
+    font-weight: 500;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.q-stats {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 11px;
+    color: #777;
+    font-size: 9px;
+}
+
+.q-stats strong {
+    color: #ddd;
+    font-weight: 700;
+}
+
+.action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    flex-shrink: 0;
+}
+
+.action-btn {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    background: #111;
+    cursor: pointer;
+    font-size: 14px;
+    transition: .25s;
+}
+
+.btn-wa {
+    border: 1px solid rgba(37,211,102,.4);
+    color: var(--green);
+}
+
+.btn-wa:hover {
+    border-color: var(--green);
+    background: var(--green);
+    color: #000;
+}
+
+.btn-delete {
+    border: 1px solid rgba(255,80,80,.35);
+    color: var(--red);
+}
+
+.btn-delete:hover {
+    border-color: var(--red);
+    background: var(--red);
+    color: #fff;
+}
+
+/* EMPTY STATE */
+
+.empty-state {
+    padding: 35px 20px;
+    border: 1px dashed #292929;
+    border-radius: 17px;
+    background: rgba(255,255,255,.015);
+    text-align: center;
+}
+
+.empty-icon {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 14px;
+    border: 1px solid #292929;
+    border-radius: 19px;
+    background: #111;
+    color: #777;
+    font-size: 22px;
+}
+
+.empty-state h3 {
+    margin-bottom: 6px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.empty-state p {
+    color: #666;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.loading-state {
+    padding: 25px 10px;
+    color: #777;
+    text-align: center;
+    font-size: 11px;
+}
+
+.loading-state i {
+    margin-right: 7px;
+}
+
+/* PRIVACY */
+
+.privacy-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 15px;
+    margin-top: 22px;
+    border: 1px solid #202020;
+    border-radius: 15px;
+    background: rgba(255,255,255,.02);
+}
+
+.privacy-icon {
+    margin-top: 2px;
+    color: #aaa;
+    font-size: 15px;
+}
+
+.privacy-box p {
+    color: #777;
+    font-size: 10px;
+    line-height: 1.9;
+}
+
+.privacy-box strong {
+    color: #ccc;
+}
+
+/* BACK BUTTON */
+
+.back-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 14px;
+    margin-top: 24px;
+    border: 1px solid #242424;
+    border-radius: 13px;
+    color: #888;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 500;
+    transition: .25s;
+}
+
+.back-link:hover {
+    border-color: #fff;
+    background: #fff;
+    color: #000;
+}
+
+.footer {
+    padding-top: 18px;
+    margin-top: 25px;
+    border-top: 1px solid #191919;
+    color: #555;
+    text-align: center;
+    font-size: 9px;
+    letter-spacing: .7px;
+    line-height: 2;
+}
+
+.footer strong {
+    color: #888;
+}
+
+/* TOAST */
+
+.toast {
+    position: fixed;
+    z-index: 99;
+    left: 50%;
+    bottom: 24px;
+    width: max-content;
+    max-width: calc(100% - 32px);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 17px;
+    transform: translate(-50%,20px);
+    border: 1px solid #333;
+    border-radius: 13px;
+    background: #151515;
+    color: #eee;
+    font-size: 11px;
+    box-shadow: 0 12px 35px rgba(0,0,0,.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: .3s;
+}
+
+.toast.show {
+    transform: translate(-50%,0);
+    opacity: 1;
+}
+
+.toast i {
+    color: #fff;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cardIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 380px) {
+    body {
+        padding: 20px 12px 30px;
+    }
+
+    .form-card {
+        padding: 16px;
+    }
+
+    .hero h1 {
+        font-size: 25px;
+    }
+
+    .question-card {
+        padding: 12px;
+        gap: 8px;
+    }
+
+    .action-btn {
+        width: 33px;
+        height: 33px;
+    }
+
+    .status {
+        padding: 7px 8px;
+        font-size: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style></head><body><main class="container"><header class="topbar">
+    <div class="brand">
+        <div class="brand-icon">
+            <i class="fa-solid fa-mask"></i>
+        </div>
+        <div>
+            <div class="brand-name">DZAKKSYSTEM</div>
+            <div class="brand-sub">Anonymous Platform</div>
+        </div>
+    </div>
+
+    <div class="status">
+        <span class="status-dot"></span>
+        ANONYMOUS
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-icon">
+        <i class="fa-solid fa-paper-plane"></i>
+    </div>
+
+    <div class="eyebrow">
+        <i class="fa-solid fa-lock"></i>
+        SECRET MESSAGE
+    </div>
+
+    <h1>BUAT <span>PERTANYAAN</span></h1>
+
+    <p>
+        Tulis pertanyaan lu dan bagikan link-nya.
+        Beri kesempatan orang lain untuk menjawab secara anonim.
+    </p>
+</section>
+
+<section class="form-card">
+
+    <div class="card-heading">
+        <div class="heading-icon">
+            <i class="fa-regular fa-pen-to-square"></i>
+        </div>
+        <div>
+            <div class="heading-title">Pertanyaan Baru</div>
+            <div class="heading-desc">Apa yang ingin lu tanyakan?</div>
+        </div>
+    </div>
+
+    <label class="field-label" for="questionInput">
+        ISI PERTANYAAN
+        <span class="char-count">
+            <span id="charCount">0</span>/500
+        </span>
+    </label>
+
+    <textarea
+        id="questionInput"
+        class="textbox"
+        maxlength="500"
+        placeholder="Tulis pertanyaan anonim lu di sini..."
+        aria-label="Tulis pertanyaan anonim"
+    ></textarea>
+
+    <div class="form-hint">
+        <i class="fa-solid fa-circle-info"></i>
+        <span>Pertanyaan akan tersimpan setelah lu menekan tombol buat.</span>
+    </div>
+
+    <button type="button" id="createButton" class="btn-create">
+        <i class="fa-solid fa-plus"></i>
+        BUAT PERTANYAAN
+    </button>
+
+</section>
+
+<section class="list-section">
+
+    <div class="list-header">
+        <div class="list-heading">
+            <div class="list-heading-icon">
+                <i class="fa-solid fa-layer-group"></i>
+            </div>
+            <div>
+                <h2>Pertanyaan Lu</h2>
+                <p>Daftar pertanyaan yang dibuat</p>
+            </div>
+        </div>
+
+        <div class="count-badge" id="totalCount">0</div>
+    </div>
+
+    <div id="questionList">
+        <div class="loading-state">
+            <i class="fa-solid fa-spinner fa-spin"></i>
+            Memuat pertanyaan...
+        </div>
+    </div>
+
+</section>
+
+<div class="privacy-box">
+    <div class="privacy-icon">
+        <i class="fa-solid fa-shield-halved"></i>
+    </div>
+    <p>
+        <strong>Jaga privasi lu.</strong><br>
+        Jangan masukkan kata sandi, nomor pribadi, atau informasi sensitif ke dalam pertanyaan.
+    </p>
+</div>
+
+<a href="anymous.html" class="back-link">
+    <i class="fa-solid fa-arrow-left"></i>
+    Kembali ke Menu Utama
+</a>
+
+<footer class="footer">
+    POWERED BY<br>
+    <strong>DZAKKSYSTEM V7</strong>
+</footer>
+
+</main><div class="toast" id="toast" role="status" aria-live="polite">
+    <i class="fa-solid fa-circle-info"></i>
+    <span id="toastText"></span>
+</div><script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+
+import {
+    getDatabase,
+    ref,
+    push,
+    onValue,
+    remove,
+    query,
+    orderByChild,
+    equalTo
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-database.js";
+
+/* FIREBASE CONFIG */
+
+const firebaseConfig = {
+    apiKey: "AIzaSyCP0yuDkZlZteBq9dhQKkOGSOzxdwmgDAU",
+    authDomain: "deng-deng-deng-deng.firebaseapp.com",
+    databaseURL: "https://deng-deng-deng-deng-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "deng-deng-deng-deng",
+    storageBucket: "deng-deng-deng-deng.firebasestorage.app",
+    messagingSenderId: "973147508574",
+    appId: "1:973147508574:web:5f85580edf52d738f4c9cf"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+/*
+ * Kompatibilitas dengan sistem username lama.
+ *
+ * PERINGATAN:
+ * Username dari LocalStorage bukan identitas terverifikasi.
+ * Gunakan Firebase Authentication dan Security Rules
+ * untuk benar-benar membatasi akses antar pengguna.
+ */
+
+const creator = localStorage.getItem("username") || "Guest";
+
+/* LOCAL STORAGE CACHE */
+
+const cacheKey =
+    "dzakk_anonymous_questions_" + encodeURIComponent(creator);
+
+function saveCache(data) {
+    try {
+        localStorage.setItem(cacheKey, JSON.stringify(data));
+    } catch (error) {
+        console.warn("Cache tidak dapat disimpan:", error);
+    }
+}
+
+function readCache() {
+    try {
+        const data = JSON.parse(
+            localStorage.getItem(cacheKey) || "[]"
+        );
+
+        return Array.isArray(data) ? data : [];
+    } catch {
+        return [];
+    }
+}
+
+/* ELEMENTS */
+
+const questionInput = document.getElementById("questionInput");
+const charCount = document.getElementById("charCount");
+const createButton = document.getElementById("createButton");
+const questionList = document.getElementById("questionList");
+const totalCount = document.getElementById("totalCount");
+const toast = document.getElementById("toast");
+const toastText = document.getElementById("toastText");
+
+let toastTimer;
+
+function showToast(message) {
+    toastText.textContent = message;
+    toast.classList.add("show");
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+    }, 2800);
+}
+
+/* CHARACTER COUNTER */
+
+questionInput.addEventListener("input", () => {
+    charCount.textContent = questionInput.value.length;
+});
+
+/* CREATE QUESTION */
+
+createButton.addEventListener("click", async () => {
+    const text = questionInput.value.trim();
+
+    if (!text) {
+        showToast("Isi pertanyaan terlebih dahulu.");
+        questionInput.focus();
+        return;
+    }
+
+    createButton.disabled = true;
+    createButton.innerHTML =
+        '<i class="fa-solid fa-spinner fa-spin"></i> MENYIMPAN...';
+
+    try {
+        await push(ref(db, "questions"), {
+            text,
+            creator,
+            timestamp: Date.now(),
+            replyCount: 0
+        });
+
+        questionInput.value = "";
+        charCount.textContent = "0";
+
+        showToast("Pertanyaan berhasil dibuat.");
+    } catch (error) {
+        console.error("Gagal membuat pertanyaan:", error);
+
+        showToast("Gagal menyimpan. Periksa koneksi dan Firebase Rules.");
+    } finally {
+        createButton.disabled = false;
+        createButton.innerHTML =
+            '<i class="fa-solid fa-plus"></i> BUAT PERTANYAAN';
+    }
+});
+
+/* DELETE QUESTION */
+
+window.deleteQuestion = async function(id) {
+    if (!confirm("Yakin ingin menghapus pertanyaan ini?")) {
+        return;
+    }
+
+    try {
+        await remove(ref(db, "questions/" + id));
+
+        showToast("Pertanyaan berhasil dihapus.");
+    } catch (error) {
+        console.error("Gagal menghapus:", error);
+
+        showToast("Gagal menghapus. Periksa izin Firebase.");
+    }
+};
+
+/* SHARE TO WHATSAPP STATUS */
+
+window.sendToWA = async function(id) {
+    /*
+     * GANTI TEKS DI BAWAH DENGAN URL HALAMAN JAWABAN LU.
+     *
+     * Contoh:
+     * const answerLink = "https://domain-lu.com/";
+     *
+     * ID pertanyaan akan ditambahkan otomatis.
+     */
+
+    const answerLink = "https://jawab-anonims.netlify.app";
+
+    if (
+        !answerLink ||
+        answerLink === "MASUKIN LINK LU" ||
+        !/^https?:\/\//i.test(answerLink)
+    ) {
+        showToast("Masukkan link halaman jawaban terlebih dahulu.");
+        return;
+    }
+
+    let finalURL;
+
+    try {
+        finalURL = new URL(answerLink);
+        finalURL.searchParams.set("id", id);
+    } catch {
+        showToast("Format link halaman jawaban tidak valid.");
+        return;
+    }
+
+    const message =
+        "PERTANYAAN ANONIM\n\n" +
+        "Ada pertanyaan yang menunggu jawaban.\n\n" +
+        finalURL.toString();
+
+    /*
+     * Web Share API dapat menampilkan pilihan aplikasi berbagi
+     * yang tersedia pada perangkat.
+     *
+     * Pilih WhatsApp Status secara manual jika tersedia.
+     * Website tidak dapat memaksa WhatsApp langsung
+     * membuka editor Status melalui URL biasa.
+     */
+
+    if (navigator.share) {
+        try {
+            await navigator.share({
+                title: "Pertanyaan Anonim",
+                text: message
+            });
+
+            return;
+        } catch (error) {
+            if (error.name === "AbortError") {
+                return;
+            }
+
+            console.warn("Web Share gagal:", error);
+        }
+    }
+
+    /*
+     * Fallback untuk browser yang tidak mendukung Web Share.
+     * Pengguna dapat memilih Status jika tersedia.
+     */
+
+    const whatsappURL =
+        "https://wa.me/?text=" + encodeURIComponent(message);
+
+    window.open(
+        whatsappURL,
+        "_blank",
+        "noopener,noreferrer"
+    );
+};
+
+/* EMPTY STATE */
+
+function showEmptyState(message) {
+    questionList.replaceChildren();
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "empty-state";
+
+    const icon = document.createElement("div");
+    icon.className = "empty-icon";
+
+    const iconElement = document.createElement("i");
+    iconElement.className = "fa-regular fa-folder-open";
+    icon.appendChild(iconElement);
+
+    const heading = document.createElement("h3");
+    heading.textContent = "Belum Ada Pertanyaan";
+
+    const description = document.createElement("p");
+    description.textContent = message;
+
+    wrapper.append(icon, heading, description);
+    questionList.appendChild(wrapper);
+}
+
+/* RENDER QUESTIONS */
+
+function renderQuestions(questions) {
+    questionList.replaceChildren();
+    totalCount.textContent = questions.length;
+
+    if (questions.length === 0) {
+        showEmptyState(
+            "Pertanyaan yang lu buat akan muncul di sini."
+        );
+        return;
+    }
+
+    questions.forEach(({ id, value }) => {
+        const card = document.createElement("article");
+        card.className = "question-card";
+
+        const content = document.createElement("div");
+        content.className = "q-content";
+
+        const label = document.createElement("div");
+        label.className = "q-label";
+
+        const labelIcon = document.createElement("i");
+        labelIcon.className = "fa-regular fa-message";
+
+        const labelText = document.createElement("span");
+        labelText.textContent = "PERTANYAAN ANONIM";
+
+        label.append(labelIcon, labelText);
+
+        const text = document.createElement("span");
+        text.className = "q-text";
+        text.textContent =
+            typeof value.text === "string" ? value.text : "";
+
+        const stats = document.createElement("div");
+        stats.className = "q-stats";
+
+        const statsIcon = document.createElement("i");
+        statsIcon.className = "fa-regular fa-comments";
+
+        const statsLabel = document.createElement("span");
+        statsLabel.textContent = "Total balasan:";
+
+        const replies = value.replies
+            ? Object.keys(value.replies).length
+            : 0;
+
+        const statsNumber = document.createElement("strong");
+        statsNumber.textContent = replies;
+
+        stats.append(statsIcon, statsLabel, statsNumber);
+        content.append(label, text, stats);
+
+        const actions = document.createElement("div");
+        actions.className = "action-buttons";
+
+        const shareButton = document.createElement("button");
+        shareButton.type = "button";
+        shareButton.className = "action-btn btn-wa";
+        shareButton.title = "Bagikan ke WhatsApp Status";
+        shareButton.setAttribute(
+            "aria-label",
+            "Bagikan ke WhatsApp Status"
+        );
+
+        const shareIcon = document.createElement("i");
+        shareIcon.className = "fa-brands fa-whatsapp";
+        shareButton.appendChild(shareIcon);
+
+        shareButton.addEventListener("click", () => {
+            window.sendToWA(id);
+        });
+
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.className = "action-btn btn-delete";
+        deleteButton.title = "Hapus pertanyaan";
+        deleteButton.setAttribute(
+            "aria-label",
+            "Hapus pertanyaan"
+        );
+
+        const deleteIcon = document.createElement("i");
+        deleteIcon.className = "fa-solid fa-trash";
+        deleteButton.appendChild(deleteIcon);
+
+        deleteButton.addEventListener("click", () => {
+            window.deleteQuestion(id);
+        });
+
+        actions.append(shareButton, deleteButton);
+        card.append(content, actions);
+
+        questionList.appendChild(card);
+    });
+}
+
+/* FIREBASE REALTIME */
+
+const questionsQuery = query(
+    ref(db, "questions"),
+    orderByChild("creator"),
+    equalTo(creator)
+);
+
+let firstSnapshotReceived = false;
+
+onValue(
+    questionsQuery,
+    (snapshot) => {
+        const questions = [];
+
+        snapshot.forEach((childSnapshot) => {
+            questions.push({
+                id: childSnapshot.key,
+                value: childSnapshot.val()
+            });
+        });
+
+        questions.sort((a, b) => {
+            return (b.value.timestamp || 0) -
+                   (a.value.timestamp || 0);
+        });
+
+        saveCache(questions);
+        renderQuestions(questions);
+
+        firstSnapshotReceived = true;
+    },
+    (error) => {
+        console.error("Firebase read error:", error);
+
+        if (!firstSnapshotReceived) {
+            const cachedQuestions = readCache();
+
+            renderQuestions(cachedQuestions);
+
+            if (cachedQuestions.length === 0) {
+                showEmptyState(
+                    "Data belum dapat dimuat. Periksa koneksi atau izin Firebase."
+                );
+            }
+
+            showToast("Tidak bisa terhubung ke Firebase.");
+        }
+    }
+);
+
+/*
+ * LOCAL STORAGE DI SINI HANYA MENYIMPAN CACHE.
+ * Data utama tetap berada di Firebase.
+ *
+ * Filter creator bukan mekanisme keamanan.
+ * Untuk memisahkan akses antar-user, gunakan Firebase
+ * Authentication dan Security Rules berbasis UID.
+ */
+
+</script></body>
+</html>

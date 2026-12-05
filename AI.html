@@ -1,0 +1,1934 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#080b12">
+<title>DzakkSystem AI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+:root {
+ --bg:#080b12;
+ --surface:#0e1521;
+ --surface2:#131e2d;
+ --surface3:#19283a;
+ --border:rgba(148,180,210,.13);
+ --text:#eaf3ff;
+ --muted:#8293aa;
+ --blue:#38bdf8;
+ --blue2:#168bd0;
+ --green:#4ade80;
+ --red:#fb7185;
+ --radius:17px;
+}
+
+* {
+ box-sizing:border-box;
+ margin:0;
+ padding:0;
+ font-family:Inter,sans-serif;
+ -webkit-tap-highlight-color:transparent;
+}
+
+body {
+ height:100dvh;
+ overflow:hidden;
+ color:var(--text);
+ background:
+  radial-gradient(ellipse at 70% -20%,#12304c55,transparent 50%),
+  radial-gradient(ellipse at 0% 100%,#0b274022,transparent 45%),
+  var(--bg);
+}
+
+button,textarea {font:inherit}
+button {cursor:pointer}
+button:disabled {cursor:not-allowed;opacity:.45}
+
+.app {
+ height:100dvh;
+ display:flex;
+ overflow:hidden;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+ width:285px;
+ flex-shrink:0;
+ display:flex;
+ flex-direction:column;
+ padding:18px 15px;
+ background:rgba(9,15,25,.97);
+ border-right:1px solid var(--border);
+ z-index:30;
+ transition:transform .28s ease,width .28s ease;
+}
+
+.brand {
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:4px 5px 23px;
+}
+
+.brand-logo {
+ width:43px;
+ height:43px;
+ display:grid;
+ place-items:center;
+ border-radius:14px;
+ color:#06111c;
+ font-size:18px;
+ background:linear-gradient(135deg,#67e8f9,#38bdf8 55%,#168bd0);
+ box-shadow:0 0 25px #38bdf833;
+}
+
+.brand-name {
+ font-size:14px;
+ font-weight:800;
+ letter-spacing:-.4px;
+}
+
+.brand-sub {
+ margin-top:4px;
+ color:var(--muted);
+ font-size:9px;
+ letter-spacing:1.3px;
+ text-transform:uppercase;
+}
+
+.new-chat {
+ width:100%;
+ min-height:45px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:10px;
+ border:1px solid #38bdf844;
+ border-radius:13px;
+ color:#d7f3ff;
+ background:linear-gradient(120deg,#12304a,#102337);
+ font-size:11px;
+ font-weight:700;
+ transition:.2s;
+}
+
+.new-chat:hover {
+ border-color:var(--blue);
+ box-shadow:0 0 20px #38bdf81a;
+ transform:translateY(-1px);
+}
+
+.side-heading {
+ margin:25px 8px 11px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ color:#71849c;
+ font-size:9px;
+ font-weight:800;
+ letter-spacing:1.5px;
+ text-transform:uppercase;
+}
+
+.history-list {
+ flex:1;
+ min-height:0;
+ overflow-y:auto;
+ display:flex;
+ flex-direction:column;
+ gap:5px;
+ padding-right:3px;
+}
+
+.history-list::-webkit-scrollbar,
+.chat-area::-webkit-scrollbar {width:5px}
+
+.history-list::-webkit-scrollbar-thumb,
+.chat-area::-webkit-scrollbar-thumb {
+ background:#26384d;
+ border-radius:10px;
+}
+
+.history-item {
+ display:flex;
+ align-items:center;
+ gap:10px;
+ padding:11px 10px;
+ border:1px solid transparent;
+ border-radius:11px;
+ color:#a9b8ca;
+ cursor:pointer;
+ transition:.18s;
+}
+
+.history-item:hover,
+.history-item.active {
+ background:#172638;
+ border-color:var(--border);
+ color:#edf7ff;
+}
+
+.history-item > i {
+ color:#6c91ae;
+ font-size:12px;
+}
+
+.history-title {
+ flex:1;
+ min-width:0;
+ overflow:hidden;
+ white-space:nowrap;
+ text-overflow:ellipsis;
+ font-size:10px;
+}
+
+.delete-one {
+ width:25px;
+ height:25px;
+ border:0;
+ border-radius:7px;
+ color:#8191a5;
+ background:transparent;
+ opacity:0;
+}
+
+.history-item:hover .delete-one {opacity:1}
+.delete-one:hover {
+ color:var(--red);
+ background:#fb71851a;
+}
+
+.empty-history {
+ padding:15px 8px;
+ color:#71849c;
+ font-size:10px;
+ line-height:1.7;
+}
+
+.sidebar-bottom {
+ border-top:1px solid var(--border);
+ padding-top:14px;
+ margin-top:12px;
+}
+
+.profile {
+ display:flex;
+ align-items:center;
+ gap:10px;
+ padding:9px;
+ border:1px solid var(--border);
+ border-radius:13px;
+ background:#111c2a;
+}
+
+.profile-avatar {
+ width:36px;
+ height:36px;
+ display:grid;
+ place-items:center;
+ flex-shrink:0;
+ border-radius:11px;
+ color:#bdeeff;
+ background:linear-gradient(145deg,#164263,#10273b);
+ font-size:13px;
+ font-weight:800;
+}
+
+.profile-info {min-width:0;flex:1}
+.profile-info strong {
+ display:block;
+ overflow:hidden;
+ text-overflow:ellipsis;
+ white-space:nowrap;
+ font-size:10px;
+}
+
+.profile-info small {
+ display:block;
+ margin-top:4px;
+ color:var(--muted);
+ font-size:9px;
+}
+
+.profile-status {
+ width:7px;
+ height:7px;
+ border-radius:50%;
+ background:var(--green);
+ box-shadow:0 0 10px #4ade8066;
+}
+
+/* MAIN */
+
+.main {
+ flex:1;
+ min-width:0;
+ display:flex;
+ flex-direction:column;
+ position:relative;
+}
+
+.header {
+ height:68px;
+ flex-shrink:0;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 24px;
+ border-bottom:1px solid var(--border);
+ background:#080d16d9;
+ backdrop-filter:blur(18px);
+}
+
+.header-left,.header-right {
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
+
+.icon-btn {
+ width:38px;
+ height:38px;
+ display:grid;
+ place-items:center;
+ border:1px solid var(--border);
+ border-radius:12px;
+ color:#b9c9dc;
+ background:#111b29;
+ text-decoration:none;
+ transition:.2s;
+}
+
+.icon-btn:hover {
+ color:var(--blue);
+ border-color:#38bdf866;
+ background:#14283a;
+}
+
+.chat-heading {
+ min-width:0;
+}
+
+.chat-title {
+ overflow:hidden;
+ white-space:nowrap;
+ text-overflow:ellipsis;
+ font-size:12px;
+ font-weight:700;
+}
+
+.chat-subtitle {
+ margin-top:4px;
+ color:var(--muted);
+ font-size:9px;
+}
+
+.online {
+ display:flex;
+ align-items:center;
+ gap:7px;
+ color:#7de7a1;
+ font-size:9px;
+ font-weight:700;
+}
+
+.online-dot {
+ width:7px;
+ height:7px;
+ border-radius:50%;
+ background:var(--green);
+ box-shadow:0 0 10px #4ade8080;
+}
+
+.mobile-menu {display:none}
+
+/* CHAT */
+
+.chat-area {
+ flex:1;
+ min-height:0;
+ overflow-y:auto;
+ scroll-behavior:smooth;
+}
+
+.chat-inner {
+ width:100%;
+ max-width:900px;
+ min-height:100%;
+ margin:auto;
+ padding:34px 25px;
+ display:flex;
+ flex-direction:column;
+}
+
+.welcome {
+ flex:1;
+ min-height:400px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+}
+
+.welcome-logo {
+ width:78px;
+ height:78px;
+ display:grid;
+ place-items:center;
+ margin-bottom:22px;
+ border:1px solid #38bdf844;
+ border-radius:25px;
+ color:#8ee2ff;
+ background:linear-gradient(145deg,#163b56,#102337);
+ box-shadow:0 0 55px #38bdf81b,inset 0 0 20px #38bdf811;
+ font-size:30px;
+}
+
+.welcome-tag {
+ margin-bottom:12px;
+ color:#6bbde6;
+ font-size:9px;
+ font-weight:800;
+ letter-spacing:3px;
+}
+
+.welcome h1 {
+ font-size:clamp(25px,5vw,39px);
+ font-weight:800;
+ letter-spacing:-1.5px;
+}
+
+.welcome h1 span {
+ color:var(--blue);
+}
+
+.welcome p {
+ max-width:440px;
+ margin-top:13px;
+ color:var(--muted);
+ font-size:11px;
+ line-height:1.9;
+}
+
+.suggestions {
+ width:100%;
+ max-width:540px;
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+ margin-top:27px;
+}
+
+.suggestion {
+ min-height:65px;
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:12px;
+ border:1px solid var(--border);
+ border-radius:14px;
+ text-align:left;
+ color:#d8e7f5;
+ background:linear-gradient(135deg,#111c2a,#0d1622);
+ transition:.2s;
+}
+
+.suggestion:hover {
+ transform:translateY(-2px);
+ border-color:#38bdf866;
+ background:#14263a;
+}
+
+.suggestion-icon {
+ width:34px;
+ height:34px;
+ flex-shrink:0;
+ display:grid;
+ place-items:center;
+ border-radius:10px;
+ color:var(--blue);
+ background:#38bdf817;
+}
+
+.suggestion strong {
+ display:block;
+ font-size:10px;
+}
+
+.suggestion small {
+ display:block;
+ margin-top:4px;
+ color:var(--muted);
+ font-size:9px;
+}
+
+/* MESSAGES */
+
+.messages {
+ display:flex;
+ flex-direction:column;
+ gap:25px;
+}
+
+.message {
+ display:flex;
+ align-items:flex-start;
+ gap:11px;
+ animation:appear .22s ease;
+}
+
+.message.user {flex-direction:row-reverse}
+
+@keyframes appear {
+ from {opacity:0;transform:translateY(7px)}
+ to {opacity:1;transform:translateY(0)}
+}
+
+.avatar {
+ width:35px;
+ height:35px;
+ flex-shrink:0;
+ display:grid;
+ place-items:center;
+ border:1px solid #38bdf833;
+ border-radius:12px;
+ color:var(--blue);
+ background:#10283b;
+ font-size:13px;
+}
+
+.message.user .avatar {
+ color:#dce8f5;
+ border-color:#ffffff12;
+ background:#273448;
+}
+
+.message-content {
+ max-width:calc(100% - 47px);
+ min-width:0;
+}
+
+.message-name {
+ margin:3px 0 8px;
+ color:#8295ac;
+ font-size:9px;
+ font-weight:700;
+}
+
+.message.user .message-name {text-align:right}
+
+.bubble {
+ padding:13px 15px;
+ border:1px solid var(--border);
+ border-radius:4px 15px 15px 15px;
+ color:#dce8f5;
+ background:linear-gradient(145deg,#121e2d,#0e1723);
+ font-size:12px;
+ line-height:1.9;
+ overflow-wrap:anywhere;
+ white-space:pre-wrap;
+}
+
+.message.user .bubble {
+ border-color:#24517466;
+ border-radius:15px 4px 15px 15px;
+ background:linear-gradient(145deg,#16334b,#13283a);
+}
+
+.bubble a {
+ color:#55caff;
+ text-decoration:underline;
+ overflow-wrap:anywhere;
+}
+
+/* CODE CARD */
+
+.code-card {
+ margin:12px 0;
+ overflow:hidden;
+ border:1px solid #30465f;
+ border-radius:13px;
+ background:#080e17;
+}
+
+.code-header {
+ min-height:39px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ padding:7px 11px;
+ border-bottom:1px solid var(--border);
+ background:#142236;
+ color:#9db2ca;
+ font-size:9px;
+ font-weight:700;
+}
+
+.copy-code {
+ padding:6px 9px;
+ border:1px solid #3b5874;
+ border-radius:7px;
+ color:#c8edff;
+ background:#1a3048;
+ font-size:9px;
+}
+
+.copy-code:hover {
+ color:var(--blue);
+ border-color:var(--blue);
+}
+
+.code-card pre {
+ padding:14px;
+ overflow-x:auto;
+ white-space:pre;
+}
+
+.code-card code {
+ color:#d7edff;
+ font:11px/1.8 "JetBrains Mono",monospace;
+}
+
+.message-tools {
+ display:flex;
+ gap:7px;
+ margin-top:8px;
+}
+
+.message-tool {
+ padding:6px 9px;
+ border:1px solid transparent;
+ border-radius:8px;
+ color:#8293aa;
+ background:transparent;
+ font-size:9px;
+}
+
+.message-tool:hover {
+ color:var(--blue);
+ border-color:var(--border);
+ background:#111d2b;
+}
+
+/* TYPING */
+
+.typing {
+ display:flex;
+ gap:5px;
+ padding:8px 2px;
+}
+
+.typing span {
+ width:6px;
+ height:6px;
+ border-radius:50%;
+ background:var(--blue);
+ animation:bounce 1s infinite;
+}
+
+.typing span:nth-child(2) {animation-delay:.15s}
+.typing span:nth-child(3) {animation-delay:.3s}
+
+@keyframes bounce {
+ 30% {transform:translateY(-5px);opacity:1}
+ 100% {opacity:.4}
+}
+
+/* COMPOSER */
+
+.composer-area {
+ flex-shrink:0;
+ padding:13px 22px 17px;
+ border-top:1px solid var(--border);
+ background:#080d16ee;
+}
+
+.composer-inner {
+ max-width:850px;
+ margin:auto;
+}
+
+.composer {
+ display:flex;
+ align-items:flex-end;
+ gap:10px;
+ padding:9px;
+ border:1px solid #30445c;
+ border-radius:17px;
+ background:linear-gradient(145deg,#121e2c,#0e1723);
+ transition:.2s;
+}
+
+.composer:focus-within {
+ border-color:#38bdf899;
+ box-shadow:0 0 0 3px #38bdf80c;
+}
+
+#messageInput {
+ flex:1;
+ min-width:0;
+ max-height:150px;
+ resize:none;
+ outline:none;
+ border:0;
+ padding:9px;
+ color:#edf6ff;
+ background:transparent;
+ font-size:12px;
+ line-height:1.7;
+}
+
+#messageInput::placeholder {color:#71849b}
+
+.send-btn {
+ width:41px;
+ height:41px;
+ flex-shrink:0;
+ display:grid;
+ place-items:center;
+ border:0;
+ border-radius:12px;
+ color:#06121d;
+ background:linear-gradient(135deg,#67e8f9,#38bdf8);
+ box-shadow:0 5px 18px #38bdf82a;
+ transition:.2s;
+}
+
+.send-btn:hover {transform:translateY(-2px)}
+.composer-hint {
+ margin-top:9px;
+ text-align:center;
+ color:#64768d;
+ font-size:9px;
+}
+
+/* TOAST */
+
+.toast {
+ position:fixed;
+ left:50%;
+ bottom:105px;
+ z-index:100;
+ max-width:calc(100% - 30px);
+ padding:11px 16px;
+ border:1px solid var(--border);
+ border-radius:11px;
+ color:#eaf5ff;
+ background:#17283b;
+ box-shadow:0 12px 35px #0006;
+ font-size:10px;
+ opacity:0;
+ pointer-events:none;
+ transform:translate(-50%,10px);
+ transition:.2s;
+}
+
+.toast.show {
+ opacity:1;
+ transform:translate(-50%,0);
+}
+
+/* LIMIT SCREEN */
+
+.limit-overlay {
+ position:fixed;
+ inset:0;
+ z-index:80;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+ background:rgba(3,7,13,.88);
+ backdrop-filter:blur(16px);
+}
+
+.limit-overlay.show {display:flex}
+
+.limit-card {
+ width:100%;
+ max-width:410px;
+ padding:30px 25px;
+ border:1px solid #38bdf844;
+ border-radius:23px;
+ text-align:center;
+ background:
+  radial-gradient(circle at 50% 0%,#16405b66,transparent 55%),
+  linear-gradient(145deg,#111e2e,#0a111c);
+ box-shadow:0 25px 90px #0009,0 0 45px #38bdf812;
+ animation:limitAppear .3s ease;
+}
+
+@keyframes limitAppear {
+ from {opacity:0;transform:translateY(12px) scale(.97)}
+ to {opacity:1;transform:translateY(0) scale(1)}
+}
+
+.limit-icon {
+ width:68px;
+ height:68px;
+ display:grid;
+ place-items:center;
+ margin:0 auto 19px;
+ border:1px solid #38bdf855;
+ border-radius:21px;
+ color:#7ddcff;
+ background:#15344b;
+ font-size:25px;
+ box-shadow:0 0 30px #38bdf822;
+}
+
+.limit-label {
+ color:#61c9f5;
+ font-size:9px;
+ font-weight:800;
+ letter-spacing:2.5px;
+}
+
+.limit-card h2 {
+ margin-top:10px;
+ font-size:22px;
+ font-weight:800;
+}
+
+.limit-card p {
+ margin:11px auto 20px;
+ max-width:310px;
+ color:#94a7bc;
+ font-size:11px;
+ line-height:1.8;
+}
+
+.limit-countdown {
+ padding:15px;
+ border:1px solid var(--border);
+ border-radius:14px;
+ background:#080f19;
+}
+
+.limit-countdown small {
+ display:block;
+ margin-bottom:7px;
+ color:#8093a9;
+ font-size:9px;
+}
+
+#countdown {
+ color:#bdeeff;
+ font:700 25px "JetBrains Mono",monospace;
+ letter-spacing:1px;
+}
+
+.limit-note {
+ display:block;
+ margin-top:15px;
+ color:#71849b;
+ font-size:9px;
+ line-height:1.7;
+}
+
+/* MOBILE */
+
+.mobile-backdrop {display:none}
+
+@media(max-width:760px) {
+ .sidebar {
+  position:fixed;
+  top:0;
+  bottom:0;
+  left:0;
+  width:min(290px,85vw);
+  transform:translateX(-110%);
+  box-shadow:20px 0 60px #0009;
+ }
+
+ .sidebar.open {transform:translateX(0)}
+ .mobile-backdrop {
+  position:fixed;
+  inset:0;
+  z-index:20;
+  display:block;
+  background:#0009;
+  opacity:0;
+  pointer-events:none;
+  transition:.25s;
+ }
+
+ .mobile-backdrop.show {
+  opacity:1;
+  pointer-events:auto;
+ }
+
+ .mobile-menu {display:grid}
+ .header {height:61px;padding:0 12px}
+ .header-left,.header-right {gap:8px}
+ .chat-subtitle,.online {display:none}
+ .chat-inner {padding:24px 13px}
+ .composer-area {padding:10px 12px 13px}
+ .welcome {min-height:350px}
+ .welcome-logo {width:67px;height:67px;font-size:25px}
+ .welcome p {font-size:10px}
+ .suggestions {gap:8px}
+ .suggestion {min-height:58px;padding:9px}
+ .suggestion-icon {width:30px;height:30px}
+ .suggestion strong {font-size:9px}
+ .suggestion small {font-size:8px}
+ .bubble {font-size:11px;padding:11px 12px}
+ .message {gap:8px}
+ .avatar {width:31px;height:31px}
+ .message-content {max-width:calc(100% - 39px)}
+}
+
+@media(max-width:390px) {
+ .suggestions {grid-template-columns:1fr}
+ .welcome {padding:25px 0}
+ .header {padding:0 9px}
+ .chat-title {font-size:11px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<aside class="sidebar" id="sidebar">
+ <div class="brand">
+  <div class="brand-logo"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+  <div>
+   <div class="brand-name">DzakkSystem AI</div>
+   <div class="brand-sub">Personal AI Assistant</div>
+  </div>
+ </div>
+
+ <button class="new-chat" id="newChatBtn">
+  <i class="fa-solid fa-plus"></i>
+  Percakapan baru
+ </button>
+
+ <div class="side-heading">
+  <span>Riwayat obrolan</span>
+  <i class="fa-regular fa-clock"></i>
+ </div>
+
+ <div class="history-list" id="historyList"></div>
+
+ <div class="sidebar-bottom">
+  <div class="profile">
+   <div class="profile-avatar" id="profileAvatar">U</div>
+   <div class="profile-info">
+    <strong id="profileName">User</strong>
+    <small>Pengguna DzakkSystem</small>
+   </div>
+   <span class="profile-status"></span>
+  </div>
+ </div>
+</aside>
+
+<div class="mobile-backdrop" id="mobileBackdrop"></div>
+
+<main class="main">
+
+ <header class="header">
+  <div class="header-left">
+   <button class="icon-btn mobile-menu" id="menuBtn" aria-label="Buka sidebar">
+    <i class="fa-solid fa-bars"></i>
+   </button>
+
+   <div class="chat-heading">
+    <div class="chat-title" id="chatTitle">Percakapan baru</div>
+    <div class="chat-subtitle">DzakkSystem AI Workspace</div>
+   </div>
+  </div>
+
+  <div class="header-right">
+   <div class="online">
+    <span class="online-dot"></span>
+    AI ONLINE
+   </div>
+
+   <button class="icon-btn" id="clearChatBtn" title="Hapus percakapan">
+    <i class="fa-regular fa-trash-can"></i>
+   </button>
+
+   <a href="./tools.html" class="icon-btn" title="Kembali ke Tools">
+    <i class="fa-solid fa-arrow-left"></i>
+   </a>
+  </div>
+ </header>
+
+ <section class="chat-area" id="chatArea">
+  <div class="chat-inner">
+
+   <section class="welcome" id="welcome">
+    <div class="welcome-logo">
+     <i class="fa-solid fa-wand-magic-sparkles"></i>
+    </div>
+
+    <div class="welcome-tag">INTELLIGENCE WORKSPACE</div>
+    <h1>Halo, <span id="welcomeName">ada ide?</span></h1>
+
+    <p>
+     Gue DzakkSystem AI. Siap bantu lu belajar, coding,
+     mengembangkan proyek, dan mencari solusi.
+    </p>
+
+    <div class="suggestions">
+     <button class="suggestion" data-prompt="Ajari aku HTML dari dasar secara bertahap.">
+      <span class="suggestion-icon"><i class="fa-solid fa-code"></i></span>
+      <span><strong>Belajar HTML</strong><small>Mulai dari dasar</small></span>
+     </button>
+
+     <button class="suggestion" data-prompt="Bantu aku membuat ide proyek website menarik.">
+      <span class="suggestion-icon"><i class="fa-solid fa-lightbulb"></i></span>
+      <span><strong>Ide Website</strong><small>Temukan inspirasi</small></span>
+     </button>
+
+     <button class="suggestion" data-prompt="Jelaskan konsep AI dengan bahasa sederhana.">
+      <span class="suggestion-icon"><i class="fa-solid fa-microchip"></i></span>
+      <span><strong>Belajar AI</strong><small>Pahami teknologinya</small></span>
+     </button>
+
+     <button class="suggestion" data-prompt="Bantu aku memecahkan masalah.">
+      <span class="suggestion-icon"><i class="fa-solid fa-puzzle-piece"></i></span>
+      <span><strong>Pecahkan Masalah</strong><small>Cari solusi bersama</small></span>
+     </button>
+    </div>
+   </section>
+
+   <section class="messages" id="messages"></section>
+
+  </div>
+ </section>
+
+ <footer class="composer-area">
+  <div class="composer-inner">
+   <form class="composer" id="chatForm">
+    <textarea id="messageInput" rows="1" maxlength="8000"
+     placeholder="Tulis pesan ke DzakkSystem AI..." required></textarea>
+
+    <button class="send-btn" id="sendBtn" type="submit" aria-label="Kirim pesan">
+     <i class="fa-solid fa-arrow-up"></i>
+    </button>
+   </form>
+
+   <p class="composer-hint">
+    Enter untuk mengirim · Shift + Enter untuk baris baru
+   </p>
+  </div>
+ </footer>
+
+</main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- LIMIT OVERLAY -->
+
+<div class="limit-overlay" id="limitOverlay">
+ <div class="limit-card">
+  <div class="limit-icon"><i class="fa-solid fa-hourglass-half"></i></div>
+  <div class="limit-label">DAILY USAGE LIMIT</div>
+  <h2>Batas pesan tercapai</h2>
+  <p>
+   Lu sudah menggunakan 20 pesan hari ini.
+   Akses chat akan terbuka kembali setelah waktu reset.
+  </p>
+
+  <div class="limit-countdown">
+   <small>WAKTU MENUJU RESET</small>
+   <div id="countdown">24:00:00</div>
+  </div>
+
+  <span class="limit-note">
+   Riwayat obrolan lu tetap aman dan tersimpan.
+   Halaman akan memperbarui akses secara otomatis.
+  </span>
+ </div>
+</div>
+
+<script>
+/* =====================================
+   API CONFIG
+===================================== */
+
+const API_URL = 'https://liora-mmxxvi.my.id/api/ai/chatgpt';
+const API_KEY = 'lio_137f896d923563bd07d3c2c57bfd992f';
+const MODEL = 'gpt-4o-mini';
+
+const STORAGE_KEY = 'dzakk_ai_conversations_v2';
+const LIMIT_STORAGE_KEY = 'dzakk_ai_limit_until';
+
+/*
+ SERVER LIMIT CONTRACT:
+
+ Ketika limit 20 pesan tercapai, server harus
+ mengembalikan HTTP 429.
+
+ Contoh JSON:
+ {
+   "limited": true,
+   "resetAt": 179... 
+ }
+
+ resetAt = Unix timestamp dalam MILIDETIK.
+
+ Server tetap menjadi sumber utama limit.
+ LocalStorage hanya menyimpan tampilan countdown.
+*/
+
+/* =====================================
+   ELEMENTS & STATE
+===================================== */
+
+const $ = id => document.getElementById(id);
+
+const sidebar = $('sidebar');
+const backdrop = $('mobileBackdrop');
+const chatArea = $('chatArea');
+const messages = $('messages');
+const welcome = $('welcome');
+const input = $('messageInput');
+
+let conversations = [];
+let activeId = null;
+let isSending = false;
+let toastTimer = null;
+let countdownTimer = null;
+let limitUntil = Number(localStorage.getItem(LIMIT_STORAGE_KEY)) || 0;
+
+/* =====================================
+   USERNAME
+===================================== */
+
+function getUsername() {
+ try {
+  const raw = localStorage.getItem('username') ||
+              localStorage.getItem('login');
+
+  if (!raw) return 'User';
+
+  try {
+   const parsed = JSON.parse(raw);
+
+   if (typeof parsed === 'string') return parsed;
+
+   if (parsed && typeof parsed === 'object') {
+    return parsed.username || parsed.name || 'User';
+   }
+  } catch(e) {}
+
+  return raw.trim() || 'User';
+ } catch(e) {
+  return 'User';
+ }
+}
+
+const username = getUsername();
+
+$('profileName').textContent = username;
+$('profileAvatar').textContent = username.charAt(0).toUpperCase();
+$('welcomeName').textContent =
+ username === 'User' ? 'ada ide?' : username + '?';
+
+/* =====================================
+   TOAST
+===================================== */
+
+function showToast(message) {
+ $('toast').textContent = message;
+ $('toast').classList.add('show');
+
+ clearTimeout(toastTimer);
+ toastTimer = setTimeout(() => {
+  $('toast').classList.remove('show');
+ },2600);
+}
+
+/* =====================================
+   SIDEBAR
+===================================== */
+
+function openSidebar() {
+ sidebar.classList.add('open');
+ backdrop.classList.add('show');
+}
+
+function closeSidebar() {
+ sidebar.classList.remove('open');
+ backdrop.classList.remove('show');
+}
+
+$('menuBtn').onclick = openSidebar;
+backdrop.onclick = closeSidebar;
+
+document.addEventListener('keydown',e => {
+ if (e.key === 'Escape') closeSidebar();
+});
+
+/* =====================================
+   CHAT STORAGE
+===================================== */
+
+function createId() {
+ return 'chat_' + Date.now() + '_' +
+ Math.random().toString(36).slice(2,8);
+}
+
+function saveHistory() {
+ try {
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(conversations));
+ } catch(e) {
+  showToast('Penyimpanan perangkat penuh.');
+ }
+}
+
+function loadHistory() {
+ try {
+  const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  conversations = Array.isArray(data) ? data : [];
+ } catch(e) {
+  conversations = [];
+ }
+
+ conversations.sort((a,b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+
+ if (conversations.length) {
+  activeId = conversations[0].id;
+ }
+
+ renderHistory();
+ renderConversation();
+}
+
+function activeConversation() {
+ return conversations.find(chat => chat.id === activeId);
+}
+
+function createConversation() {
+ if (isSending) return;
+
+ const chat = {
+  id:createId(),
+  title:'Percakapan baru',
+  messages:[],
+  updatedAt:Date.now()
+ };
+
+ conversations.unshift(chat);
+ activeId = chat.id;
+
+ saveHistory();
+ renderHistory();
+ renderConversation();
+ closeSidebar();
+ input.focus();
+}
+
+function renderHistory() {
+ const list = $('historyList');
+ list.replaceChildren();
+
+ if (!conversations.length) {
+  const empty = document.createElement('div');
+  empty.className = 'empty-history';
+  empty.textContent = 'Belum ada obrolan. Mulai percakapan baru untuk membuat riwayat.';
+  list.appendChild(empty);
+  return;
+ }
+
+ conversations.forEach(chat => {
+  const item = document.createElement('div');
+  item.className = 'history-item';
+
+  if (chat.id === activeId) item.classList.add('active');
+
+  const icon = document.createElement('i');
+  icon.className = 'fa-regular fa-message';
+
+  const title = document.createElement('span');
+  title.className = 'history-title';
+  title.textContent = chat.title || 'Percakapan baru';
+
+  const del = document.createElement('button');
+  del.className = 'delete-one';
+  del.title = 'Hapus obrolan';
+  del.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+
+  del.onclick = e => {
+   e.stopPropagation();
+   deleteConversation(chat.id);
+  };
+
+  item.append(icon,title,del);
+
+  item.onclick = () => {
+   if (isSending) return;
+   activeId = chat.id;
+   renderHistory();
+   renderConversation();
+   closeSidebar();
+  };
+
+  list.appendChild(item);
+ });
+}
+
+function deleteConversation(id) {
+ if (isSending) return;
+
+ conversations = conversations.filter(chat => chat.id !== id);
+
+ if (activeId === id) {
+  activeId = conversations[0]?.id || null;
+ }
+
+ saveHistory();
+ renderHistory();
+ renderConversation();
+}
+
+function renderConversation() {
+ messages.replaceChildren();
+
+ const chat = activeConversation();
+
+ $('chatTitle').textContent = chat?.title || 'Percakapan baru';
+
+ welcome.style.display = chat?.messages?.length ? 'none' : '';
+
+ if (chat && Array.isArray(chat.messages)) {
+  chat.messages.forEach(message => {
+   addMessage(message.role,message.content,false);
+  });
+ }
+
+ scrollBottom();
+}
+
+/* =====================================
+   LIMIT SYSTEM
+===================================== */
+
+function formatCountdown(ms) {
+ const seconds = Math.max(0,Math.floor(ms / 1000));
+ const hours = Math.floor(seconds / 3600);
+ const minutes = Math.floor((seconds % 3600) / 60);
+ const secs = seconds % 60;
+
+ return [hours,minutes,secs]
+  .map(value => String(value).padStart(2,'0'))
+  .join(':');
+}
+
+function setLimit(resetAt) {
+ let timestamp = Number(resetAt);
+
+ if (!Number.isFinite(timestamp) || timestamp <= Date.now()) {
+  timestamp = Date.now() + 24 * 60 * 60 * 1000;
+ }
+
+ limitUntil = timestamp;
+
+ try {
+  localStorage.setItem(LIMIT_STORAGE_KEY,String(limitUntil));
+ } catch(e) {}
+
+ updateLimitUI();
+ startCountdown();
+}
+
+function isLimited() {
+ return limitUntil > Date.now();
+}
+
+function updateLimitUI() {
+ const limited = isLimited();
+
+ $('limitOverlay').classList.toggle('show',limited);
+ input.disabled = limited;
+ $('sendBtn').disabled = limited || isSending;
+
+ if (limited) {
+  input.placeholder = 'Batas pesan tercapai. Tunggu sampai reset.';
+ } else {
+  input.placeholder = 'Tulis pesan ke DzakkSystem AI...';
+ }
+}
+
+function startCountdown() {
+ clearInterval(countdownTimer);
+
+ function tick() {
+  const remaining = limitUntil - Date.now();
+
+  if (remaining <= 0) {
+   limitUntil = 0;
+
+   try {
+    localStorage.removeItem(LIMIT_STORAGE_KEY);
+   } catch(e) {}
+
+   clearInterval(countdownTimer);
+   $('limitOverlay').classList.remove('show');
+   updateLimitUI();
+   showToast('Limit sudah reset. Lu bisa chat lagi!');
+   return;
+  }
+
+  $('countdown').textContent = formatCountdown(remaining);
+  $('limitOverlay').classList.add('show');
+  input.disabled = true;
+  $('sendBtn').disabled = true;
+ }
+
+ tick();
+ countdownTimer = setInterval(tick,1000);
+}
+
+if (isLimited()) {
+ updateLimitUI();
+ startCountdown();
+} else {
+ limitUntil = 0;
+ try { localStorage.removeItem(LIMIT_STORAGE_KEY); } catch(e) {}
+}
+
+/* =====================================
+   TEXT + LINK RENDERING
+===================================== */
+
+function appendTextWithLinks(element,text) {
+ const regex = /(https?:\/\/[^\s<>"']+)/g;
+
+ text.split(regex).forEach(part => {
+  if (/^https?:\/\//i.test(part)) {
+   const clean = part.replace(/[),.!?;:]+$/,'');
+   const trailing = part.slice(clean.length);
+
+   try {
+    const url = new URL(clean);
+
+    if (url.protocol === 'https:' || url.protocol === 'http:') {
+     const link = document.createElement('a');
+     link.href = clean;
+     link.target = '_blank';
+     link.rel = 'noopener noreferrer';
+     link.textContent = clean;
+     element.appendChild(link);
+
+     if (trailing) {
+      element.appendChild(document.createTextNode(trailing));
+     }
+     return;
+    }
+   } catch(e) {}
+  }
+
+  element.appendChild(document.createTextNode(part));
+ });
+}
+
+function renderAnswer(bubble,text) {
+ const chunks = text.split(/```/);
+
+ chunks.forEach((chunk,index) => {
+  if (index % 2 === 1) {
+   let code = chunk;
+   let language = 'CODE';
+
+   const newline = chunk.indexOf('\n');
+
+   if (newline !== -1) {
+    const first = chunk.slice(0,newline).trim();
+
+    if (/^[a-zA-Z0-9_+#.-]{1,20}$/.test(first)) {
+     language = first.toUpperCase();
+     code = chunk.slice(newline + 1);
+    }
+   }
+
+   const card = document.createElement('div');
+   card.className = 'code-card';
+
+   const header = document.createElement('div');
+   header.className = 'code-header';
+
+   const label = document.createElement('span');
+   label.textContent = language;
+
+   const copy = document.createElement('button');
+   copy.className = 'copy-code';
+   copy.textContent = 'Salin kode';
+
+   copy.onclick = async () => {
+    try {
+     await navigator.clipboard.writeText(code);
+     showToast('Kode berhasil disalin!');
+    } catch(e) {
+     showToast('Gagal menyalin kode.');
+    }
+   };
+
+   header.append(label,copy);
+
+   const pre = document.createElement('pre');
+   const codeElement = document.createElement('code');
+   codeElement.textContent = code;
+
+   pre.appendChild(codeElement);
+   card.append(header,pre);
+   bubble.appendChild(card);
+
+  } else if (chunk.trim()) {
+   const paragraph = document.createElement('div');
+   appendTextWithLinks(paragraph,chunk);
+   bubble.appendChild(paragraph);
+  }
+ });
+}
+
+/* =====================================
+   MESSAGE RENDERING
+===================================== */
+
+function addMessage(role,content,scroll=true) {
+ welcome.style.display = 'none';
+
+ const row = document.createElement('article');
+ row.className = 'message ' + role;
+
+ const avatar = document.createElement('div');
+ avatar.className = 'avatar';
+
+ const icon = document.createElement('i');
+ icon.className = role === 'user'
+  ? 'fa-solid fa-user'
+  : 'fa-solid fa-wand-magic-sparkles';
+
+ avatar.appendChild(icon);
+
+ const wrap = document.createElement('div');
+ wrap.className = 'message-content';
+
+ const name = document.createElement('div');
+ name.className = 'message-name';
+ name.textContent = role === 'user' ? username : 'DzakkSystem AI';
+
+ const bubble = document.createElement('div');
+ bubble.className = 'bubble';
+
+ if (role === 'assistant') {
+  renderAnswer(bubble,content);
+ } else {
+  bubble.textContent = content;
+ }
+
+ wrap.append(name,bubble);
+
+ if (role === 'assistant') {
+  const tools = document.createElement('div');
+  tools.className = 'message-tools';
+
+  const copy = document.createElement('button');
+  copy.className = 'message-tool';
+  copy.innerHTML = '<i class="fa-regular fa-copy"></i> Salin jawaban';
+
+  copy.onclick = async () => {
+   try {
+    await navigator.clipboard.writeText(content);
+    showToast('Jawaban berhasil disalin!');
+   } catch(e) {
+    showToast('Gagal menyalin jawaban.');
+   }
+  };
+
+  tools.appendChild(copy);
+  wrap.appendChild(tools);
+ }
+
+ row.append(avatar,wrap);
+ messages.appendChild(row);
+
+ if (scroll) scrollBottom();
+}
+
+/* =====================================
+   TYPING INDICATOR
+===================================== */
+
+function showTyping() {
+ const row = document.createElement('article');
+ row.className = 'message';
+ row.id = 'typingIndicator';
+
+ const avatar = document.createElement('div');
+ avatar.className = 'avatar';
+ avatar.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i>';
+
+ const wrap = document.createElement('div');
+ wrap.className = 'message-content';
+
+ const name = document.createElement('div');
+ name.className = 'message-name';
+ name.textContent = 'DzakkSystem AI sedang mengetik';
+
+ const dots = document.createElement('div');
+ dots.className = 'typing';
+ dots.innerHTML = '<span></span><span></span><span></span>';
+
+ wrap.append(name,dots);
+ row.append(avatar,wrap);
+ messages.appendChild(row);
+
+ scrollBottom();
+}
+
+function hideTyping() {
+ $('typingIndicator')?.remove();
+}
+
+function scrollBottom() {
+ requestAnimationFrame(() => {
+  chatArea.scrollTop = chatArea.scrollHeight;
+ });
+}
+
+/* =====================================
+   API RESPONSE
+===================================== */
+
+function extractAnswer(data) {
+ if (typeof data === 'string') return data;
+ if (!data || typeof data !== 'object') return '';
+
+ const values = [
+  data.result,
+  data.response,
+  data.answer,
+  data.text,
+  data.message,
+  data.data,
+  data.output,
+  data.content
+ ];
+
+ for (const value of values) {
+  if (typeof value === 'string' && value.trim()) return value.trim();
+
+  if (value && typeof value === 'object') {
+   if (typeof value.content === 'string') return value.content.trim();
+   if (typeof value.text === 'string') return value.text.trim();
+  }
+ }
+
+ if (Array.isArray(data.choices) && data.choices.length) {
+  const choice = data.choices[0];
+
+  if (typeof choice.message?.content === 'string') {
+   return choice.message.content.trim();
+  }
+
+  if (typeof choice.text === 'string') {
+   return choice.text.trim();
+  }
+ }
+
+ return '';
+}
+
+async function readResponse(response) {
+ const raw = await response.text();
+
+ try {
+  return JSON.parse(raw);
+ } catch(e) {
+  return raw;
+ }
+}
+
+function getResetAt(data) {
+ if (!data || typeof data !== 'object') return 0;
+
+ return Number(
+  data.resetAt ||
+  data.reset_at ||
+  data.limitResetAt ||
+  data.reset
+ ) || 0;
+}
+
+/* =====================================
+   ASK AI
+===================================== */
+
+async function askAI(text,history) {
+ if (!API_KEY || API_KEY === 'MASUKKAN_API_KEY_BARU') {
+  throw new Error('API key belum diisi.');
+ }
+
+ const context = history.slice(-12).map(message => {
+  return (message.role === 'user' ? 'User: ' : 'Assistant: ') +
+   message.content;
+ }).join('\n\n');
+
+ const prompt = `
+Kamu adalah DzakkSystem AI.
+
+Bantu pengguna menggunakan bahasa Indonesia yang natural.
+
+ATURAN CODING:
+- Bisa membuat HTML, CSS, JavaScript, Python dan bahasa lain.
+- Berikan kode lengkap saat diminta.
+- Gunakan fenced code block dengan label bahasa.
+- Jangan memotong kode.
+- Jelaskan lokasi pemasangan kode jika diperlukan.
+
+ATURAN LINK:
+- Jika memberikan URL, tuliskan URL lengkap.
+- Gunakan awalan https:// atau http://.
+- Jangan membuat URL palsu.
+
+ATURAN UMUM:
+- Jawab dengan jelas.
+- Pahami konteks obrolan sebelumnya.
+- Jangan mengklaim kode sudah diuji jika belum.
+
+KONTEKS PERCAKAPAN:
+${context || 'Belum ada percakapan sebelumnya.'}
+
+PESAN TERBARU:
+${text}
+`;
+
+ const params = new URLSearchParams({
+  text:prompt,
+  model:MODEL,
+  apikey:API_KEY
+ });
+
+ const controller = new AbortController();
+ const timeout = setTimeout(() => controller.abort(),60000);
+
+ try {
+  const response = await fetch(
+   API_URL + '?' + params.toString(),
+   {
+    method:'GET',
+    signal:controller.signal
+   }
+  );
+
+  const data = await readResponse(response);
+
+  if (response.status === 429 || data?.limited === true) {
+   const resetAt = getResetAt(data);
+   setLimit(resetAt);
+   const error = new Error('Batas 20 pesan harian sudah tercapai.');
+   error.isLimit = true;
+   throw error;
+  }
+
+  if (!response.ok) {
+   throw new Error(data?.message || 'HTTP ' + response.status);
+  }
+
+  if (data && typeof data === 'object' && data.success === false) {
+   throw new Error(data.message || 'API gagal.');
+  }
+
+  const answer = extractAnswer(data);
+
+  if (!answer) {
+   throw new Error('Format jawaban API tidak dikenali.');
+  }
+
+  return answer;
+
+ } catch(error) {
+  if (error.name === 'AbortError') {
+   throw new Error('Waktu tunggu habis.');
+  }
+
+  if (error instanceof TypeError) {
+   throw new Error('Tidak dapat mengakses API. Periksa internet atau CORS.');
+  }
+
+  throw error;
+
+ } finally {
+  clearTimeout(timeout);
+ }
+}
+
+/* =====================================
+   SEND MESSAGE
+===================================== */
+
+async function sendMessage(text) {
+ text = text.trim();
+
+ if (!text || isSending) return;
+
+ if (isLimited()) {
+  updateLimitUI();
+  return;
+ }
+
+ if (!API_KEY || API_KEY === 'MASUKKAN_API_KEY_BARU') {
+  showToast('API key belum diisi.');
+  return;
+ }
+
+ if (!activeConversation()) {
+  createConversation();
+ }
+
+ const chat = activeConversation();
+ const previous = chat.messages.slice();
+
+ isSending = true;
+ $('sendBtn').disabled = true;
+ input.disabled = true;
+
+ chat.messages.push({
+  role:'user',
+  content:text
+ });
+
+ if (chat.messages.length === 1) {
+  chat.title = text.length > 38 ? text.slice(0,38) + '...' : text;
+ }
+
+ chat.updatedAt = Date.now();
+
+ addMessage('user',text);
+ saveHistory();
+ renderHistory();
+
+ $('chatTitle').textContent = chat.title;
+
+ input.value = '';
+ resizeInput();
+ showTyping();
+
+ try {
+  const answer = await askAI(text,previous);
+
+  hideTyping();
+
+  chat.messages.push({
+   role:'assistant',
+   content:answer
+  });
+
+  addMessage('assistant',answer);
+
+  chat.updatedAt = Date.now();
+  conversations.sort((a,b) => b.updatedAt - a.updatedAt);
+
+  saveHistory();
+  renderHistory();
+
+ } catch(error) {
+  hideTyping();
+  console.error(error);
+
+  if (error.isLimit) {
+   /*
+    Pesan terakhir tidak disimpan sebagai pesan
+    yang berhasil diproses. Server tetap menentukan
+    apakah pesan tersebut termasuk hitungan limit.
+   */
+   chat.messages.pop();
+   saveHistory();
+   renderConversation();
+   showToast('Limit 20 pesan sudah tercapai.');
+  } else {
+   const errorText =
+    'Maaf, pesan belum berhasil diproses.\n\n' +
+    error.message;
+
+   addMessage('assistant',errorText);
+  }
+
+ } finally {
+  isSending = false;
+
+  if (!isLimited()) {
+   input.disabled = false;
+   $('sendBtn').disabled = false;
+   input.focus();
+  } else {
+   updateLimitUI();
+  }
+ }
+}
+
+/* =====================================
+   INPUT EVENTS
+===================================== */
+
+function resizeInput() {
+ input.style.height = 'auto';
+ input.style.height = Math.min(input.scrollHeight,150) + 'px';
+}
+
+input.addEventListener('input',resizeInput);
+
+$('chatForm').addEventListener('submit',e => {
+ e.preventDefault();
+ sendMessage(input.value);
+});
+
+input.addEventListener('keydown',e => {
+ if (e.key === 'Enter' && !e.shiftKey) {
+  e.preventDefault();
+
+  if (!isSending && !isLimited()) {
+   $('chatForm').requestSubmit();
+  }
+ }
+});
+
+/* =====================================
+   BUTTON EVENTS
+===================================== */
+
+document.querySelectorAll('.suggestion').forEach(button => {
+ button.addEventListener('click',() => {
+  if (!isSending && !isLimited()) {
+   sendMessage(button.dataset.prompt);
+  }
+ });
+});
+
+$('newChatBtn').onclick = createConversation;
+
+$('clearChatBtn').onclick = () => {
+ const chat = activeConversation();
+
+ if (!chat || isSending) return;
+
+ if (confirm('Hapus percakapan ini?')) {
+  deleteConversation(chat.id);
+  showToast('Percakapan dihapus.');
+ }
+};
+
+/* =====================================
+   INIT
+===================================== */
+
+loadHistory();
+resizeInput();
+updateLimitUI();
+
+ </script>
+</body>
+ </html>

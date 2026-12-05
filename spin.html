@@ -1,0 +1,1819 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Text Spinner</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+:root{
+    --blue:#1677ff;
+    --blue2:#005bea;
+    --text:#172033;
+    --muted:#64748b;
+}
+
+body{
+    min-height:100vh;
+    padding:25px 15px 50px;
+
+    font-family:"Inter",sans-serif;
+    color:var(--text);
+
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(22,119,255,.15),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 90% 20%,
+            rgba(0,91,234,.12),
+            transparent 28%
+        ),
+        linear-gradient(
+            135deg,
+            #f8fbff,
+            #eef5ff
+        );
+}
+
+button,
+input{
+    font-family:inherit;
+}
+
+/* BACK */
+
+.back-btn{
+    position:fixed;
+    z-index:100;
+    top:18px;
+    right:18px;
+
+    width:45px;
+    height:45px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:14px;
+
+    color:var(--blue);
+    background:rgba(255,255,255,.88);
+
+    border:1px solid rgba(22,119,255,.14);
+
+    text-decoration:none;
+
+    box-shadow:
+        0 10px 30px rgba(22,119,255,.12);
+
+    backdrop-filter:blur(12px);
+}
+
+.back-btn:hover{
+    transform:translateY(-2px);
+}
+
+/* APP */
+
+.app{
+    width:100%;
+    max-width:820px;
+    margin:auto;
+}
+
+/* HEADER */
+
+.header{
+    text-align:center;
+    margin:35px 0 25px;
+}
+
+.logo{
+    width:66px;
+    height:66px;
+
+    margin:auto;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:20px;
+
+    color:#fff;
+    font-size:28px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--blue),
+            var(--blue2)
+        );
+
+    box-shadow:
+        0 15px 35px rgba(22,119,255,.25);
+}
+
+.header h1{
+    margin-top:16px;
+
+    font-size:32px;
+    font-weight:900;
+    letter-spacing:-1.2px;
+}
+
+.header p{
+    margin-top:7px;
+
+    color:var(--muted);
+    font-size:14px;
+}
+
+/* CARD */
+
+.card{
+    background:rgba(255,255,255,.82);
+
+    border:1px solid rgba(255,255,255,.9);
+
+    border-radius:26px;
+
+    box-shadow:
+        0 20px 60px rgba(35,90,160,.12);
+
+    backdrop-filter:blur(18px);
+}
+
+/* SPINNER CARD */
+
+.spinner-card{
+    padding:20px;
+    overflow:hidden;
+}
+
+.spinner-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    margin-bottom:17px;
+}
+
+.spinner-title{
+    font-size:13px;
+    font-weight:800;
+    letter-spacing:1px;
+    color:#506078;
+}
+
+.status{
+    display:flex;
+    align-items:center;
+    gap:7px;
+
+    padding:7px 11px;
+
+    border-radius:100px;
+
+    font-size:11px;
+    font-weight:800;
+
+    color:#16803c;
+    background:#ecfdf3;
+}
+
+.status-dot{
+    width:7px;
+    height:7px;
+
+    border-radius:50%;
+
+    background:#22c55e;
+}
+
+.status.spin{
+    color:#075fd7;
+    background:#eaf3ff;
+}
+
+.status.spin .status-dot{
+    background:var(--blue);
+
+    animation:pulse .7s infinite alternate;
+}
+
+@keyframes pulse{
+
+    from{
+        opacity:.3;
+        transform:scale(.7);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+
+}
+
+/* SPINNER */
+
+.spinner{
+    position:relative;
+
+    width:100%;
+    height:165px;
+
+    overflow:hidden;
+
+    border-radius:20px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #f7fbff,
+            #edf5ff
+        );
+
+    border:1px solid #dceaff;
+}
+
+/*
+    REEL
+
+    Penting:
+    width tidak dibatasi.
+    Semua item dibuat panjang.
+*/
+
+.reel{
+    position:absolute;
+
+    left:0;
+    top:0;
+
+    height:100%;
+
+    display:flex;
+    align-items:center;
+
+    will-change:transform;
+
+    transform:translate3d(0,0,0);
+}
+
+.item{
+    flex:0 0 180px;
+
+    height:115px;
+
+    margin:0 7px;
+
+    padding:15px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    text-align:center;
+
+    border-radius:18px;
+
+    color:#1c3557;
+
+    background:#fff;
+
+    border:1px solid #dce8f8;
+
+    font-size:18px;
+    font-weight:800;
+
+    box-shadow:
+        0 8px 25px rgba(38,91,150,.08);
+}
+
+.item.winner{
+
+    color:#fff;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--blue),
+            var(--blue2)
+        );
+
+    border-color:transparent;
+
+    transform:scale(1.06);
+
+    box-shadow:
+        0 15px 40px rgba(22,119,255,.32);
+}
+
+/* SELECTOR */
+
+.selector{
+    position:absolute;
+    z-index:20;
+
+    top:0;
+    bottom:0;
+
+    left:50%;
+
+    width:180px;
+
+    transform:translateX(-50%);
+
+    pointer-events:none;
+
+    border-left:
+        3px solid rgba(22,119,255,.85);
+
+    border-right:
+        3px solid rgba(22,119,255,.85);
+
+    box-shadow:
+        inset 25px 0 30px rgba(22,119,255,.06),
+        inset -25px 0 30px rgba(22,119,255,.06);
+}
+
+.selector:before,
+.selector:after{
+    content:"";
+
+    position:absolute;
+    left:50%;
+
+    transform:translateX(-50%);
+}
+
+.selector:before{
+    top:5px;
+
+    border-left:7px solid transparent;
+    border-right:7px solid transparent;
+
+    border-top:10px solid var(--blue);
+}
+
+.selector:after{
+    bottom:5px;
+
+    border-left:7px solid transparent;
+    border-right:7px solid transparent;
+
+    border-bottom:10px solid var(--blue);
+}
+
+/* FADE */
+
+.fade-left,
+.fade-right{
+    position:absolute;
+
+    z-index:15;
+
+    top:0;
+    bottom:0;
+
+    width:130px;
+
+    pointer-events:none;
+}
+
+.fade-left{
+    left:0;
+
+    background:
+        linear-gradient(
+            90deg,
+            #f5faff,
+            rgba(245,250,255,0)
+        );
+}
+
+.fade-right{
+    right:0;
+
+    background:
+        linear-gradient(
+            270deg,
+            #f5faff,
+            rgba(245,250,255,0)
+        );
+}
+
+/* RESULT */
+
+.result{
+    margin-top:18px;
+
+    padding:17px;
+
+    text-align:center;
+
+    border-radius:18px;
+
+    background:#f6faff;
+
+    border:1px solid #e0edff;
+}
+
+.result-label{
+    font-size:10px;
+
+    font-weight:900;
+
+    letter-spacing:1.5px;
+
+    color:#7890ad;
+}
+
+#result{
+    margin-top:6px;
+
+    font-size:22px;
+    font-weight:900;
+
+    color:var(--blue);
+
+    word-break:break-word;
+}
+
+/* BUTTON */
+
+.spin-btn{
+    width:100%;
+
+    margin-top:15px;
+
+    padding:16px;
+
+    border:0;
+    border-radius:16px;
+
+    color:white;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--blue),
+            var(--blue2)
+        );
+
+    font-size:15px;
+    font-weight:900;
+
+    cursor:pointer;
+
+    box-shadow:
+        0 12px 30px rgba(22,119,255,.25);
+
+    transition:.2s;
+}
+
+.spin-btn:hover{
+    transform:translateY(-2px);
+}
+
+.spin-btn:active{
+    transform:scale(.98);
+}
+
+.spin-btn:disabled{
+    opacity:.6;
+    cursor:not-allowed;
+    transform:none;
+}
+
+/* PANEL */
+
+.panel{
+    margin-top:18px;
+    padding:22px;
+}
+
+.panel-head{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    margin-bottom:7px;
+}
+
+.panel-icon{
+    width:40px;
+    height:40px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:12px;
+
+    color:var(--blue);
+
+    background:#eaf3ff;
+}
+
+.panel h2{
+    font-size:16px;
+    font-weight:900;
+}
+
+.panel-desc{
+    margin-bottom:15px;
+
+    color:var(--muted);
+
+    font-size:12px;
+    line-height:1.6;
+}
+
+/* INPUT */
+
+.input-row{
+    display:flex;
+    gap:9px;
+}
+
+#input{
+    flex:1;
+    min-width:0;
+
+    padding:13px 14px;
+
+    outline:none;
+
+    border:1px solid #dbe7f5;
+    border-radius:13px;
+
+    color:#172033;
+    background:#f8fbff;
+}
+
+#input:focus{
+    border-color:#70a9ff;
+
+    box-shadow:
+        0 0 0 4px rgba(22,119,255,.08);
+}
+
+#done{
+    padding:0 18px;
+
+    border:0;
+    border-radius:13px;
+
+    color:white;
+    background:var(--blue);
+
+    font-weight:800;
+
+    cursor:pointer;
+}
+
+/* LIST */
+
+.list{
+    display:flex;
+    flex-direction:column;
+
+    gap:8px;
+
+    margin-top:14px;
+}
+
+.choice{
+    display:flex;
+    align-items:center;
+
+    gap:10px;
+
+    padding:11px;
+
+    border:1px solid #e2ebf7;
+    border-radius:13px;
+
+    background:#fff;
+}
+
+.number{
+    width:30px;
+    height:30px;
+
+    flex:none;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:9px;
+
+    color:var(--blue);
+    background:#edf5ff;
+
+    font-size:11px;
+    font-weight:900;
+}
+
+.choice-text{
+    flex:1;
+
+    font-size:13px;
+    font-weight:700;
+
+    word-break:break-word;
+}
+
+.delete{
+    width:32px;
+    height:32px;
+
+    border:0;
+    border-radius:9px;
+
+    color:#ef4444;
+    background:#fff1f2;
+
+    cursor:pointer;
+}
+
+/* TUTORIAL */
+
+.tutorial{
+    margin-top:18px;
+    padding:22px;
+}
+
+.step{
+    display:flex;
+
+    gap:13px;
+
+    margin-top:15px;
+}
+
+.step-num{
+    width:30px;
+    height:30px;
+
+    flex:none;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:10px;
+
+    color:#fff;
+    background:var(--blue);
+
+    font-size:12px;
+    font-weight:900;
+}
+
+.step-text{
+    padding-top:4px;
+
+    color:#53657c;
+
+    font-size:12px;
+
+    line-height:1.6;
+}
+
+.step-text b{
+    color:#18263a;
+}
+
+/* FOOTER */
+
+footer{
+    margin-top:25px;
+
+    text-align:center;
+
+    color:#8292a8;
+
+    font-size:11px;
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+    body{
+        padding:18px 11px 35px;
+    }
+
+    .header{
+        margin-top:50px;
+    }
+
+    .header h1{
+        font-size:27px;
+    }
+
+    .spinner-card{
+        padding:14px;
+    }
+
+    .item{
+        flex-basis:155px;
+    }
+
+    .selector{
+        width:155px;
+    }
+
+    .fade-left,
+    .fade-right{
+        width:80px;
+    }
+
+    .input-row{
+        flex-direction:column;
+    }
+
+    #done{
+        height:45px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<a href="home.html" class="back-btn">
+    <i class="fa-solid fa-arrow-left"></i>
+</a>
+
+
+<div class="app">
+
+<header class="header">
+
+    <div class="logo">
+        <i class="fa-solid fa-dice"></i>
+    </div>
+
+    <h1>Text Spinner</h1>
+
+    <p>
+        Putar pilihanmu secara random.
+    </p>
+
+</header>
+
+
+<!-- =========================
+     SPINNER
+========================= -->
+
+<section class="card spinner-card">
+
+    <div class="spinner-top">
+
+        <span class="spinner-title">
+            RANDOM REEL
+        </span>
+
+        <div class="status" id="status">
+
+            <span class="status-dot"></span>
+
+            <span id="statusText">
+                READY
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="spinner" id="spinner">
+
+        <div class="fade-left"></div>
+
+        <div class="fade-right"></div>
+
+        <div class="selector"></div>
+
+        <div class="reel" id="reel"></div>
+
+    </div>
+
+
+    <div class="result">
+
+        <div class="result-label">
+            HASIL SPIN
+        </div>
+
+        <div id="result">
+            -
+        </div>
+
+    </div>
+
+
+    <button
+        class="spin-btn"
+        id="spinButton"
+    >
+
+        <i class="fa-solid fa-play"></i>
+
+        &nbsp;
+
+        SPIN SEKARANG
+
+    </button>
+
+</section>
+
+
+<!-- =========================
+     PILIHAN
+========================= -->
+
+<section class="card panel">
+
+    <div class="panel-head">
+
+        <div class="panel-icon">
+            <i class="fa-solid fa-list"></i>
+        </div>
+
+        <h2>
+            Pilihan Spinner
+        </h2>
+
+    </div>
+
+
+    <p class="panel-desc">
+
+        Masukkan pilihan dipisahkan dengan koma.
+
+        Contoh:
+        <b>Merah, Biru, Hijau, Kuning</b>
+
+    </p>
+
+
+    <div class="input-row">
+
+        <input
+            id="input"
+            type="text"
+            placeholder="Masukkan pilihan..."
+            autocomplete="off"
+        >
+
+        <button id="done">
+
+            <i class="fa-solid fa-check"></i>
+
+            Done
+
+        </button>
+
+    </div>
+
+
+    <div
+        class="list"
+        id="list"
+    ></div>
+
+</section>
+
+
+<!-- =========================
+     TUTORIAL
+========================= -->
+
+<section class="card tutorial">
+
+    <div class="panel-head">
+
+        <div class="panel-icon">
+
+            <i class="fa-solid fa-circle-info"></i>
+
+        </div>
+
+        <h2>
+            Cara Menggunakan
+        </h2>
+
+    </div>
+
+
+    <div class="step">
+
+        <div class="step-num">
+            1
+        </div>
+
+        <div class="step-text">
+
+            Masukkan pilihan dan pisahkan
+            menggunakan koma.
+
+        </div>
+
+    </div>
+
+
+    <div class="step">
+
+        <div class="step-num">
+            2
+        </div>
+
+        <div class="step-text">
+
+            Tekan <b>Done</b> untuk memasukkan
+            pilihan ke spinner.
+
+        </div>
+
+    </div>
+
+
+    <div class="step">
+
+        <div class="step-num">
+            3
+        </div>
+
+        <div class="step-text">
+
+            Tekan <b>Spin Sekarang</b>.
+
+        </div>
+
+    </div>
+
+
+    <div class="step">
+
+        <div class="step-num">
+            4
+        </div>
+
+        <div class="step-text">
+
+            Teks yang berhenti di tengah
+            garis biru menjadi hasil.
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer>
+    Text Spinner • Random Reel Experience
+</footer>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   DATA
+===================================================== */
+
+let texts = [
+    "Text 1",
+    "Text 2",
+    "Text 3",
+    "Text 4",
+    "Text 5"
+];
+
+let spinning = false;
+
+let currentPosition = 0;
+
+
+/* =====================================================
+   ELEMENT
+===================================================== */
+
+const reel =
+    document.getElementById("reel");
+
+const spinner =
+    document.getElementById("spinner");
+
+const result =
+    document.getElementById("result");
+
+const spinButton =
+    document.getElementById("spinButton");
+
+const input =
+    document.getElementById("input");
+
+const done =
+    document.getElementById("done");
+
+const list =
+    document.getElementById("list");
+
+const status =
+    document.getElementById("status");
+
+const statusText =
+    document.getElementById("statusText");
+
+
+/* =====================================================
+   RANDOM
+===================================================== */
+
+function random(min,max){
+
+    if(
+        window.crypto &&
+        window.crypto.getRandomValues
+    ){
+
+        const buffer =
+            new Uint32Array(1);
+
+        window.crypto.getRandomValues(buffer);
+
+        return min +
+            (buffer[0] / 4294967296) *
+            (max - min);
+
+    }
+
+    return min +
+        Math.random() *
+        (max - min);
+}
+
+
+/* =====================================================
+   BUILD REEL
+===================================================== */
+
+/*
+    BIKIN 2500 ITEM.
+
+    Jadi walaupun muternya jauh,
+    reel tidak cepat habis.
+*/
+
+function buildReel(){
+
+    reel.innerHTML = "";
+
+    const amount = 2500;
+
+    for(let i=0;i<amount;i++){
+
+        const item =
+            document.createElement("div");
+
+        item.className =
+            "item";
+
+        item.textContent =
+            texts[i % texts.length];
+
+        reel.appendChild(item);
+    }
+}
+
+
+/* =====================================================
+   CENTER
+===================================================== */
+
+function centerReel(){
+
+    const items =
+        reel.children;
+
+    if(!items.length)
+        return;
+
+
+    const middle =
+        Math.floor(items.length / 2);
+
+
+    const item =
+        items[middle];
+
+
+    const spinnerRect =
+        spinner.getBoundingClientRect();
+
+
+    const itemRect =
+        item.getBoundingClientRect();
+
+
+    const spinnerCenter =
+        spinnerRect.left +
+        spinnerRect.width / 2;
+
+
+    const itemCenter =
+        itemRect.left +
+        itemRect.width / 2;
+
+
+    currentPosition +=
+        spinnerCenter - itemCenter;
+
+
+    reel.style.transform =
+        `translate3d(
+            ${currentPosition}px,
+            0,
+            0
+        )`;
+}
+
+
+/* =====================================================
+   LIST
+===================================================== */
+
+function renderList(){
+
+    list.innerHTML = "";
+
+
+    texts.forEach((text,index)=>{
+
+        const row =
+            document.createElement("div");
+
+        row.className =
+            "choice";
+
+
+        const number =
+            document.createElement("div");
+
+        number.className =
+            "number";
+
+        number.textContent =
+            index + 1;
+
+
+        const textBox =
+            document.createElement("div");
+
+        textBox.className =
+            "choice-text";
+
+        textBox.textContent =
+            text;
+
+
+        const remove =
+            document.createElement("button");
+
+        remove.className =
+            "delete";
+
+        remove.innerHTML =
+            '<i class="fa-solid fa-trash"></i>';
+
+
+        remove.onclick =
+            function(){
+
+                deleteText(index);
+
+            };
+
+
+        row.appendChild(number);
+
+        row.appendChild(textBox);
+
+        row.appendChild(remove);
+
+        list.appendChild(row);
+
+    });
+}
+
+
+/* =====================================================
+   DELETE
+===================================================== */
+
+function deleteText(index){
+
+    if(spinning)
+        return;
+
+
+    if(texts.length <= 1){
+
+        alert(
+            "Minimal harus ada 1 pilihan."
+        );
+
+        return;
+    }
+
+
+    texts.splice(index,1);
+
+    resetReel();
+}
+
+
+/* =====================================================
+   UPDATE
+===================================================== */
+
+function updateTexts(){
+
+    if(spinning)
+        return;
+
+
+    const value =
+        input.value.trim();
+
+
+    if(!value){
+
+        alert(
+            "Masukkan pilihan terlebih dahulu."
+        );
+
+        return;
+    }
+
+
+    const newTexts =
+        value
+        .split(",")
+        .map(item => item.trim())
+        .filter(item => item.length > 0);
+
+
+    if(newTexts.length === 0){
+
+        alert(
+            "Pilihan tidak valid."
+        );
+
+        return;
+    }
+
+
+    texts =
+        [...new Set(newTexts)];
+
+
+    input.value = "";
+
+
+    resetReel();
+}
+
+
+/* =====================================================
+   RESET REEL
+===================================================== */
+
+function resetReel(){
+
+    buildReel();
+
+    renderList();
+
+    currentPosition = 0;
+
+    reel.style.transition =
+        "none";
+
+    reel.style.transform =
+        "translate3d(0,0,0)";
+
+
+    result.textContent =
+        "-";
+
+
+    requestAnimationFrame(()=>{
+
+        centerReel();
+
+    });
+}
+
+
+/* =====================================================
+   CENTER ITEM
+===================================================== */
+
+function getCenterItem(){
+
+    const spinnerRect =
+        spinner.getBoundingClientRect();
+
+
+    const centerX =
+        spinnerRect.left +
+        spinnerRect.width / 2;
+
+
+    let nearest = null;
+
+    let nearestDistance =
+        Infinity;
+
+
+    for(
+        let i=0;
+        i<reel.children.length;
+        i++
+    ){
+
+        const item =
+            reel.children[i];
+
+
+        const rect =
+            item.getBoundingClientRect();
+
+
+        const itemCenter =
+            rect.left +
+            rect.width / 2;
+
+
+        const distance =
+            Math.abs(
+                itemCenter - centerX
+            );
+
+
+        if(distance < nearestDistance){
+
+            nearestDistance =
+                distance;
+
+            nearest =
+                item;
+        }
+    }
+
+
+    return nearest;
+}
+
+
+/* =====================================================
+   SHOW RESULT
+===================================================== */
+
+function showResult(){
+
+    for(
+        const item of reel.children
+    ){
+
+        item.classList.remove(
+            "winner"
+        );
+    }
+
+
+    const winner =
+        getCenterItem();
+
+
+    if(!winner)
+        return;
+
+
+    winner.classList.add(
+        "winner"
+    );
+
+
+    result.textContent =
+        winner.textContent;
+
+
+    status.classList.remove(
+        "spin"
+    );
+
+
+    statusText.textContent =
+        "READY";
+}
+
+
+/* =====================================================
+   SPIN
+===================================================== */
+
+function spin(){
+
+    if(spinning)
+        return;
+
+
+    if(texts.length === 0)
+        return;
+
+
+    spinning = true;
+
+    spinButton.disabled =
+        true;
+
+
+    status.classList.add(
+        "spin"
+    );
+
+    statusText.textContent =
+        "SPINNING";
+
+
+    result.textContent =
+        "SPINNING...";
+
+
+    /*
+        Hapus highlight.
+    */
+
+    for(
+        const item of reel.children
+    ){
+
+        item.classList.remove(
+            "winner"
+        );
+
+    }
+
+
+    /*
+        =================================================
+        RANDOM SPIN PHYSICS
+        =================================================
+
+        Durasi random:
+        4.5 - 7.5 detik
+
+        Jarak random:
+        30.000 - 80.000 pixel
+
+        Karena jaraknya besar,
+        reel BENAR-BENAR muter.
+    */
+
+
+    const duration =
+        random(
+            4500,
+            7500
+        );
+
+
+    /*
+        Ambil random jumlah item
+        yang akan dilewati.
+
+        BUKAN memilih winner.
+
+        Ini cuma menentukan seberapa
+        jauh reel bergerak.
+    */
+
+    const itemWidth =
+        194;
+
+
+    const randomRounds =
+        random(
+            160,
+            390
+        );
+
+
+    const randomOffset =
+        random(
+            0,
+            itemWidth
+        );
+
+
+    const totalDistance =
+        (randomRounds * itemWidth)
+        + randomOffset;
+
+
+    const startPosition =
+        currentPosition;
+
+
+    const endPosition =
+        startPosition -
+        totalDistance;
+
+
+    const startTime =
+        performance.now();
+
+
+    /*
+        Easing custom.
+
+        Awal cepat.
+        Tengah cepat.
+        Akhir melambat.
+    */
+
+    function easeOutQuint(t){
+
+        return 1 -
+            Math.pow(
+                1 - t,
+                5
+            );
+    }
+
+
+    function animate(now){
+
+        const elapsed =
+            now - startTime;
+
+
+        let progress =
+            elapsed / duration;
+
+
+        if(progress >= 1){
+
+            progress = 1;
+
+        }
+
+
+        /*
+            Posisi berdasarkan
+            jarak total.
+
+            Jadi tidak mungkin
+            cuma geser sedikit.
+        */
+
+        const eased =
+            easeOutQuint(
+                progress
+            );
+
+
+        currentPosition =
+            startPosition -
+            (
+                totalDistance *
+                eased
+            );
+
+
+        reel.style.transform =
+            `translate3d(
+                ${currentPosition}px,
+                0,
+                0
+            )`;
+
+
+        if(progress < 1){
+
+            requestAnimationFrame(
+                animate
+            );
+
+        }else{
+
+            finishSpin();
+
+        }
+    }
+
+
+    requestAnimationFrame(
+        animate
+    );
+}
+
+
+/* =====================================================
+   FINISH
+===================================================== */
+
+function finishSpin(){
+
+    /*
+        Ambil item yang AKTUAL
+        berada paling dekat center.
+    */
+
+    const winner =
+        getCenterItem();
+
+
+    if(!winner){
+
+        spinning = false;
+
+        spinButton.disabled =
+            false;
+
+        return;
+    }
+
+
+    /*
+        Cari posisi center.
+    */
+
+    const spinnerRect =
+        spinner.getBoundingClientRect();
+
+
+    const itemRect =
+        winner.getBoundingClientRect();
+
+
+    const spinnerCenter =
+        spinnerRect.left +
+        spinnerRect.width / 2;
+
+
+    const itemCenter =
+        itemRect.left +
+        itemRect.width / 2;
+
+
+    /*
+        Koreksi kecil.
+    */
+
+    const correction =
+        spinnerCenter -
+        itemCenter;
+
+
+    currentPosition +=
+        correction;
+
+
+    reel.style.transition =
+        "transform .35s cubic-bezier(.2,.8,.2,1)";
+
+
+    reel.style.transform =
+        `translate3d(
+            ${currentPosition}px,
+            0,
+            0
+        )`;
+
+
+    setTimeout(()=>{
+
+        reel.style.transition =
+            "none";
+
+
+        /*
+            SEKARANG baru baca hasil.
+        */
+
+        showResult();
+
+
+        spinning = false;
+
+        spinButton.disabled =
+            false;
+
+    },400);
+}
+
+
+/* =====================================================
+   EVENTS
+===================================================== */
+
+spinButton.addEventListener(
+    "click",
+    spin
+);
+
+
+done.addEventListener(
+    "click",
+    updateTexts
+);
+
+
+input.addEventListener(
+    "keydown",
+    function(e){
+
+        if(e.key === "Enter"){
+
+            updateTexts();
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   START
+===================================================== */
+
+buildReel();
+
+renderList();
+
+
+requestAnimationFrame(()=>{
+
+    centerReel();
+
+});
+
+
+/* =====================================================
+   RESIZE
+===================================================== */
+
+window.addEventListener(
+    "resize",
+    function(){
+
+        if(!spinning){
+
+            reel.style.transition =
+                "none";
+
+            centerReel();
+
+        }
+
+    }
+);
+
+</script>
+
+</body>
+</html>

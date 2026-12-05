@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+    <title>DzakkSystem Tools</title>
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #080808;
+            --card-bg: rgba(20, 20, 23, 0.92);
+            --card-border: rgba(255, 255, 255, 0.10);
+            --card-border-hover: rgba(56, 189, 248, 0.65);
+            --text-main: #ffffff;
+            --text-sub: #92929d;
+            --accent-color: #38bdf8;
+            --glow-color: rgba(56, 189, 248, 0.12);
+            --btn-radius: 12px;
+            --card-radius: 20px;
+            --box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+            --transition-smooth: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* THEME BLUE */
+        body.theme-blue {
+            --accent-color: #38bdf8;
+            --card-border-hover: rgba(56, 189, 248, 0.65);
+            --glow-color: rgba(56, 189, 248, 0.12);
+        }
+
+        /* THEME RED */
+        body.theme-red {
+            --accent-color: #ff4d5e;
+            --card-border-hover: rgba(255, 77, 94, 0.65);
+            --glow-color: rgba(255, 77, 94, 0.12);
+        }
+
+        /* THEME YELLOW */
+        body.theme-yellow {
+            --accent-color: #facc15;
+            --card-border-hover: rgba(250, 204, 21, 0.65);
+            --glow-color: rgba(250, 204, 21, 0.12);
+        }
+
+        /* THEME GREEN */
+        body.theme-green {
+            --accent-color: #4ade80;
+            --card-border-hover: rgba(74, 222, 128, 0.65);
+            --glow-color: rgba(74, 222, 128, 0.12);
+        }
+
+        /* THEME COMIC 3D */
+        body.theme-comic {
+            --accent-color: #facc15;
+            --card-border: #ffffff;
+            --card-border-hover: #facc15;
+            --glow-color: rgba(250, 204, 21, 0.15);
+            --card-bg: #111111;
+            --btn-radius: 5px;
+            --card-radius: 9px;
+            --box-shadow: 5px 5px 0 #ffffff;
+        }
+
+        body.theme-comic .tool-card,
+        body.theme-comic .banner,
+        body.theme-comic .view-mode-btn,
+        body.theme-comic .home-btn,
+        body.theme-comic .modal-container {
+            border: 2px solid #ffffff;
+            box-shadow: 4px 4px 0 #ffffff;
+        }
+
+        body.theme-comic .tool-card:hover {
+            transform: translate(-3px, -3px);
+            border-color: var(--accent-color);
+            box-shadow: 7px 7px 0 var(--accent-color);
+        }
+
+        /* RESET */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            padding: 24px 17px 40px;
+            display: flex;
+            justify-content: center;
+            overflow-x: hidden;
+            color: var(--text-main);
+            background:
+                radial-gradient(ellipse at 50% -10%, var(--glow-color), transparent 55%),
+                #080808;
+            transition: background 0.3s ease;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+            background-size: 35px 35px;
+            mask-image: linear-gradient(to bottom, black, transparent 85%);
+        }
+
+        button,
+        a {
+            font: inherit;
+        }
+
+        button {
+            -webkit-appearance: none;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            display: flex;
+            flex-direction: column;
+            gap: 23px;
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                max-width: 760px;
+                gap: 27px;
+                padding-top: 20px;
+            }
+        }
+
+        /* HEADER */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .brand-logo {
+            width: 45px;
+            height: 45px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            border-radius: 15px;
+            color: #080808;
+            background: var(--accent-color);
+            box-shadow: 0 0 25px var(--glow-color);
+            transition: var(--transition-smooth);
+        }
+
+        .brand-logo i {
+            font-size: 20px;
+        }
+
+        .header-title {
+            font-size: 1.12rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            line-height: 1.4;
+        }
+
+        .header-title span {
+            color: var(--accent-color);
+        }
+
+        .header-subtitle {
+            margin-top: 2px;
+            color: var(--text-sub);
+            font-size: 0.68rem;
+            letter-spacing: 0.5px;
+        }
+
+        .home-btn {
+            width: 44px;
+            height: 44px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            color: #ffffff;
+            background: #171719;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        .home-btn:hover {
+            color: #080808;
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            transform: translateY(-2px);
+        }
+
+        .home-btn:active {
+            transform: scale(0.94);
+        }
+
+        /* HERO BANNER */
+        .banner {
+            position: relative;
+            min-height: 180px;
+            overflow: hidden;
+            isolation: isolate;
+            border: 1px solid var(--card-border);
+            border-radius: 22px;
+            background: #111111;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition-smooth);
+        }
+
+        .banner img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            opacity: 0.67;
+            transition: transform 0.6s ease, opacity 0.3s ease;
+        }
+
+        .banner:hover img {
+            transform: scale(1.045);
+            opacity: 0.82;
+        }
+
+        .banner::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background:
+                linear-gradient(90deg, rgba(0,0,0,0.82), rgba(0,0,0,0.05)),
+                linear-gradient(0deg, rgba(0,0,0,0.55), transparent 70%);
+        }
+
+        .banner-content {
+            position: relative;
+            z-index: 2;
+            min-height: 180px;
+            padding: 23px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: flex-start;
+        }
+
+        .banner-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-bottom: 10px;
+            padding: 6px 10px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50px;
+            background: rgba(0,0,0,0.45);
+            backdrop-filter: blur(10px);
+            color: #ffffff;
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .online-dot {
+            width: 7px;
+            height: 7px;
+            background: #4ade80;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #4ade80;
+        }
+
+        .banner-title {
+            font-size: clamp(1.25rem, 5vw, 1.8rem);
+            font-weight: 800;
+            letter-spacing: -0.7px;
+            line-height: 1.3;
+        }
+
+        .banner-title span {
+            color: var(--accent-color);
+        }
+
+        .banner-description {
+            margin-top: 5px;
+            color: #d4d4d8;
+            font-size: 0.75rem;
+        }
+
+        /* SECTION HEADING */
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 13px;
+        }
+
+        .section-title {
+            font-size: 0.96rem;
+            font-weight: 700;
+            letter-spacing: -0.2px;
+        }
+
+        .section-subtitle {
+            margin-top: 3px;
+            color: var(--text-sub);
+            font-size: 0.7rem;
+        }
+
+        .section-label {
+            color: var(--accent-color);
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* THEME BUTTON */
+        .view-mode-section {
+            width: 100%;
+        }
+
+        .view-mode-btn {
+            width: 100%;
+            min-height: 68px;
+            padding: 13px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            color: #ffffff;
+            text-align: left;
+            border: 1px solid var(--card-border);
+            border-radius: 17px;
+            background: linear-gradient(120deg, #19191c, #101012);
+            box-shadow: var(--box-shadow);
+            transition: var(--transition-smooth);
+        }
+
+        .view-mode-btn:hover {
+            border-color: var(--card-border-hover);
+            transform: translateY(-2px);
+        }
+
+        .view-mode-btn:active {
+            transform: scale(0.98);
+        }
+
+        .view-mode-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .theme-icon {
+            width: 41px;
+            height: 41px;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            color: var(--accent-color);
+            background: var(--glow-color);
+            border: 1px solid var(--card-border);
+            font-size: 1.05rem;
+        }
+
+        .theme-button-title {
+            display: block;
+            font-size: 0.83rem;
+            font-weight: 600;
+        }
+
+        .theme-button-desc {
+            display: block;
+            margin-top: 2px;
+            color: var(--text-sub);
+            font-size: 0.65rem;
+        }
+
+        .active-theme-badge {
+            max-width: 125px;
+            padding: 7px 10px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            color: var(--accent-color);
+            background: var(--glow-color);
+            border: 1px solid var(--card-border);
+            border-radius: 9px;
+            font-size: 0.65rem;
+            font-weight: 600;
+        }
+
+        /* TOOLS GRID */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 13px;
+        }
+
+        @media (min-width: 768px) {
+            .tools-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 17px;
+            }
+        }
+
+        .tool-card {
+            min-width: 0;
+            min-height: 207px;
+            padding: 17px 14px 14px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+            border: 1px solid var(--card-border);
+            border-radius: var(--card-radius);
+            background: linear-gradient(145deg, rgba(27,27,30,0.97), rgba(13,13,15,0.97));
+            box-shadow: var(--box-shadow);
+            transition: var(--transition-smooth);
+        }
+
+        .tool-card::before {
+            content: "";
+            position: absolute;
+            top: -55px;
+            right: -55px;
+            width: 115px;
+            height: 115px;
+            border-radius: 50%;
+            background: var(--glow-color);
+            filter: blur(18px);
+            pointer-events: none;
+            transition: var(--transition-smooth);
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--card-border-hover);
+            box-shadow:
+                0 15px 35px rgba(0,0,0,0.4),
+                0 0 18px var(--glow-color);
+        }
+
+        .tool-card:active {
+            transform: scale(0.98);
+        }
+
+        .tool-top {
+            position: relative;
+            z-index: 1;
+        }
+
+        .tool-icon-wrapper {
+            width: 47px;
+            height: 47px;
+            margin-bottom: 15px;
+            display: grid;
+            place-items: center;
+            border: 1px solid var(--card-border);
+            border-radius: 15px;
+            color: var(--accent-color);
+            background: var(--glow-color);
+            font-size: 1.2rem;
+            transition: var(--transition-smooth);
+        }
+
+        .tool-card:hover .tool-icon-wrapper {
+            color: #080808;
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            transform: rotate(-4deg) scale(1.04);
+        }
+
+        .tool-name {
+            font-size: 0.86rem;
+            font-weight: 600;
+            line-height: 1.45;
+            overflow-wrap: anywhere;
+        }
+
+        .tool-desc {
+            margin-top: 5px;
+            color: var(--text-sub);
+            font-size: 0.68rem;
+            line-height: 1.65;
+        }
+
+        .tool-btn {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            min-height: 37px;
+            margin-top: 17px;
+            padding: 9px 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 7px;
+            border: 1px solid var(--card-border);
+            border-radius: var(--btn-radius);
+            color: #e4e4e7;
+            background: rgba(255,255,255,0.035);
+            text-decoration: none;
+            font-size: 0.72rem;
+            font-weight: 600;
+            transition: var(--transition-smooth);
+        }
+
+        .tool-btn i {
+            color: var(--accent-color);
+            font-size: 0.7rem;
+            transition: transform 0.2s ease;
+        }
+
+        .tool-btn:hover {
+            color: #080808;
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+
+        .tool-btn:hover i {
+            color: #080808;
+            transform: translateX(3px);
+        }
+
+        .tool-btn:active {
+            transform: scale(0.96);
+        }
+
+        /* FOOTER */
+        .footer {
+            padding: 18px 0 5px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 7px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            text-align: center;
+        }
+
+        .footer-brand {
+            color: #d4d4d8;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .footer-brand span {
+            color: var(--accent-color);
+        }
+
+        .footer-text {
+            color: #666670;
+            font-size: 0.65rem;
+        }
+
+        /* THEME MODAL */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-container {
+            width: 100%;
+            max-width: 380px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 24px 20px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 1px solid var(--card-border);
+            border-radius: 23px;
+            background: #111113;
+            box-shadow:
+                0 25px 80px rgba(0,0,0,0.7),
+                0 0 35px var(--glow-color);
+            transform: translateY(15px) scale(0.97);
+            transition: transform 0.3s cubic-bezier(0.16,1,0.3,1);
+        }
+
+        .modal-overlay.active .modal-container {
+            transform: translateY(0) scale(1);
+        }
+
+        .modal-icon {
+            width: 52px;
+            height: 52px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 15px;
+            color: var(--accent-color);
+            background: var(--glow-color);
+            border: 1px solid var(--card-border);
+            border-radius: 17px;
+            font-size: 1.25rem;
+        }
+
+        .modal-title {
+            font-size: 1.08rem;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .modal-desc {
+            max-width: 290px;
+            margin: 7px 0 21px;
+            color: var(--text-sub);
+            font-size: 0.72rem;
+            line-height: 1.7;
+            text-align: center;
+        }
+
+        .theme-options {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .theme-option-btn {
+            min-width: 0;
+            min-height: 47px;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            color: #d4d4d8;
+            background: #1b1b1e;
+            font-size: 0.74rem;
+            font-weight: 500;
+            text-align: left;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .theme-option-btn:hover {
+            border-color: var(--accent-color);
+            background: #252529;
+        }
+
+        .theme-option-btn.selected {
+            color: #ffffff;
+            border-color: var(--accent-color);
+            background: var(--glow-color);
+            box-shadow: inset 0 0 0 1px var(--glow-color);
+        }
+
+        .theme-dot {
+            width: 12px;
+            height: 12px;
+            flex-shrink: 0;
+            border-radius: 50%;
+        }
+
+        .comic-option {
+            grid-column: span 2;
+            justify-content: center;
+        }
+
+        .modal-close-btn {
+            width: 100%;
+            min-height: 44px;
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 12px;
+            color: #ffffff;
+            background: #222225;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .modal-close-btn:hover {
+            color: #080808;
+            border-color: var(--accent-color);
+            background: var(--accent-color);
+        }
+
+        /* ACCESSIBILITY */
+        button:focus-visible,
+        a:focus-visible {
+            outline: 2px solid var(--accent-color);
+            outline-offset: 4px;
+        }
+
+        @media (max-width: 360px) {
+            body {
+                padding: 18px 12px 35px;
+            }
+
+            .container {
+                gap: 19px;
+            }
+
+            .tool-card {
+                padding: 14px 11px 12px;
+                min-height: 200px;
+            }
+
+            .header-title {
+                font-size: 1rem;
+            }
+
+            .banner-content {
+                padding: 17px;
+            }
+
+            .active-theme-badge {
+                max-width: 100px;
+                padding: 6px 7px;
+                font-size: 0.59rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="theme-blue">
+
+    <main class="container">
+
+        <!-- HEADER -->
+        <header>
+            <div class="brand">
+                <div class="brand-logo">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+
+                <div>
+                    <h1 class="header-title">DzakkSystem <span>Tools.</span></h1>
+                    <p class="header-subtitle">YOUR DIGITAL TOOLKIT</p>
+                </div>
+            </div>
+
+            <a href="./home.html"
+               class="home-btn"
+               aria-label="Kembali ke Beranda"
+               title="Beranda">
+                <i class="fa-solid fa-arrow-left"></i>
+            </a>
+        </header>
+
+        <!-- BANNER -->
+        <section class="banner" aria-label="DzakkSystem banner">
+            <img
+                src="https://i.imgur.com/ZsnSw7S.png"
+                alt="DzakkSystem Banner"
+                onerror="this.style.display='none'">
+
+            <div class="banner-content">
+                <div class="banner-tag">
+                    <span class="online-dot"></span>
+                    SYSTEM ONLINE
+                </div>
+
+                <h2 class="banner-title">
+                    Everything You Need.<br>
+                    <span>One Place.</span>
+                </h2>
+
+                <p class="banner-description">
+                    Simple tools. Better workflow.
+                </p>
+            </div>
+        </section>
+
+        <!-- PERSONALIZATION -->
+        <section class="view-mode-section">
+            <div class="section-heading">
+                <div>
+                    <h2 class="section-title">Personalization</h2>
+                    <p class="section-subtitle">
+                        Atur tampilan sesuai selera kamu.
+                    </p>
+                </div>
+            </div>
+
+            <button
+                class="view-mode-btn"
+                id="viewModeBtn"
+                aria-label="Buka pengaturan tema"
+                aria-haspopup="dialog"
+                aria-expanded="false">
+
+                <div class="view-mode-left">
+                    <div class="theme-icon">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+
+                    <div>
+                        <span class="theme-button-title">Appearance</span>
+                        <span class="theme-button-desc">
+                            Warna dan gaya tampilan
+                        </span>
+                    </div>
+                </div>
+
+                <span class="active-theme-badge" id="activeThemeLabel">
+                    Biru Modern
+                </span>
+            </button>
+        </section>
+
+        <!-- TOOLS -->
+        <section>
+            <div class="section-heading">
+                <div>
+                    <h2 class="section-title">Explore Tools</h2>
+                    <p class="section-subtitle">
+                        Pilih tool yang ingin kamu gunakan.
+                    </p>
+                </div>
+
+                <span class="section-label">06 TOOLS</span>
+            </div>
+
+            <div class="tools-grid">
+
+                <!-- TOOL 1: IQC MAKER -->
+                <article class="tool-card">
+                    <div class="tool-top">
+                        <div class="tool-icon-wrapper">
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+                        </div>
+
+                        <h3 class="tool-name">IQC Maker</h3>
+                        <p class="tool-desc">
+                            Buat tampilan IQC dengan mudah.
+                        </p>
+                    </div>
+
+                    <a href="./Iqc.html" class="tool-btn">
+                        <span>Open Tool</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </article>
+
+                <!-- TOOL 2: AI PINTAR -->
+                <article class="tool-card">
+                    <div class="tool-top">
+                        <div class="tool-icon-wrapper">
+                            <i class="fa-solid fa-brain"></i>
+                        </div>
+
+                        <h3 class="tool-name">AI Pintar</h3>
+                        <p class="tool-desc">
+                            Asisten AI untuk membantu aktivitasmu.
+                        </p>
+                    </div>
+
+                    <a href="./AI.html" class="tool-btn">
+                        <span>Open Tool</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </article>
+
+                <!-- TOOL 3: BRAT MAKER -->
+                <article class="tool-card">
+                    <div class="tool-top">
+                        <div class="tool-icon-wrapper">
+                            <i class="fa-solid fa-file-lines"></i>
+                        </div>
+
+                        <h3 class="tool-name">Brat Maker</h3>
+                        <p class="tool-desc">
+                            Bikin desain Brat dengan praktis.
+                        </p>
+                    </div>
+
+                    <a href="./Brat.html" class="tool-btn">
+                        <span>Open Tool</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </article>
+
+                <!-- TOOL 4: REMOVE BG -->
+                <article class="tool-card">
+                    <div class="tool-top">
+                        <div class="tool-icon-wrapper">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </div>
+
+                        <h3 class="tool-name">Remove BG</h3>
+                        <p class="tool-desc">
+                            Hapus latar belakang foto.
+                        </p>
+                    </div>
+
+                    <a href="./Remove.html" class="tool-btn">
+                        <span>Open Tool</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </article>
+
+                <!-- TOOL 5: TIKTOK DOWNLOADER -->
+                <article class="tool-card">
+                    <div class="tool-top">
+                        <div class="tool-icon-wrapper">
+                            <i class="fa-brands fa-tiktok"></i>
+                        </div>
+
+                        <h3 class="tool-name">TikTok Downloader</h3>
+                        <p class="tool-desc">
+                            Buka alat unduh konten TikTok.
+                        </p>
+                    </div>
+
+                    <a href="./Tiktok.html" class="tool-btn">
+                        <span>Open Tool</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </article>
+
+                <!-- TOOL 6: PINTEREST DOWNLOADER -->
+                <article class="tool-card">
+                    <div class="tool-top">
+                        <div class="tool-icon-wrapper">
+                            <i class="fa-brands fa-pinterest-p"></i>
+                        </div>
+
+                        <h3 class="tool-name">Pinterest Downloader</h3>
+                        <p class="tool-desc">
+                            Buka alat unduh konten Pinterest.
+                        </p>
+                    </div>
+
+                    <a href="./Pin.html" class="tool-btn">
+                        <span>Open Tool</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <p class="footer-brand">
+                <i class="fa-solid fa-bolt"></i>
+                DzakkSystem <span>Tools.</span>
+            </p>
+
+            <p class="footer-text">
+                Made for a better digital experience.
+            </p>
+
+            <p class="footer-text">
+                &copy; <span id="currentYear"></span> DzakkSystem
+            </p>
+        </footer>
+
+    </main>
+
+    <!-- THEME MODAL -->
+    <div
+        class="modal-overlay"
+        id="modalOverlay"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle"
+        aria-hidden="true">
+
+        <div class="modal-container">
+
+            <div class="modal-icon">
+                <i class="fa-solid fa-palette"></i>
+            </div>
+
+            <h2 class="modal-title" id="modalTitle">
+                Pilih Mode Tampilan
+            </h2>
+
+            <p class="modal-desc">
+                Sesuaikan warna dan gaya tampilan DzakkSystem
+                sesuai selera kamu.
+            </p>
+
+            <div class="theme-options">
+
+                <button class="theme-option-btn" data-theme="blue">
+                    <span class="theme-dot" style="background:#38bdf8;"></span>
+                    Biru Modern
+                </button>
+
+                <button class="theme-option-btn" data-theme="red">
+                    <span class="theme-dot" style="background:#ff4d5e;"></span>
+                    Merah Premium
+                </button>
+
+                <button class="theme-option-btn" data-theme="yellow">
+                    <span class="theme-dot" style="background:#facc15;"></span>
+                    Kuning Elegan
+                </button>
+
+                <button class="theme-option-btn" data-theme="green">
+                    <span class="theme-dot" style="background:#4ade80;"></span>
+                    Hijau Segar
+                </button>
+
+                <button
+                    class="theme-option-btn comic-option"
+                    data-theme="comic">
+
+                    <span class="theme-dot" style="background:#facc15;"></span>
+                    <i class="fa-solid fa-bolt"></i>
+                    Style Comic 3D
+                </button>
+
+            </div>
+
+            <button class="modal-close-btn" id="modalCloseBtn">
+                Tutup
+            </button>
+
+        </div>
+    </div>
+
+    <script>
+        // =====================================
+        // DZAKKSYSTEM TOOLS - THEME CONTROLLER
+        // =====================================
+
+        const viewModeBtn = document.getElementById('viewModeBtn');
+        const modalOverlay = document.getElementById('modalOverlay');
+        const modalCloseBtn = document.getElementById('modalCloseBtn');
+        const activeThemeLabel = document.getElementById('activeThemeLabel');
+        const themeButtons = document.querySelectorAll('.theme-option-btn');
+
+        const themeNames = {
+            blue: 'Biru Modern',
+            red: 'Merah Premium',
+            yellow: 'Kuning Elegan',
+            green: 'Hijau Segar',
+            comic: 'Comic 3D'
+        };
+
+        let previousFocusedElement = null;
+
+        // Tahun otomatis
+        document.getElementById('currentYear').textContent =
+            new Date().getFullYear();
+
+        // Ambil tema tersimpan dengan penanganan error
+        function getSavedTheme() {
+            try {
+                const savedTheme = localStorage.getItem('dzakk_theme');
+
+                if (savedTheme && Object.prototype.hasOwnProperty.call(themeNames, savedTheme)) {
+                    return savedTheme;
+                }
+            } catch (error) {
+                console.warn('Tema tersimpan tidak dapat dibaca.', error);
+            }
+
+            return 'blue';
+        }
+
+        // Terapkan tema
+        function applyTheme(theme) {
+            if (!Object.prototype.hasOwnProperty.call(themeNames, theme)) {
+                theme = 'blue';
+            }
+
+            document.body.classList.remove(
+                'theme-blue',
+                'theme-red',
+                'theme-yellow',
+                'theme-green',
+                'theme-comic'
+            );
+
+            document.body.classList.add('theme-' + theme);
+
+            activeThemeLabel.textContent = themeNames[theme];
+
+            themeButtons.forEach(function(button) {
+                const isSelected = button.dataset.theme === theme;
+
+                button.classList.toggle('selected', isSelected);
+                button.setAttribute('aria-pressed', String(isSelected));
+            });
+        }
+
+        // Simpan tema
+        function saveTheme(theme) {
+            try {
+                localStorage.setItem('dzakk_theme', theme);
+            } catch (error) {
+                console.warn('Tema tidak dapat disimpan.', error);
+            }
+        }
+
+        // Buka modal
+        function openModal() {
+            previousFocusedElement = document.activeElement;
+
+            modalOverlay.classList.add('active');
+            modalOverlay.setAttribute('aria-hidden', 'false');
+
+            viewModeBtn.setAttribute('aria-expanded', 'true');
+            document.body.style.overflow = 'hidden';
+
+            modalCloseBtn.focus();
+        }
+
+        // Tutup modal
+        function closeModal() {
+            modalOverlay.classList.remove('active');
+            modalOverlay.setAttribute('aria-hidden', 'true');
+
+            viewModeBtn.setAttribute('aria-expanded', 'false');
+            document.body.style.overflow = '';
+
+            if (previousFocusedElement) {
+                previousFocusedElement.focus();
+            }
+        }
+
+        // Tombol pengaturan tema
+        viewModeBtn.addEventListener('click', openModal);
+
+        // Tombol tutup
+        modalCloseBtn.addEventListener('click', closeModal);
+
+        // Klik di luar modal untuk menutup
+        modalOverlay.addEventListener('click', function(event) {
+            if (event.target === modalOverlay) {
+                closeModal();
+            }
+        });
+
+        // Pilih tema
+        themeButtons.forEach(function(button) {
+            button.addEventListener('click', function() {
+                const selectedTheme = button.dataset.theme;
+
+                applyTheme(selectedTheme);
+                saveTheme(selectedTheme);
+                closeModal();
+            });
+        });
+
+        // Keyboard Escape dan navigasi fokus modal
+        document.addEventListener('keydown', function(event) {
+            if (!modalOverlay.classList.contains('active')) {
+                return;
+            }
+
+            if (event.key === 'Escape') {
+                closeModal();
+                return;
+            }
+
+            if (event.key === 'Tab') {
+                const focusableElements = modalOverlay.querySelectorAll(
+                    'button:not([disabled])'
+                );
+
+                const firstElement = focusableElements[0];
+                const lastElement = focusableElements[focusableElements.length - 1];
+
+                if (event.shiftKey && document.activeElement === firstElement) {
+                    event.preventDefault();
+                    lastElement.focus();
+                } else if (!event.shiftKey && document.activeElement === lastElement) {
+                    event.preventDefault();
+                    firstElement.focus();
+                }
+            }
+        });
+
+        // Terapkan tema saat halaman dimuat
+        applyTheme(getSavedTheme());
+    </script>
+
+</body>
+</html>

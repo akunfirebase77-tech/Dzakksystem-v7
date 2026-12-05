@@ -1,0 +1,1475 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
+<title>Private Sender | DzakkSystem</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+ :root {
+    --bg: #050b16;
+    --panel: rgba(10, 24, 43, .43);
+    --blue: #287bff;
+    --blue2: #55b7ff;
+    --text: #f4f8ff;
+    --muted: #b0c2dc;
+    --border: rgba(255, 255, 255, .17);
+    --green: #35d69a;
+    --red: #ff5d71;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    position: relative;
+    isolation: isolate;
+    background: transparent;
+    color: var(--text);
+    font-family: 'Poppins', sans-serif;
+    padding: 22px 16px 45px;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(3, 10, 25, .48),
+            rgba(5, 18, 39, .35),
+            rgba(3, 8, 20, .55)
+        ),
+        url("https://i.imgur.com/W2Etxrh.jpeg")
+        center center / cover no-repeat;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+.app {
+    width: 100%;
+    max-width: 540px;
+    margin: auto;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+}
+
+.back-btn {
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+    border: 1px solid rgba(255,255,255,.23);
+    border-radius: 13px;
+    background: rgba(255,255,255,.10);
+    color: #a7d6ff;
+    display: grid;
+    place-items: center;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    transition: .25s;
+}
+
+.back-btn:hover {
+    background: rgba(63,145,255,.27);
+    transform: translateX(-2px);
+}
+
+.brand-logo {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 15px;
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 19px;
+    background: linear-gradient(
+        135deg,
+        rgba(86,185,255,.85),
+        rgba(27,91,230,.65)
+    );
+    box-shadow: 0 8px 25px rgba(40,123,255,.2);
+    backdrop-filter: blur(15px);
+}
+
+.brand h1 {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -.4px;
+}
+
+.brand p {
+    font-size: 9px;
+    color: #c0d5f1;
+    margin-top: 2px;
+}
+
+.status-pill {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid rgba(53,214,154,.3);
+    color: #85f4c7;
+    background: rgba(11,40,39,.35);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-radius: 30px;
+    padding: 7px 10px;
+    font-size: 9px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 10px rgba(53,214,154,.7);
+}
+
+.welcome-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 21px;
+    background: linear-gradient(
+        120deg,
+        rgba(45,116,205,.28),
+        rgba(13,28,53,.38)
+    );
+    box-shadow: 0 12px 35px rgba(0,0,0,.12);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.welcome-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    color: #fff;
+    font-size: 20px;
+    background: linear-gradient(
+        135deg,
+        rgba(74,185,255,.85),
+        rgba(35,102,245,.65)
+    );
+    border: 1px solid rgba(255,255,255,.23);
+}
+
+.welcome-card p {
+    font-size: 9px;
+    letter-spacing: 1.7px;
+    font-weight: 700;
+    color: #a2d5ff;
+}
+
+.welcome-card h2 {
+    font-size: 16px;
+    overflow-wrap: anywhere;
+    margin: 3px 0;
+}
+
+.welcome-card h2 span {
+    color: #72c5ff;
+}
+
+.welcome-card small {
+    color: #c1d2e9;
+    font-size: 10px;
+}
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    padding: 25px 22px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 25px;
+    background:
+        radial-gradient(
+            circle at 100% 0%,
+            rgba(56,145,255,.25),
+            transparent 50%
+        ),
+        linear-gradient(
+            145deg,
+            rgba(25,54,91,.48),
+            rgba(8,18,35,.36)
+        );
+    margin-bottom: 20px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 15px 45px rgba(0,0,0,.12);
+}
+
+.hero::before,
+.section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 18px;
+    right: 18px;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.38),
+        transparent
+    );
+    pointer-events: none;
+}
+
+.hero-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 10px;
+    letter-spacing: 1.4px;
+    color: #9bd2ff;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.hero h2 {
+    font-size: clamp(25px, 7vw, 32px);
+    line-height: 1.25;
+    letter-spacing: -.9px;
+}
+
+.hero h2 span {
+    color: #79c8ff;
+    text-shadow: 0 0 25px rgba(85,183,255,.3);
+}
+
+.hero p {
+    margin-top: 12px;
+    color: #c2d2e7;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.section {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 23px;
+    background: linear-gradient(
+        145deg,
+        rgba(19,39,65,.47),
+        rgba(7,17,32,.43)
+    );
+    padding: 20px;
+    margin-bottom: 17px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 14px 38px rgba(0,0,0,.12);
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 18px;
+}
+
+.section-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 14px;
+    background: rgba(71,151,255,.17);
+    border: 1px solid rgba(133,190,255,.27);
+    display: grid;
+    place-items: center;
+    color: #91ceff;
+    font-size: 17px;
+}
+
+.section-heading h3 {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.section-heading p {
+    color: #b4c6df;
+    font-size: 10px;
+    margin-top: 3px;
+}
+
+.field-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 9px;
+    color: #e2edfc;
+}
+
+.input-wrap {
+    position: relative;
+}
+
+.input-wrap i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #8dc9ff;
+    font-size: 14px;
+}
+
+.input-wrap input {
+    width: 100%;
+    min-height: 52px;
+    background: rgba(4,13,27,.37);
+    color: white;
+    border: 1px solid rgba(255,255,255,.2);
+    outline: none;
+    border-radius: 14px;
+    padding: 13px 14px 13px 43px;
+    font-size: 13px;
+    transition: .25s;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.input-wrap input:focus {
+    border-color: rgba(83,168,255,.8);
+    background: rgba(20,53,91,.42);
+    box-shadow: 0 0 0 3px rgba(40,123,255,.12);
+}
+
+.input-wrap input::placeholder {
+    color: #a0b2ca;
+}
+
+.help-text {
+    font-size: 10px;
+    line-height: 1.8;
+    color: #b5c6dd;
+    margin-top: 9px;
+}
+
+.primary-btn {
+    border: 1px solid rgba(255,255,255,.23);
+    border-radius: 14px;
+    min-height: 49px;
+    width: 100%;
+    margin-top: 17px;
+    background: linear-gradient(
+        110deg,
+        rgba(36,114,255,.88),
+        rgba(41,158,255,.8)
+    );
+    color: white;
+    font-weight: 700;
+    font-size: 12px;
+    box-shadow: 0 8px 25px rgba(25,103,255,.2);
+    transition: transform .2s, filter .2s;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.primary-btn:active {
+    transform: scale(.98);
+}
+
+.primary-btn:hover {
+    filter: brightness(1.12);
+}
+
+.primary-btn i {
+    margin-right: 8px;
+}
+
+.info-strip {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    background: rgba(48,126,231,.12);
+    border: 1px solid rgba(133,190,255,.2);
+    border-radius: 14px;
+    padding: 13px;
+    margin-top: 15px;
+}
+
+.info-strip i {
+    color: #9bd2ff;
+    margin-top: 2px;
+}
+
+.info-strip p {
+    color: #c4d5eb;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.list-header h3 {
+    font-size: 14px;
+}
+
+.count-pill {
+    padding: 6px 10px;
+    border: 1px solid rgba(133,190,255,.25);
+    background: rgba(40,123,255,.15);
+    color: #a1d1ff;
+    font-size: 10px;
+    border-radius: 30px;
+    white-space: nowrap;
+}
+
+.sender-list {
+    display: grid;
+    gap: 11px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 27px 10px;
+    color: #b3c5dd;
+}
+
+.empty-state i {
+    font-size: 27px;
+    color: #8bb8e9;
+    margin-bottom: 12px;
+}
+
+.empty-state h4 {
+    font-size: 12px;
+    color: #e0ecfb;
+    margin-bottom: 5px;
+}
+
+.empty-state p {
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.sender-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid rgba(255,255,255,.17);
+    border-radius: 16px;
+    padding: 13px;
+    background: rgba(5,16,32,.36);
+    min-width: 0;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    transition: background .2s, border-color .2s;
+}
+
+.sender-card:hover {
+    background: rgba(36,87,145,.3);
+    border-color: rgba(130,193,255,.35);
+}
+
+.device-icon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: linear-gradient(
+        145deg,
+        rgba(36,115,202,.65),
+        rgba(16,43,80,.55)
+    );
+    border: 1px solid rgba(255,255,255,.15);
+    color: #a4d7ff;
+    font-size: 18px;
+}
+
+.device-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.device-info h4 {
+    font-size: 12px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.device-info p {
+    font-size: 10px;
+    color: #b4c7df;
+    margin-top: 4px;
+    overflow-wrap: anywhere;
+}
+
+.active-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 9px;
+    color: #76f0bc;
+    margin-top: 5px;
+}
+
+.delete-btn {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border: 1px solid rgba(255,93,113,.25);
+    border-radius: 12px;
+    background: rgba(255,93,113,.11);
+    color: #ff9aa8;
+    transition: .2s;
+}
+
+.delete-btn:hover {
+    background: rgba(255,93,113,.24);
+}
+
+.footer {
+    text-align: center;
+    padding: 10px 0;
+    color: #c0cde0;
+    font-size: 10px;
+    line-height: 1.9;
+}
+
+/* GLASS MODAL */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: rgba(2,8,20,.48);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+}
+
+.modal-overlay.show {
+    display: flex;
+    animation: overlayIn .22s ease;
+}
+
+@keyframes overlayIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.pair-modal {
+    position: relative;
+    width: 100%;
+    max-width: 390px;
+    max-height: 88vh;
+    max-height: 88dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid rgba(255,255,255,.24);
+    border-radius: 25px;
+    padding: 25px 21px 21px;
+    text-align: center;
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(68,147,255,.24),
+            transparent 55%
+        ),
+        linear-gradient(
+            155deg,
+            rgba(25,49,79,.76),
+            rgba(5,16,32,.76)
+        );
+    -webkit-backdrop-filter: blur(28px);
+    backdrop-filter: blur(28px);
+    box-shadow:
+        0 25px 90px rgba(0,0,0,.35),
+        inset 0 1px 0 rgba(255,255,255,.13);
+    animation: modalIn .3s cubic-bezier(.2,.8,.2,1);
+}
+
+@keyframes modalIn {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.modal-close {
+    position: absolute;
+    right: 13px;
+    top: 13px;
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(255,255,255,.2);
+    background: rgba(255,255,255,.09);
+    color: #e0edff;
+    border-radius: 11px;
+}
+
+.modal-symbol {
+    width: 74px;
+    height: 74px;
+    margin: 2px auto 15px;
+    border-radius: 50%;
+    border: 1px solid rgba(125,192,255,.34);
+    background: rgba(40,123,255,.17);
+    display: grid;
+    place-items: center;
+    color: #9bd2ff;
+    font-size: 29px;
+}
+
+.modal-symbol.loading i {
+    animation: spin 1s linear infinite;
+}
+
+.modal-symbol.success {
+    border-color: rgba(53,214,154,.35);
+    background: rgba(53,214,154,.15);
+    color: #72f0bc;
+    animation: pop .35s ease;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes pop {
+    0% { transform: scale(.7); }
+    75% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.modal-status {
+    color: #9bd2ff;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 7px;
+}
+
+.modal-title {
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.modal-subtitle {
+    font-size: 10px;
+    color: #bdcde2;
+    margin-top: 8px;
+    line-height: 1.8;
+}
+
+.pair-code-box {
+    margin: 20px 0 16px;
+    border: 1px solid rgba(125,192,255,.3);
+    border-radius: 17px;
+    background: rgba(4,14,28,.3);
+    padding: 17px 12px;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+}
+
+.pair-code-label {
+    font-size: 9px;
+    color: #a5d2ff;
+    letter-spacing: 1.7px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.pair-code {
+    font-size: clamp(24px, 7vw, 31px);
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: 2px;
+    overflow-wrap: anywhere;
+    text-shadow: 0 0 25px rgba(62,157,255,.35);
+}
+
+.copy-btn {
+    border: 1px solid rgba(150,203,255,.28);
+    background: rgba(40,123,255,.16);
+    color: #b9dcff;
+    border-radius: 11px;
+    padding: 9px 13px;
+    margin-top: 13px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.tutorial {
+    text-align: left;
+    border: 1px solid rgba(255,255,255,.16);
+    border-radius: 15px;
+    background: rgba(6,16,30,.3);
+    padding: 14px;
+    margin-top: 15px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.tutorial h4 {
+    font-size: 11px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tutorial h4 i {
+    color: #9bd2ff;
+}
+
+.tutorial-step {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-bottom: 11px;
+}
+
+.tutorial-step:last-child {
+    margin-bottom: 0;
+}
+
+.step-num {
+    width: 23px;
+    height: 23px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    background: rgba(40,123,255,.2);
+    color: #b2d9ff;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.tutorial-step p {
+    font-size: 10px;
+    color: #d0def0;
+    line-height: 1.8;
+    padding-top: 2px;
+}
+
+.modal-note {
+    font-size: 9px;
+    line-height: 1.8;
+    color: #b0c3dc;
+    margin-top: 13px;
+}
+
+.modal-done {
+    margin-top: 16px;
+    min-height: 44px;
+}
+
+.toast {
+    position: fixed;
+    z-index: 10001;
+    left: 50%;
+    bottom: 24px;
+    transform: translate(-50%, 15px);
+    width: max-content;
+    max-width: calc(100% - 30px);
+    padding: 12px 16px;
+    border: 1px solid rgba(255,255,255,.2);
+    background: rgba(14,33,57,.82);
+    color: #f0f7ff;
+    border-radius: 13px;
+    box-shadow: 0 10px 35px rgba(0,0,0,.25);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    font-size: 11px;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: .25s;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+.toast.error {
+    border-color: rgba(255,93,113,.45);
+}
+
+@media (max-width: 380px) {
+    body {
+        padding: 17px 12px 35px;
+    }
+
+    .section {
+        padding: 16px;
+    }
+
+    .hero {
+        padding: 22px 18px;
+    }
+
+    .pair-modal {
+        padding: 23px 15px 17px;
+    }
+
+    .brand {
+        gap: 6px;
+    }
+
+    .brand h1 {
+        font-size: 13px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+    <header class="topbar">
+        <div class="brand">
+            <button class="back-btn" id="backBtn" type="button" aria-label="Kembali ke Home">
+                <i class="fa-solid fa-arrow-left"></i>
+            </button>
+            <div class="brand-logo"><i class="fa-solid fa-tower-broadcast"></i></div>
+            <div>
+                <h1>DzakkSystem</h1>
+                <p>Private Sender Center</p>
+            </div>
+        </div>
+        <div class="status-pill">
+            <span class="status-dot"></span>
+            <span id="connectionStatus">Connecting</span>
+        </div>
+    </header>
+
+    <div class="welcome-card">
+        <div class="welcome-icon"><i class="fa-solid fa-hand"></i></div>
+        <div>
+            <p>WELCOME BACK</p>
+            <h2>Welcome, <span id="welcomeUsername">User</span>!</h2>
+            <small>Senang melihat lu kembali 💙</small>
+        </div>
+    </div>
+
+    <section class="hero">
+        <div class="hero-label"><i class="fa-solid fa-bolt"></i> PRIVATE SENDER</div>
+        <h2>Manage your <span>sender.</span></h2>
+        <p>Kelola daftar perangkat dan kode pairing melalui dashboard pribadi DzakkSystem.</p>
+    </section>
+
+    <section class="section">
+        <div class="section-heading">
+            <div class="section-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+            <div>
+                <h3>Tambah Sender</h3>
+                <p>Masukkan nomor untuk menampilkan kode pairing</p>
+            </div>
+        </div>
+
+        <form id="senderForm">
+            <label class="field-label" for="phoneInput">Nomor telepon</label>
+            <div class="input-wrap">
+                <i class="fa-solid fa-phone"></i>
+                <input
+                    id="phoneInput"
+                    type="tel"
+                    inputmode="tel"
+                    autocomplete="tel"
+                    placeholder="Contoh: 628123456789"
+                    maxlength="18"
+                    required
+                >
+            </div>
+            <p class="help-text">
+                Gunakan kode negara. Contoh nomor Indonesia: 628123456789.
+                Nomor yang sudah terdaftar di akun ini tidak bisa ditambahkan lagi.
+            </p>
+            <button class="primary-btn" id="connectBtn" type="submit">
+                <i class="fa-solid fa-link"></i>
+                Tampilkan Kode Pairing
+            </button>
+        </form>
+
+        <div class="info-strip">
+            <i class="fa-solid fa-circle-info"></i>
+            <p>Kode yang ditampilkan adalah kode simulasi DzakkSystem. Halaman ini tidak membuat koneksi WhatsApp sungguhan.</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="list-header">
+            <h3><i class="fa-solid fa-layer-group" style="color:#66b6ff;margin-right:8px"></i>Daftar Sender</h3>
+            <span class="count-pill" id="senderCount">0 sender</span>
+        </div>
+        <div class="sender-list" id="senderList">
+            <div class="empty-state">
+                <i class="fa-solid fa-circle-notch fa-spin"></i>
+                <h4>Memuat data sender</h4>
+                <p>Mohon tunggu sebentar...</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>DzakkSystem · Private Sender Center</p>
+        <p>Kelola daftar sender kamu dengan bijak.</p>
+    </footer>
+</div>
+
+<div class="modal-overlay" id="pairModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="pair-modal">
+        <button class="modal-close" id="closeModal" type="button" aria-label="Tutup">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="modal-symbol loading" id="modalSymbol">
+            <i class="fa-solid fa-circle-notch"></i>
+        </div>
+        <div class="modal-status" id="modalStatus">Memproses</div>
+        <h2 class="modal-title" id="modalTitle">Menyiapkan kode</h2>
+        <p class="modal-subtitle" id="modalSubtitle">Mohon tunggu sebentar...</p>
+
+        <div id="pairContent" hidden>
+            <div class="pair-code-box">
+                <div class="pair-code-label">PAIRING CODE</div>
+                <div class="pair-code" id="pairCode">DZAK-SYST</div>
+                <button class="copy-btn" id="copyCode" type="button">
+                    <i class="fa-regular fa-copy"></i> Salin kode
+                </button>
+            </div>
+
+            <div class="tutorial">
+                <h4><i class="fa-brands fa-whatsapp"></i> Petunjuk perangkat tertaut</h4>
+                <div class="tutorial-step"><div class="step-num">1</div><p>Buka aplikasi WhatsApp resmi di ponsel.</p></div>
+                <div class="tutorial-step"><div class="step-num">2</div><p>Buka Setelan atau menu, lalu pilih Perangkat tertaut.</p></div>
+                <div class="tutorial-step"><div class="step-num">3</div><p>Pilih Tautkan perangkat dan ikuti petunjuk resmi WhatsApp.</p></div>
+                <div class="tutorial-step"><div class="step-num">4</div><p>Periksa informasi yang ditampilkan WhatsApp sebelum menyetujui tindakan.</p></div>
+            </div>
+
+            <p class="modal-note">DZAK-SYST adalah kode tampilan DzakkSystem, bukan kode pairing WhatsApp yang sebenarnya.</p>
+            <button class="primary-btn modal-done" id="doneBtn" type="button">
+                <i class="fa-solid fa-check"></i> Selesai
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+
+import {
+    getDatabase,
+    ref,
+    get,
+    remove,
+    onValue,
+    push,
+    runTransaction
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-database.js";
+
+/* FIREBASE CONFIG */
+const firebaseConfig = {
+    apiKey: "AIzaSyCpRQdXEDX57Nr3fk0vo8_jvdPl5SpbA",
+    authDomain: "penyimpanan-87946.firebaseapp.com",
+    databaseURL: "https://penyimpanan-87946-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "penyimpanan-87946",
+    storageBucket: "penyimpanan-87946.firebasestorage.app",
+    messagingSenderId: "645444224007",
+    appId: "1:645444224007:web:dd54504e128448bb5216a2",
+    measurementId: "G-0570XVQ4JV"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+const $ = id => document.getElementById(id);
+
+let username = "";
+let usernameKey = "";
+let senderPath = "";
+let busy = false;
+let toastTimer;
+
+/* WELCOME USER */
+$("welcomeUsername").textContent = localStorage.getItem("username") || "User";
+
+/* BACK BUTTON */
+$("backBtn").addEventListener("click", () => {
+    location.href = "home.html";
+});
+
+/* TOAST */
+function showToast(message, error = false) {
+    const toast = $("toast");
+    toast.textContent = message;
+    toast.classList.toggle("error", error);
+    toast.classList.add("show");
+
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
+}
+
+/* MODAL */
+function openModal() {
+    $("pairModal").classList.add("show");
+    document.body.style.overflow = "hidden";
+}
+
+function closeModal() {
+    $("pairModal").classList.remove("show");
+    document.body.style.overflow = "";
+}
+
+function setLoading() {
+    $("pairContent").hidden = true;
+    $("modalSymbol").className = "modal-symbol loading";
+    $("modalSymbol").innerHTML = '<i class="fa-solid fa-circle-notch"></i>';
+    $("modalStatus").textContent = "Memproses";
+    $("modalTitle").textContent = "Menyiapkan kode";
+    $("modalSubtitle").textContent = "Mohon tunggu sebentar...";
+}
+
+function setSuccess() {
+    $("modalSymbol").className = "modal-symbol success";
+    $("modalSymbol").innerHTML = '<i class="fa-solid fa-check"></i>';
+    $("modalStatus").textContent = "Kode tersedia";
+    $("modalTitle").textContent = "Kode tampilan siap";
+    $("modalSubtitle").textContent = "Data sender berhasil disimpan.";
+    $("pairContent").hidden = false;
+}
+
+/* ESCAPE DATABASE TEXT */
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+/*
+ * NORMALISASI NOMOR:
+ * 0812...     -> 62812...
+ * 812...      -> 62812...
+ * 62812...    -> 62812...
+ * +62812...   -> 62812...
+ *
+ * Normalisasi ini untuk nomor Indonesia.
+ */
+function normalizePhone(value) {
+    let digits = String(value ?? "").replace(/\D/g, "");
+
+    if (digits.startsWith("0")) {
+        digits = "62" + digits.slice(1);
+    } else if (digits.startsWith("8")) {
+        digits = "62" + digits;
+    }
+
+    return digits;
+}
+
+/* ACCOUNT CHECK */
+async function initializeAccount() {
+    const loggedIn = localStorage.getItem("login");
+    const savedUser = localStorage.getItem("username");
+
+    if (loggedIn !== "true" || !savedUser) {
+        location.replace("login.html");
+        return false;
+    }
+
+    username = savedUser.trim();
+    usernameKey = username.toLowerCase();
+    senderPath = "private_senders/" + usernameKey;
+    $("welcomeUsername").textContent = username;
+
+    try {
+        const snapshot = await get(ref(db, "users/" + usernameKey));
+
+        if (!snapshot.exists()) {
+            showToast("Data akun tidak ditemukan.", true);
+            $("connectionStatus").textContent = "Account error";
+            return false;
+        }
+
+        const userData = snapshot.val() || {};
+
+        if (userData.banned === true) {
+            localStorage.clear();
+            location.replace("login.html");
+            return false;
+        }
+
+        if (userData.expiredAt) {
+            const expiry = Number(userData.expiredAt);
+
+            if (Number.isFinite(expiry) && expiry > 0 && Date.now() > expiry) {
+                localStorage.clear();
+                location.replace("login.html");
+                return false;
+            }
+        }
+
+        return true;
+    } catch (error) {
+        console.error("Account check failed:", error);
+        $("connectionStatus").textContent = "Connection error";
+        showToast("Gagal memeriksa akun. Periksa Firebase.", true);
+        return false;
+    }
+}
+
+/* REALTIME SENDER LIST */
+function listenSenders() {
+    onValue(ref(db, senderPath), snapshot => {
+        const data = snapshot.val() || {};
+
+        const entries = Object.entries(data).filter(([id, item]) =>
+            item &&
+            item.status === "active" &&
+            item.simulation === true
+        );
+
+        $("senderCount").textContent = entries.length + " sender";
+        $("connectionStatus").textContent = "Connected";
+
+        if (!entries.length) {
+            $("senderList").innerHTML = `
+                <div class="empty-state">
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+                    <h4>Belum ada sender</h4>
+                    <p>Masukkan nomor di atas untuk menambahkan sender.</p>
+                </div>`;
+            return;
+        }
+
+        $("senderList").innerHTML = entries.map(([id, item]) => {
+            const phone = escapeHTML(item.phone || "Nomor tidak tersedia");
+            const device = escapeHTML(item.deviceName || "Private Sender");
+            const createdAt = Number(item.createdAt) || 0;
+
+            let dateText = "Sender DzakkSystem";
+
+            if (createdAt > 0) {
+                dateText = new Date(createdAt).toLocaleString("id-ID", {
+                    dateStyle: "medium",
+                    timeStyle: "short"
+                });
+            }
+
+            return `
+                <article class="sender-card">
+                    <div class="device-icon">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                    </div>
+                    <div class="device-info">
+                        <h4>${device}</h4>
+                        <p>${phone}</p>
+                        <p>${escapeHTML(dateText)}</p>
+                        <span class="active-label">
+                            <i class="fa-solid fa-circle" style="font-size:6px"></i>
+                            Active
+                        </span>
+                    </div>
+                    <button class="delete-btn" type="button"
+                        data-delete="${escapeHTML(id)}"
+                        aria-label="Hapus sender">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                </article>`;
+        }).join("");
+
+    }, error => {
+        console.error("Sender listener failed:", error);
+        $("connectionStatus").textContent = "Read error";
+
+        $("senderList").innerHTML = `
+            <div class="empty-state">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <h4>Gagal memuat sender</h4>
+                <p>Periksa koneksi dan Firebase Database Rules.</p>
+            </div>`;
+
+        showToast("Tidak bisa membaca daftar sender.", true);
+    });
+}
+
+/*
+ * SIMPAN DENGAN TRANSACTION
+ *
+ * Transaction memeriksa dan menambahkan sender pada node akun
+ * yang sama secara bersamaan. Ini mencegah dua submit bersamaan
+ * membuat nomor duplikat dalam akun tersebut.
+ */
+async function createSender(phone) {
+    const collectionRef = ref(db, senderPath);
+    const newSenderRef = push(collectionRef);
+    const newSenderId = newSenderRef.key;
+
+    if (!newSenderId) {
+        throw new Error("Gagal membuat ID sender.");
+    }
+
+    const record = {
+        username: username,
+        phone: phone,
+        deviceName: "Private Sender",
+        status: "active",
+        simulation: true,
+        pairingCode: "DZAK-SYST",
+        createdAt: Date.now()
+    };
+
+    const result = await runTransaction(collectionRef, currentData => {
+        const senders = currentData && typeof currentData === "object"
+            ? currentData
+            : {};
+
+        const duplicateExists = Object.values(senders).some(item => {
+            if (!item || typeof item !== "object" || !item.phone) {
+                return false;
+            }
+
+            return normalizePhone(item.phone) === phone;
+        });
+
+        /*
+         * Mengembalikan undefined membatalkan transaksi.
+         * Data lama tidak diubah jika nomor sudah terdaftar.
+         */
+        if (duplicateExists) {
+            return;
+        }
+
+        return {
+            ...senders,
+            [newSenderId]: record
+        };
+    }, {
+        applyLocally: false
+    });
+
+    if (!result.committed) {
+        const currentData = result.snapshot.val() || {};
+
+        const duplicateExists = Object.values(currentData).some(item =>
+            item &&
+            typeof item === "object" &&
+            item.phone &&
+            normalizePhone(item.phone) === phone
+        );
+
+        if (duplicateExists) {
+            const error = new Error("Nomor sudah terdaftar di akun ini.");
+            error.code = "DUPLICATE_PHONE";
+            throw error;
+        }
+
+        throw new Error("Transaksi penyimpanan tidak berhasil.");
+    }
+
+    return newSenderId;
+}
+
+/* SUBMIT PHONE */
+$("senderForm").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    if (busy) return;
+
+    if (!usernameKey || !senderPath) {
+        showToast("Akun belum siap. Muat ulang halaman.", true);
+        return;
+    }
+
+    const rawPhone = $("phoneInput").value.trim().replace(/[\s()-]/g, "");
+
+    if (!/^\+?\d{8,16}$/.test(rawPhone)) {
+        showToast("Masukkan nomor telepon yang valid.", true);
+        $("phoneInput").focus();
+        return;
+    }
+
+    const phone = normalizePhone(rawPhone);
+
+    /*
+     * Nomor internasional E.164 maksimal 15 digit.
+     * Normalisasi juga mencegah 08... dan 628... dianggap berbeda.
+     */
+    if (!/^\d{8,15}$/.test(phone)) {
+        showToast("Format nomor tidak valid. Periksa kode negara.", true);
+        $("phoneInput").focus();
+        return;
+    }
+
+    busy = true;
+
+    const button = $("connectBtn");
+    button.disabled = true;
+    button.innerHTML =
+        '<i class="fa-solid fa-circle-notch fa-spin"></i> Memproses...';
+
+    $("pairCode").textContent = "DZAK-SYST";
+    setLoading();
+    openModal();
+
+    try {
+        await new Promise(resolve => setTimeout(resolve, 900));
+
+        await createSender(phone);
+
+        setSuccess();
+        $("phoneInput").value = "";
+        showToast("Sender berhasil ditambahkan.");
+    } catch (error) {
+        console.error("Create sender failed:", error);
+        closeModal();
+
+        if (error.code === "DUPLICATE_PHONE") {
+            showToast("Nomor ini sudah terdaftar di akun lu!", true);
+        } else {
+            showToast(
+                "Gagal menyimpan. Periksa Firebase Database Rules dan koneksi.",
+                true
+            );
+        }
+    } finally {
+        busy = false;
+        button.disabled = false;
+        button.innerHTML =
+            '<i class="fa-solid fa-link"></i> Tampilkan Kode Pairing';
+    }
+});
+
+/* DELETE SENDER */
+$("senderList").addEventListener("click", async event => {
+    const button = event.target.closest("[data-delete]");
+    if (!button) return;
+
+    const senderId = button.dataset.delete;
+    if (!senderId) return;
+
+    if (!confirm("Hapus sender ini dari daftar DzakkSystem?")) return;
+
+    button.disabled = true;
+
+    try {
+        await remove(ref(db, senderPath + "/" + senderId));
+        showToast("Sender berhasil dihapus.");
+    } catch (error) {
+        console.error("Delete sender failed:", error);
+        button.disabled = false;
+        showToast("Gagal menghapus sender. Periksa Firebase Rules.", true);
+    }
+});
+
+/* MODAL CONTROLS */
+$("closeModal").addEventListener("click", closeModal);
+$("doneBtn").addEventListener("click", closeModal);
+
+$("pairModal").addEventListener("click", event => {
+    if (event.target === $("pairModal")) closeModal();
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && $("pairModal").classList.contains("show")) {
+        closeModal();
+    }
+});
+
+/* COPY CODE */
+$("copyCode").addEventListener("click", async () => {
+    try {
+        await navigator.clipboard.writeText($("pairCode").textContent);
+        showToast("Kode berhasil disalin.");
+    } catch (error) {
+        showToast("Salin kode secara manual.", true);
+    }
+});
+
+/* START APPLICATION */
+const accountReady = await initializeAccount();
+
+if (accountReady) {
+    $("connectionStatus").textContent = "Connected";
+    listenSenders();
+} else {
+    $("connectionStatus").textContent = "Not connected";
+}
+</script>
+</body>
+</html>

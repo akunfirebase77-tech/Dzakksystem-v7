@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Info Terkini | DzakkSystem</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+/* ================================
+   RESET
+================================ */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Poppins",sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    min-height:100vh;
+    color:#fff;
+    background:
+        radial-gradient(circle at 15% 10%,rgba(0,132,255,.12),transparent 28%),
+        radial-gradient(circle at 85% 80%,rgba(0,94,255,.09),transparent 30%),
+        #05070c;
+    overflow-x:hidden;
+}
+
+
+/* ================================
+   BACKGROUND DECORATION
+================================ */
+
+body::before{
+    content:"";
+    position:fixed;
+    width:420px;
+    height:420px;
+    top:-180px;
+    left:-180px;
+    background:rgba(0,145,255,.08);
+    filter:blur(100px);
+    border-radius:50%;
+    pointer-events:none;
+    z-index:-1;
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    width:380px;
+    height:380px;
+    right:-160px;
+    bottom:-160px;
+    background:rgba(0,81,255,.07);
+    filter:blur(100px);
+    border-radius:50%;
+    pointer-events:none;
+    z-index:-1;
+}
+
+
+/* ================================
+   NAVBAR
+================================ */
+
+.nav-bar{
+    position:sticky;
+    top:0;
+    z-index:100;
+
+    width:100%;
+    height:72px;
+
+    display:flex;
+    align-items:center;
+    gap:14px;
+
+    padding:0 20px;
+
+    background:rgba(5,7,12,.82);
+    border-bottom:1px solid rgba(255,255,255,.07);
+
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+}
+
+
+/* BACK BUTTON */
+
+.back-btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+
+    min-width:108px;
+    height:42px;
+
+    padding:0 15px;
+
+    text-decoration:none;
+    color:#dcecff;
+
+    font-size:13px;
+    font-weight:500;
+
+    background:rgba(255,255,255,.055);
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:12px;
+
+    transition:.25s ease;
+}
+
+.back-btn i{
+    font-size:13px;
+}
+
+.back-btn:hover{
+    background:rgba(0,145,255,.14);
+    border-color:rgba(0,166,255,.3);
+    color:#fff;
+    transform:translateX(-2px);
+}
+
+
+/* PAGE TITLE */
+
+.page-title{
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    font-size:18px;
+    font-weight:600;
+
+    color:#fff;
+}
+
+.page-title i{
+    width:34px;
+    height:34px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    color:#49bdff;
+
+    background:rgba(0,145,255,.11);
+    border:1px solid rgba(0,145,255,.18);
+
+    border-radius:10px;
+
+    font-size:14px;
+}
+
+
+/* ================================
+   MAIN
+================================ */
+
+.content-wrapper{
+    width:100%;
+    max-width:850px;
+
+    margin:0 auto;
+
+    padding:
+        35px 20px
+        60px;
+}
+
+
+/* ================================
+   HEADER INFO
+================================ */
+
+.page-header{
+    margin-bottom:25px;
+}
+
+.header-label{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+
+    padding:7px 12px;
+
+    color:#62c7ff;
+
+    background:rgba(0,145,255,.08);
+    border:1px solid rgba(0,145,255,.15);
+
+    border-radius:30px;
+
+    font-size:11px;
+    font-weight:500;
+
+    margin-bottom:12px;
+}
+
+.header-label i{
+    font-size:9px;
+}
+
+.page-header h1{
+    font-size:29px;
+    line-height:1.2;
+    font-weight:700;
+
+    margin-bottom:8px;
+
+    letter-spacing:-.5px;
+}
+
+.page-header p{
+    color:#7e8b9d;
+    font-size:13px;
+    line-height:1.6;
+}
+
+
+/* ================================
+   STATUS
+================================ */
+
+.live-status{
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+    margin-top:15px;
+
+    font-size:11px;
+    color:#78879a;
+}
+
+.status-dot{
+    width:7px;
+    height:7px;
+
+    border-radius:50%;
+
+    background:#3ddc97;
+
+    box-shadow:0 0 10px rgba(61,220,151,.55);
+}
+
+
+/* ================================
+   INFO CARD
+================================ */
+
+.info-card{
+    position:relative;
+
+    margin-bottom:18px;
+
+    overflow:hidden;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.065),
+            rgba(255,255,255,.025)
+        );
+
+    border:1px solid rgba(255,255,255,.075);
+
+    border-radius:20px;
+
+    box-shadow:
+        0 12px 40px rgba(0,0,0,.22);
+
+    animation:cardIn .45s ease both;
+
+    transition:
+        transform .25s ease,
+        border-color .25s ease,
+        box-shadow .25s ease;
+}
+
+.info-card:hover{
+    transform:translateY(-2px);
+
+    border-color:rgba(0,155,255,.22);
+
+    box-shadow:
+        0 18px 45px rgba(0,0,0,.3);
+}
+
+@keyframes cardIn{
+
+    from{
+        opacity:0;
+        transform:translateY(15px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+
+/* BLUE LINE */
+
+.info-card::before{
+    content:"";
+
+    position:absolute;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:2px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #149eff,
+            transparent
+        );
+
+    opacity:.65;
+}
+
+
+/* ================================
+   IMAGE
+================================ */
+
+.info-image{
+    display:block;
+
+    width:100%;
+    max-height:430px;
+
+    object-fit:cover;
+
+    border-bottom:1px solid rgba(255,255,255,.07);
+}
+
+
+/* ================================
+   CARD CONTENT
+================================ */
+
+.info-content{
+    padding:21px;
+}
+
+.info-text{
+    color:#d8e0ea;
+
+    font-size:14px;
+    line-height:1.8;
+
+    white-space:pre-wrap;
+    word-break:break-word;
+}
+
+
+/* ================================
+   META
+================================ */
+
+.info-meta{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+
+    margin-top:18px;
+    padding-top:15px;
+
+    border-top:1px solid rgba(255,255,255,.07);
+
+    color:#667486;
+
+    font-size:10px;
+}
+
+.info-author{
+    display:flex;
+    align-items:center;
+    gap:7px;
+
+    color:#62c7ff;
+
+    font-weight:600;
+}
+
+.info-author i{
+    font-size:10px;
+}
+
+.info-time{
+    display:flex;
+    align-items:center;
+    gap:6px;
+
+    white-space:nowrap;
+}
+
+
+/* ================================
+   LOADING
+================================ */
+
+.loading-state{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+
+    min-height:260px;
+
+    color:#758294;
+
+    text-align:center;
+
+    animation:fade .3s ease;
+}
+
+.loading-icon{
+    width:52px;
+    height:52px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    margin-bottom:15px;
+
+    color:#32b5ff;
+
+    background:rgba(0,145,255,.08);
+    border:1px solid rgba(0,145,255,.14);
+
+    border-radius:15px;
+
+    font-size:18px;
+}
+
+.loading-state p{
+    font-size:12px;
+}
+
+
+/* ================================
+   EMPTY STATE
+================================ */
+
+.empty-state{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+
+    min-height:280px;
+
+    padding:30px;
+
+    text-align:center;
+
+    background:rgba(255,255,255,.025);
+
+    border:1px dashed rgba(255,255,255,.1);
+
+    border-radius:20px;
+
+    color:#687587;
+}
+
+.empty-icon{
+    width:62px;
+    height:62px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    margin-bottom:15px;
+
+    color:#4b596b;
+
+    background:rgba(255,255,255,.035);
+
+    border-radius:18px;
+
+    font-size:23px;
+}
+
+.empty-state h3{
+    color:#a5b0bd;
+
+    font-size:14px;
+    font-weight:600;
+
+    margin-bottom:5px;
+}
+
+.empty-state p{
+    max-width:300px;
+
+    font-size:11px;
+    line-height:1.6;
+}
+
+
+/* ================================
+   SCROLLBAR
+================================ */
+
+::-webkit-scrollbar{
+    width:7px;
+}
+
+::-webkit-scrollbar-track{
+    background:#05070c;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#1c2734;
+    border-radius:20px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+    background:#29394b;
+}
+
+
+/* ================================
+   MOBILE
+================================ */
+
+@media(max-width:600px){
+
+    .nav-bar{
+        height:65px;
+        padding:0 13px;
+        gap:10px;
+    }
+
+    .back-btn{
+        min-width:auto;
+        width:42px;
+        padding:0;
+    }
+
+    .back-btn span{
+        display:none;
+    }
+
+    .page-title{
+        font-size:16px;
+    }
+
+    .page-title i{
+        width:31px;
+        height:31px;
+        font-size:12px;
+    }
+
+    .content-wrapper{
+        padding:
+            28px 14px
+            45px;
+    }
+
+    .page-header h1{
+        font-size:24px;
+    }
+
+    .page-header p{
+        font-size:12px;
+    }
+
+    .info-card{
+        border-radius:17px;
+    }
+
+    .info-content{
+        padding:17px;
+    }
+
+    .info-text{
+        font-size:13px;
+        line-height:1.75;
+    }
+
+    .info-meta{
+        align-items:flex-start;
+        flex-direction:column;
+        gap:9px;
+    }
+
+    .info-time{
+        white-space:normal;
+    }
+
+}
+
+
+/* ================================
+   SMALL PHONE
+================================ */
+
+@media(max-width:360px){
+
+    .page-header h1{
+        font-size:22px;
+    }
+
+    .info-content{
+        padding:15px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- ================================
+     NAVBAR
+================================ -->
+
+<nav class="nav-bar">
+
+    <a href="home.html" class="back-btn">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span>Kembali</span>
+    </a>
+
+    <div class="page-title">
+
+        <i class="fa-solid fa-bullhorn"></i>
+
+        <span>Info Terkini</span>
+
+    </div>
+
+</nav>
+
+
+
+<!-- ================================
+     CONTENT
+================================ -->
+
+<main class="content-wrapper" id="infoContainer">
+
+    <section class="page-header">
+
+        <div class="header-label">
+            <i class="fa-solid fa-circle"></i>
+            SYSTEM INFORMATION
+        </div>
+
+        <h1>Info Terkini</h1>
+
+        <p>
+            Informasi terbaru dari DzakkSystem akan muncul
+            secara otomatis di halaman ini.
+        </p>
+
+        <div class="live-status">
+
+            <span class="status-dot"></span>
+
+            Terhubung ke sistem informasi
+
+        </div>
+
+    </section>
+
+
+    <div id="infoList">
+
+        <div class="loading-state">
+
+            <div class="loading-icon">
+                <i class="fa-solid fa-spinner fa-spin"></i>
+            </div>
+
+            <p>Memuat informasi...</p>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+
+<script type="module">
+
+
+/* ================================
+   FIREBASE IMPORT
+================================ */
+
+import {
+    initializeApp
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+
+import {
+    getDatabase,
+    ref,
+    onChildAdded,
+    remove,
+    get
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-database.js";
+
+
+
+/* ================================
+   FIREBASE CONFIG
+================================ */
+
+const firebaseConfig = {
+
+    apiKey:
+    "AIzaSyCpPRQdXEDX57Nr3fk0vo8_jvdPl5SPbA",
+
+    authDomain:
+    "penyimpanan-87946.firebaseapp.com",
+
+    databaseURL:
+    "https://penyimpanan-87946-default-rtdb.asia-southeast1.firebasedatabase.app",
+
+    projectId:
+    "penyimpanan-87946",
+
+    storageBucket:
+    "penyimpanan-87946.firebasestorage.app",
+
+    messagingSenderId:
+    "645444224007",
+
+    appId:
+    "1:645444224007:web:dd54504e128448bb5216a2",
+
+    measurementId:
+    "G-0570XVQ4JV"
+
+};
+
+
+
+/* ================================
+   INIT FIREBASE
+================================ */
+
+const app = initializeApp(firebaseConfig);
+
+const db = getDatabase(app);
+
+const infoRef = ref(db,"system_info");
+
+const infoList = document.getElementById("infoList");
+
+
+
+/* ================================
+   ESCAPE HTML
+   Biar text dari Firebase tidak
+   langsung dianggap sebagai HTML.
+================================ */
+
+function escapeHTML(value){
+
+    if(value === undefined || value === null){
+        return "";
+    }
+
+    return String(value)
+        .replace(/&/g,"&amp;")
+        .replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;")
+        .replace(/"/g,"&quot;")
+        .replace(/'/g,"&#039;");
+
+}
+
+
+
+/* ================================
+   FORMAT TANGGAL
+================================ */
+
+function formatDate(timestamp){
+
+    const date = new Date(timestamp);
+
+    if(isNaN(date.getTime())){
+        return "Waktu tidak diketahui";
+    }
+
+    return date.toLocaleDateString(
+        "id-ID",
+        {
+            day:"numeric",
+            month:"long",
+            year:"numeric",
+            hour:"2-digit",
+            minute:"2-digit"
+        }
+    );
+
+}
+
+
+
+/* ================================
+   RENDER INFO
+================================ */
+
+function renderInfo(data,key){
+
+    if(document.getElementById(`card-${key}`)){
+        return;
+    }
+
+
+    const card = document.createElement("article");
+
+    card.className = "info-card";
+
+    card.id = `card-${key}`;
+
+
+    const text = escapeHTML(data.text || "Tidak ada isi.");
+
+    const sender = escapeHTML(
+        data.sender || "Admin"
+    );
+
+
+    let imageHTML = "";
+
+
+    if(
+        data.imageUrl &&
+        typeof data.imageUrl === "string" &&
+        data.imageUrl.trim() !== ""
+    ){
+
+        const imageURL = escapeHTML(
+            data.imageUrl.trim()
+        );
+
+        imageHTML = `
+            <img
+                src="${imageURL}"
+                class="info-image"
+                loading="lazy"
+                alt="Lampiran informasi"
+                onerror="this.remove()"
+            >
+        `;
+
+    }
+
+
+    card.innerHTML = `
+
+        ${imageHTML}
+
+        <div class="info-content">
+
+            <div class="info-text">
+                ${text}
+            </div>
+
+
+            <div class="info-meta">
+
+                <span class="info-author">
+
+                    <i class="fa-solid fa-user-shield"></i>
+
+                    ${sender}
+
+                </span>
+
+
+                <span class="info-time">
+
+                    <i class="fa-regular fa-clock"></i>
+
+                    ${formatDate(data.timestamp)}
+
+                </span>
+
+            </div>
+
+        </div>
+
+    `;
+
+
+    infoList.prepend(card);
+
+}
+
+
+
+/* ================================
+   EMPTY STATE
+================================ */
+
+function showEmpty(){
+
+    if(infoList.children.length === 0){
+
+        infoList.innerHTML = `
+
+            <div class="empty-state">
+
+                <div class="empty-icon">
+
+                    <i class="fa-regular fa-folder-open"></i>
+
+                </div>
+
+                <h3>Belum ada informasi</h3>
+
+                <p>
+                    Informasi terbaru dari sistem
+                    akan muncul di sini.
+                </p>
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+
+
+/* ================================
+   LOAD + AUTO DELETE
+   14 HARI
+================================ */
+
+async function checkAutoDeleteAndLoad(){
+
+    try{
+
+        const snapshot =
+            await get(infoRef);
+
+
+        infoList.innerHTML = "";
+
+
+        if(!snapshot.exists()){
+
+            showEmpty();
+
+            return;
+
+        }
+
+
+        const now = Date.now();
+
+        const twoWeeks =
+            14 *
+            24 *
+            60 *
+            60 *
+            1000;
+
+
+        snapshot.forEach(child => {
+
+            const data = child.val();
+
+
+            const timestamp =
+                Number(data.timestamp) || 0;
+
+
+            if(
+                timestamp > 0 &&
+                now - timestamp > twoWeeks
+            ){
+
+                remove(
+                    ref(
+                        db,
+                        `system_info/${child.key}`
+                    )
+                ).catch(() => {});
+
+
+            }else{
+
+                renderInfo(
+                    data,
+                    child.key
+                );
+
+            }
+
+        });
+
+
+        if(infoList.children.length === 0){
+
+            showEmpty();
+
+        }
+
+    }catch(error){
+
+        console.error(
+            "Firebase error:",
+            error
+        );
+
+
+        infoList.innerHTML = `
+
+            <div class="empty-state">
+
+                <div class="empty-icon">
+
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+
+                </div>
+
+                <h3>Gagal memuat informasi</h3>
+
+                <p>
+                    Periksa koneksi internet atau
+                    konfigurasi Firebase.
+                </p>
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+
+
+/* ================================
+   LOAD AWAL
+================================ */
+
+checkAutoDeleteAndLoad();
+
+
+
+/* ================================
+   REALTIME LISTENER
+================================ */
+
+onChildAdded(
+    infoRef,
+    snapshot => {
+
+        const data =
+            snapshot.val();
+
+        if(!data){
+            return;
+        }
+
+
+        const empty =
+            infoList.querySelector(
+                ".empty-state"
+            );
+
+        if(empty){
+            empty.remove();
+        }
+
+
+        renderInfo(
+            data,
+            snapshot.key
+        );
+
+    }
+);
+
+</script>
+
+</body>
+</html>

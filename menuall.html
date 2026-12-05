@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All Menu | DzakkSystem</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Poppins",sans-serif;}
+body{min-height:100vh;background:#05050f;color:#fff;overflow-y:auto;overflow-x:hidden;}
+
+/* BACKGROUND VIDEO */
+.video-bg {position:fixed;top:0;left:0;width:100%;height:100%;z-index:-3;overflow:hidden;}
+.video-bg video {width:100vw;height:100vh;object-fit:cover;border:none;}
+.overlay {position:fixed;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0.6),rgba(0,0,0,0.9));z-index:-2;}
+
+/* CONTAINER UTAMA */
+.menu-container {
+  width: 90%; max-width: 800px; margin: 40px auto;
+  background: rgba(5,5,15,0.8); backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.1); border-radius: 24px;
+  padding: 40px; box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  animation: fadeInUp 0.5s ease;
+}
+@keyframes fadeInUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+
+.header-section { text-align: center; margin-bottom: 40px; }
+.header-title { font-size: 28px; font-weight: 800; margin-bottom: 5px; letter-spacing: 1px; }
+.header-subtitle { font-size: 14px; color: #888; font-weight: 300; }
+
+.back-btn {
+  position: fixed; top: 20px; left: 20px; z-index: 100;
+  text-decoration: none; color: #fff; background: rgba(0,0,0,0.6);
+  padding: 10px 15px; border-radius: 10px; font-size: 14px; transition: 0.3s;
+  border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(5px);
+}
+.back-btn:hover { background: #fff; color: #000; }
+
+.feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 25px; }
+
+/* KARTU FITUR - DESAIN BARU */
+.feature-card {
+  background: rgba(255,255,255,0.03); 
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px; 
+  padding: 30px 20px; 
+  cursor: pointer; 
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative; 
+  overflow: hidden; 
+  display: flex; 
+  flex-direction: column;
+  align-items: center; 
+  text-align: center; 
+  gap: 15px;
+  text-decoration: none; /* Hilangkan garis bawah link */
+  color: inherit;
+}
+
+/* Efek Hover yang Lebih Halus */
+.feature-card:hover:not(.locked) {
+  transform: translateY(-8px); 
+  background: rgba(255,255,255,0.06);
+  border-color: rgba(255,255,255,0.2);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+}
+
+/* STYLE UNTUK FITUR TERKUNCI */
+.feature-card.locked { opacity: 0.4; cursor: not-allowed; filter: grayscale(1); }
+.feature-card.locked::after {
+  content: "\f023"; 
+  font-family: "Font Awesome 6 Free"; font-weight: 900;
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  font-size: 35px; color: #ff3b3b; opacity: 0.6;
+}
+
+.card-icon { 
+  width: 65px; height: 65px; 
+  border-radius: 18px; 
+  display: flex; align-items: center; justify-content: center; 
+  font-size: 30px; 
+  margin-bottom: 5px;
+  transition: 0.3s;
+}
+
+/* Warna Ikon & Glow saat Hover */
+.anime .card-icon { background: rgba(255, 65, 108, 0.1); color: #ff416c; }
+.anime:hover .card-icon { background: #ff416c; color: #fff; box-shadow: 0 0 20px rgba(255, 65, 108, 0.4); }
+
+.downloader .card-icon { background: rgba(0, 183, 255, 0.1); color: #00b7ff; }
+.downloader:hover:not(.locked) .card-icon { background: #00b7ff; color: #fff; box-shadow: 0 0 20px rgba(0, 183, 255, 0.4); }
+
+.music .card-icon { background: rgba(168, 85, 247, 0.1); color: #a855f7; }
+.music:hover .card-icon { background: #a855f7; color: #fff; box-shadow: 0 0 20px rgba(168, 85, 247, 0.4); }
+
+.generator .card-icon { background: rgba(255, 215, 0, 0.1); color: #ffd700; }
+.generator:hover:not(.locked) .card-icon { background: #ffd700; color: #000; box-shadow: 0 0 20px rgba(255, 215, 0, 0.4); }
+
+/* TYPOGRAPHY YANG LEBIH BAGUS */
+.card-title { 
+  font-size: 18px; 
+  font-weight: 800; 
+  letter-spacing: 0.5px;
+  margin-bottom: 5px;
+  transition: 0.3s;
+}
+/* Judul berubah warna saat hover */
+.anime:hover .card-title { color: #ff416c; }
+.downloader:hover:not(.locked) .card-title { color: #00b7ff; }
+.music:hover .card-title { color: #a855f7; }
+.generator:hover:not(.locked) .card-title { color: #ffd700; }
+
+.card-desc { 
+  font-size: 13px; 
+  color: #a0a0a0; /* Abu-abu terang agar nyaman dibaca */
+  line-height: 1.6; 
+  font-weight: 400;
+}
+
+.status-badge {
+  position: absolute; top: 15px; right: 15px; font-size: 10px; font-weight: 700;
+  padding: 4px 10px; border-radius: 6px; text-transform: uppercase; letter-spacing: 0.5px;
+}
+.status-active { background: rgba(37, 211, 102, 0.15); color: #25D366; border: 1px solid rgba(37, 211, 102, 0.3); }
+.status-vip { background: rgba(255, 215, 0, 0.15); color: #ffd700; border: 1px solid rgba(255, 215, 0, 0.3); }
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #05050f; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 10px; }
+
+@media(max-width:600px){
+  .menu-container { padding: 25px; width: 95%; margin: 20px auto; }
+  .feature-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="video-bg">
+  <video autoplay muted loop playsinline id="bgVideo">
+    <source src="https://files.catbox.moe/b1eiej.mp4" type="video/mp4">
+  </video>
+</div>
+<div class="overlay"></div>
+
+<a href="home.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Kembali</a>
+
+<div class="menu-container">
+  <div class="header-section">
+    <div class="header-title">ALL FEATURES</div>
+    <div class="header-subtitle">Select your premium service below</div>
+  </div>
+
+  <div class="feature-grid">
+    
+    <!-- ANIME (BISA DIAKSES SEMUA ORANG / GUEST) -->
+    <a href="anime.html" class="feature-card anime">
+      <span class="status-badge status-active">Active</span>
+      <div class="card-icon"><i class="fa-solid fa-tv"></i></div>
+      <div class="card-title">Anime Stream</div>
+      <div class="card-desc">Watch unlimited anime in high quality without buffering.</div>
+    </a>
+
+    <!-- DOWNLOADER (KHUSUS STAFF/VIP) -->
+    <div class="feature-card downloader locked" id="card-downloader" onclick="checkAccess('downloader')">
+      <span class="status-badge status-vip">VIP Only</span>
+      <div class="card-icon"><i class="fa-solid fa-cloud-arrow-down"></i></div>
+      <div class="card-title">Media Downloader</div>
+      <div class="card-desc">Download from YouTube, TikTok & IG without watermark.</div>
+    </div>
+
+    <!-- MUSIC (BISA DIAKSES SEMUA ORANG / GUEST) -->
+    <a href="music.html" class="feature-card music">
+      <span class="status-badge status-active">Active</span>
+      <div class="card-icon"><i class="fa-solid fa-music"></i></div>
+      <div class="card-title">Ad-Free Music</div>
+      <div class="card-desc">Listen to your favorite songs without annoying ads.</div>
+    </a>
+
+    <!-- GENERATOR (KHUSUS STAFF/VIP) -->
+    <div class="feature-card generator locked" id="card-generator" onclick="checkAccess('generator')">
+      <span class="status-badge status-vip">VIP Only</span>
+      <div class="card-icon"><i class="fa-solid fa-qrcode"></i></div>
+      <div class="card-title">Code Generator</div>
+      <div class="card-desc">Create IQC, Website QR Codes and other tools instantly.</div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// Cek Role User dari LocalStorage
+const userRole = localStorage.getItem("role") || "guest";
+const staffRoles = ["owner", "co-owner", "admin", "co-admin"];
+const isStaff = staffRoles.includes(userRole.toLowerCase());
+
+// Force Autoplay Video
+const bgVideo = document.getElementById('bgVideo');
+const attemptPlay = () => {
+  bgVideo.play().catch(e => {
+    const unlockAutoplay = () => {
+      bgVideo.play().then(() => document.removeEventListener('click', unlockAutoplay)).catch(() => {});
+    };
+    document.addEventListener('click', unlockAutoplay, { once: true });
+  });
+};
+attemptPlay();
+
+// Fungsi Cek Akses untuk Fitur VIP
+function checkAccess(featureName) {
+  if(isStaff) {
+    window.location.href = featureName + '.html';
+  } else {
+    alert(`🔒 Access Denied!\n\nThe "${featureName.toUpperCase()}" feature is exclusive for VIP members.\n\nPlease contact the owner to upgrade your role.`);
+  }
+}
+
+// Hapus kelas 'locked' secara visual jika user adalah staff saat halaman dimuat
+if(isStaff) {
+  document.querySelectorAll('.locked').forEach(el => el.classList.remove('locked'));
+}
+</script>
+
+</body>
+</html>

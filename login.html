@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#020712">
+
+<title>Login | DzakkSystem V7</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+:root {
+    --primary: #00f2ff;
+    --secondary: #0066ff;
+    --bg: #020712;
+    --panel: rgba(10,20,40,.88);
+    --border: rgba(255,255,255,.10);
+    --danger: #ff3158;
+    --success: #00e6a0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+html {
+    min-height: 100%;
+    background: var(--bg);
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    overflow-x: hidden;
+    position: relative;
+    background: var(--bg);
+    color: #fff;
+}
+
+/* BACKGROUND */
+
+.video-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    background: #020712;
+}
+
+.video-bg video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: .36;
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 50% 20%,
+        rgba(0,102,255,.15), transparent 55%),
+        linear-gradient(180deg,
+        rgba(2,7,18,.45), rgba(2,7,18,.96));
+}
+
+.grid-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    opacity: .5;
+    background-image:
+        linear-gradient(rgba(0,242,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,242,255,.035) 1px, transparent 1px);
+    background-size: 30px 30px;
+    mask-image: linear-gradient(to bottom, black, transparent 90%);
+}
+
+.orb {
+    position: fixed;
+    width: 280px;
+    height: 280px;
+    top: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,102,255,.17);
+    filter: blur(85px);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 2;
+    animation: orbPulse 5s ease-in-out infinite alternate;
+}
+
+@keyframes orbPulse {
+    from { opacity: .4; }
+    to { opacity: 1; }
+}
+
+/* LOGIN CARD */
+
+.card {
+    width: 100%;
+    max-width: 360px;
+    position: relative;
+    z-index: 5;
+    padding: 25px 22px 20px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-top-color: rgba(255,255,255,.18);
+    border-radius: 21px;
+    background: var(--panel);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    box-shadow:
+        0 25px 65px rgba(0,0,0,.5),
+        0 0 35px rgba(0,102,255,.08),
+        inset 0 1px rgba(255,255,255,.035);
+    animation: cardEnter .65s ease-out;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    height: 2px;
+    left: 10%;
+    right: 10%;
+    top: 0;
+    background: linear-gradient(
+        90deg, transparent, var(--primary),
+        var(--secondary), transparent
+    );
+    box-shadow: 0 0 16px var(--primary);
+}
+
+@keyframes cardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* HEADER */
+
+.logo-container {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.logo {
+    width: 58px;
+    height: 58px;
+    border-radius: 16px;
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: linear-gradient(
+        145deg,
+        rgba(0,242,255,.13),
+        rgba(0,102,255,.13)
+    );
+    border: 1px solid rgba(0,242,255,.38);
+    box-shadow: 0 0 22px rgba(0,242,255,.12);
+    transition: .3s;
+}
+
+.logo:hover {
+    transform: scale(1.05);
+}
+
+.logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.logo-fallback {
+    font-size: 23px;
+    color: var(--primary);
+}
+
+.title {
+    font-family: "Rajdhani", sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    line-height: 1.1;
+    text-shadow: 0 0 16px rgba(0,242,255,.28);
+}
+
+.title span {
+    color: var(--primary);
+}
+
+.desc {
+    color: #94a3b8;
+    font-size: 9px;
+    margin-top: 7px;
+    letter-spacing: 1px;
+}
+
+.online-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    padding: 5px 9px;
+    border-radius: 30px;
+    background: rgba(0,230,160,.06);
+    border: 1px solid rgba(0,230,160,.16);
+    color: #7cf5ca;
+    font-size: 9px;
+    letter-spacing: .5px;
+}
+
+.online-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--success);
+    box-shadow: 0 0 8px var(--success);
+}
+
+/* INPUT */
+
+.form-label {
+    display: block;
+    color: #cbd5e1;
+    font-size: 11px;
+    font-weight: 500;
+    margin-bottom: 7px;
+}
+
+.input-group {
+    position: relative;
+    margin-bottom: 15px;
+}
+
+.input-group .icon-left {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #7185a4;
+    font-size: 13px;
+    z-index: 2;
+    pointer-events: none;
+    transition: .25s;
+}
+
+.input-group input {
+    width: 100%;
+    height: 45px;
+    padding: 0 40px;
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 11px;
+    background: rgba(0,0,0,.3);
+    color: #fff;
+    outline: none;
+    font-size: 12px;
+    transition: .25s;
+}
+
+.input-group input::placeholder {
+    color: #64748b;
+}
+
+.input-group input:focus {
+    border-color: rgba(0,242,255,.65);
+    background: rgba(0,0,0,.42);
+    box-shadow: 0 0 0 3px rgba(0,242,255,.05);
+}
+
+.input-group:focus-within .icon-left {
+    color: var(--primary);
+}
+
+.toggle-password {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    color: #7185a4;
+    font-size: 13px;
+}
+
+.toggle-password:hover {
+    color: var(--primary);
+}
+
+/* BUTTON */
+
+#loginBtn {
+    width: 100%;
+    height: 45px;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(100deg, #00e5ff, #0084ff);
+    color: #02101e;
+    font-family: "Rajdhani", sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: .8px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 5px;
+    box-shadow: 0 7px 22px rgba(0,132,255,.2);
+    transition: .25s;
+}
+
+#loginBtn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0,132,255,.35);
+}
+
+#loginBtn:active:not(:disabled) {
+    transform: scale(.98);
+}
+
+#loginBtn:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+}
+
+.status {
+    min-height: 18px;
+    margin-top: 12px;
+    text-align: center;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+    opacity: 0;
+    transition: .2s;
+}
+
+.status.show {
+    opacity: 1;
+}
+
+.status.error {
+    color: #ff637e;
+}
+
+.status.success {
+    color: #64f5c1;
+}
+
+.attempt-info {
+    display: none;
+    text-align: center;
+    font-size: 10px;
+    color: #ff8a9d;
+    margin-top: 6px;
+}
+
+.attempt-info.show {
+    display: block;
+}
+
+/* FOOTER */
+
+.bottom {
+    border-top: 1px solid rgba(255,255,255,.07);
+    padding-top: 15px;
+    margin-top: 17px;
+    text-align: center;
+    font-size: 11px;
+    color: #8290a8;
+}
+
+.bottom a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.bottom a:hover {
+    text-decoration: underline;
+}
+
+.footer-note {
+    margin-top: 12px;
+    text-align: center;
+    color: #475569;
+    font-size: 9px;
+    letter-spacing: .4px;
+}
+
+/* ROBOT */
+
+.robot {
+    position: fixed;
+    z-index: 20;
+    right: 10px;
+    bottom: 12px;
+    width: 65px;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grab;
+    animation: robotFloat 3s ease-in-out infinite;
+}
+
+.robot.dragging {
+    cursor: grabbing;
+    animation: none;
+}
+
+@keyframes robotFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+}
+
+.robot-body {
+    position: relative;
+    width: 96px;
+    margin: 0 auto -15px;
+    transform: scale(.62);
+    transform-origin: bottom center;
+    filter: drop-shadow(0 8px 12px rgba(0,0,0,.35));
+}
+
+.robot-halo {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    top: 4px;
+    left: 6px;
+    background: rgba(0,180,255,.12);
+    filter: blur(22px);
+    pointer-events: none;
+}
+
+.robot-head {
+    width: 88px;
+    height: 67px;
+    margin: 0 auto;
+    position: relative;
+    border-radius: 25px 25px 22px 22px;
+    border: 2px solid #83edff;
+    background: linear-gradient(145deg,#e6fbff,#7bafcc);
+    box-shadow:
+        0 0 17px rgba(0,242,255,.28),
+        inset 0 -7px 10px rgba(0,60,110,.15);
+}
+
+.robot-ear {
+    position: absolute;
+    top: 24px;
+    width: 8px;
+    height: 19px;
+    background: #27b9f6;
+    border: 1px solid #b8f5ff;
+    border-radius: 5px;
+}
+
+.robot-ear.left { left: -8px; }
+.robot-ear.right { right: -8px; }
+
+.robot-antenna {
+    position: absolute;
+    left: 50%;
+    top: -15px;
+    width: 3px;
+    height: 14px;
+    background: #75eaff;
+    transform: translateX(-50%);
+}
+
+.robot-antenna::after {
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: -4px;
+    width: 11px;
+    height: 11px;
+    background: var(--primary);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--primary);
+}
+
+.robot-face {
+    position: absolute;
+    inset: 11px 8px 10px;
+    background: #071629;
+    border: 1px solid rgba(0,242,255,.55);
+    border-radius: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    overflow: hidden;
+    transition: .2s;
+}
+
+.robot-eye {
+    width: 12px;
+    height: 17px;
+    position: relative;
+    border-radius: 8px;
+    background: #00f2ff;
+    box-shadow: 0 0 12px rgba(0,242,255,.9);
+    transition: .2s;
+}
+
+.robot-eye::after {
+    content: "";
+    position: absolute;
+    width: 3px;
+    height: 5px;
+    top: 3px;
+    right: 2px;
+    border-radius: 50%;
+    background: white;
+}
+
+.robot-mouth {
+    position: absolute;
+    bottom: 4px;
+    left: 50%;
+    width: 12px;
+    height: 2px;
+    transform: translateX(-50%);
+    border-radius: 3px;
+    background: #00f2ff;
+    transition: .2s;
+}
+
+.robot-neck {
+    width: 20px;
+    height: 8px;
+    margin: 0 auto;
+    background: #5596b9;
+}
+
+.robot-chest {
+    width: 59px;
+    height: 30px;
+    margin: 0 auto;
+    border: 2px solid #81eaff;
+    border-radius: 12px 12px 17px 17px;
+    background: linear-gradient(135deg,#b8efff,#4186b3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 12px rgba(0,242,255,.15);
+}
+
+.robot-core {
+    width: 14px;
+    height: 14px;
+    border: 3px solid #d7fbff;
+    border-radius: 50%;
+    background: #00cfff;
+    box-shadow: 0 0 10px #00cfff;
+}
+
+.robot-arm {
+    position: absolute;
+    top: 76px;
+    width: 12px;
+    height: 23px;
+    border-radius: 8px;
+    background: #69b9df;
+    border: 1px solid #b8f5ff;
+}
+
+.robot-arm.left {
+    left: 3px;
+    transform: rotate(15deg);
+}
+
+.robot-arm.right {
+    right: 3px;
+    transform: rotate(-15deg);
+}
+
+.robot-shadow {
+    width: 38px;
+    height: 6px;
+    margin: 3px auto 0;
+    background: rgba(0,0,0,.4);
+    border-radius: 50%;
+    filter: blur(4px);
+}
+
+.robot.eyes-closed .robot-eye {
+    height: 3px;
+    margin-top: 7px;
+    border-radius: 5px;
+    box-shadow: none;
+}
+
+.robot.eyes-closed .robot-eye::after {
+    display: none;
+}
+
+.robot.eyes-red .robot-eye {
+    background: #ff3158;
+    box-shadow: 0 0 15px #ff3158;
+}
+
+.robot.eyes-red .robot-mouth {
+    width: 14px;
+    height: 6px;
+    border: 2px solid #ff3158;
+    border-bottom: 0;
+    border-radius: 12px 12px 0 0;
+    background: transparent;
+}
+
+.robot.eyes-red .robot-face {
+    border-color: #ff3158;
+}
+
+.robot.eyes-red .robot-halo {
+    background: rgba(255,49,88,.18);
+}
+
+/* ROBOT CHAT */
+
+.robot-talk {
+    position: absolute;
+    right: 100%;
+    bottom: 30px;
+    width: min(200px, 62vw);
+    padding: 10px;
+    margin-right: 6px;
+    border-radius: 13px 13px 4px 13px;
+    border: 1px solid rgba(0,242,255,.35);
+    background: rgba(5,14,31,.97);
+    color: #dbeafe;
+    font-size: 10px;
+    line-height: 1.6;
+    box-shadow: 0 10px 30px rgba(0,0,0,.4);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(6px) scale(.96);
+    transform-origin: bottom right;
+    transition: .2s;
+    pointer-events: none;
+    overflow-wrap: anywhere;
+}
+
+.robot-talk.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+.robot-talk.danger {
+    border-color: rgba(255,49,88,.65);
+    box-shadow: 0 0 20px rgba(255,49,88,.12);
+}
+
+.robot-talk strong {
+    color: var(--primary);
+}
+
+.robot-talk.danger strong {
+    color: #ff6380;
+}
+
+.robot-talk .talk-title {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: 700;
+}
+
+.robot-hint {
+    position: absolute;
+    bottom: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 7px;
+    white-space: nowrap;
+    color: #8ea9c6;
+    opacity: .85;
+}
+
+/* LOCK PANEL */
+
+.lock-panel {
+    display: none;
+    margin-top: 13px;
+    padding: 11px;
+    text-align: center;
+    border: 1px solid rgba(255,49,88,.25);
+    border-radius: 11px;
+    background: rgba(255,49,88,.06);
+}
+
+.lock-panel.show {
+    display: block;
+}
+
+.lock-panel .lock-icon {
+    font-size: 21px;
+    color: var(--danger);
+    margin-bottom: 6px;
+}
+
+.lock-panel h3 {
+    color: #ff758d;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.lock-panel p {
+    font-size: 10px;
+    color: #b4bfd0;
+}
+
+#countdown {
+    display: block;
+    margin-top: 8px;
+    color: #ff6380;
+    font-family: "Rajdhani", sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* HP SANGAT KECIL */
+
+@media (max-width: 360px) {
+    body {
+        padding: 12px 10px 70px;
+    }
+
+    .card {
+        max-width: 320px;
+        padding: 21px 16px 17px;
+        border-radius: 18px;
+    }
+
+    .logo-container {
+        margin-bottom: 18px;
+    }
+
+    .logo {
+        width: 52px;
+        height: 52px;
+    }
+
+    .title {
+        font-size: 25px;
+    }
+
+    .desc {
+        font-size: 8px;
+    }
+
+    .input-group input {
+        height: 43px;
+    }
+
+    #loginBtn {
+        height: 43px;
+        font-size: 14px;
+    }
+
+    .robot {
+        right: 6px;
+        bottom: 9px;
+        width: 58px;
+    }
+
+    .robot-body {
+        transform: scale(.55);
+        margin-bottom: -18px;
+    }
+
+    .robot-talk {
+        width: 180px;
+        font-size: 9px;
+    }
+}
+
+/* HP DENGAN LAYAR PENDEK */
+
+@media (max-height: 650px) {
+    body {
+        padding-top: 10px;
+        padding-bottom: 60px;
+    }
+
+    .card {
+        padding-top: 17px;
+        padding-bottom: 14px;
+    }
+
+    .logo-container {
+        margin-bottom: 13px;
+    }
+
+    .logo {
+        width: 45px;
+        height: 45px;
+        margin-bottom: 7px;
+    }
+
+    .title {
+        font-size: 24px;
+    }
+
+    .online-badge {
+        margin-top: 7px;
+    }
+
+    .input-group {
+        margin-bottom: 10px;
+    }
+
+    .input-group input,
+    #loginBtn {
+        height: 41px;
+    }
+
+    .bottom {
+        margin-top: 12px;
+        padding-top: 10px;
+    }
+
+    .footer-note {
+        margin-top: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND VIDEO -->
+<div class="video-bg">
+    <video autoplay muted loop playsinline id="bgVideo">
+        <source src="https://files.catbox.moe/b1eiej.mp4" type="video/mp4">
+    </video>
+</div>
+
+<div class="overlay"></div>
+<div class="grid-bg"></div>
+<div class="orb"></div>
+
+<!-- LOGIN CARD -->
+<main class="card">
+
+    <header class="logo-container">
+        <div class="logo">
+            <img
+                id="brandLogo"
+                src="https://placehold.co/200x200/071629/00f2ff?text=DS"
+                alt="DzakkSystem Logo"
+            >
+            <i class="fa-solid fa-shield-halved logo-fallback"
+               id="logoFallback" style="display:none"></i>
+        </div>
+
+        <h1 class="title">Dzakk<span>System</span></h1>
+        <p class="desc">SECURITY EDUCATION PLATFORM</p>
+
+        <div class="online-badge">
+            <span class="online-dot"></span>
+            SYSTEM LOGIN PORTAL
+        </div>
+    </header>
+
+    <form id="loginForm" autocomplete="on">
+
+        <label class="form-label" for="username">Username</label>
+
+        <div class="input-group">
+            <i class="fa-solid fa-user icon-left"></i>
+            <input
+                type="text"
+                id="username"
+                name="username"
+                placeholder="Masukkan username"
+                autocomplete="username"
+                autocapitalize="none"
+                spellcheck="false"
+                maxlength="64"
+            >
+        </div>
+
+        <label class="form-label" for="password">Password</label>
+
+        <div class="input-group">
+            <i class="fa-solid fa-lock icon-left"></i>
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Masukkan password"
+                autocomplete="current-password"
+                maxlength="256"
+            >
+
+            <button
+                type="button"
+                id="togglePassword"
+                class="toggle-password"
+                aria-label="Tampilkan password"
+                aria-pressed="false"
+            >
+                <i class="fa-solid fa-eye" id="eyeIcon"></i>
+            </button>
+        </div>
+
+        <button id="loginBtn" type="submit">
+            <span>MASUK SEKARANG</span>
+            <i class="fa-solid fa-arrow-right"></i>
+        </button>
+
+        <div id="status" class="status"
+             role="status" aria-live="polite"></div>
+
+        <div id="attemptInfo" class="attempt-info"></div>
+
+        <div class="lock-panel" id="lockPanel">
+            <div class="lock-icon">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h3>Akses Login Dikunci</h3>
+            <p>Terlalu banyak percobaan login gagal.</p>
+            <p>Coba kembali setelah waktu penguncian selesai.</p>
+            <span id="countdown">03:00:00</span>
+        </div>
+
+    </form>
+
+    <div class="bottom">
+        Belum punya akses? <a href="daftar.html">Daftar di sini</a>
+    </div>
+
+    <div class="footer-note">
+        <i class="fa-solid fa-lock"></i>
+        DZAKKSYSTEM V7 &bull; SECURE ACCESS
+    </div>
+
+</main>
+
+<!-- FLOATING ROBOT -->
+<div class="robot" id="robot" aria-label="Robot pendamping login">
+
+    <div class="robot-talk" id="robotTalk"
+         role="status" aria-live="polite">
+        <span class="talk-title" id="talkTitle">Halo, pengguna!</span>
+        <span id="talkMessage">Aku robot pendamping DzakkSystem.</span>
+    </div>
+
+    <div class="robot-hint">GESER AKU</div>
+
+    <div class="robot-body">
+        <div class="robot-halo"></div>
+
+        <div class="robot-head">
+            <div class="robot-antenna"></div>
+            <div class="robot-ear left"></div>
+            <div class="robot-ear right"></div>
+
+            <div class="robot-face">
+                <div class="robot-eye"></div>
+                <div class="robot-eye"></div>
+                <div class="robot-mouth"></div>
+            </div>
+        </div>
+
+        <div class="robot-neck"></div>
+
+        <div class="robot-chest">
+            <div class="robot-core"></div>
+        </div>
+
+        <div class="robot-arm left"></div>
+        <div class="robot-arm right"></div>
+    </div>
+
+    <div class="robot-shadow"></div>
+</div>
+
+<script type="module">
+import {
+    initializeApp,
+    getApps
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+
+import {
+    getDatabase,
+    ref,
+    get
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-database.js";
+
+/* =====================================
+   CONFIGURATION
+===================================== */
+
+const LOGO_URL = "https://placehold.co/200x200/071629/00f2ff?text=DS";
+
+const LOCK_DURATION = 3 * 60 * 60 * 1000;
+const MAX_ATTEMPTS = 3;
+const STORAGE_PREFIX = "dzakkSystemLoginV7";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyCpPRQdXEDX57KNr3fk0vo8_jvdPl5SPbA",
+    authDomain: "penyimpanan-87946.firebaseapp.com",
+    databaseURL: "https://penyimpanan-87946-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "penyimpanan-87946",
+    storageBucket: "penyimpanan-87946.firebasestorage.app",
+    messagingSenderId: "645444224007",
+    appId: "1:645444224007:web:dd54504e128448bb5216a2",
+    measurementId: "G-0570XVQ4JV"
+};
+
+const app = getApps().length
+    ? getApps()[0]
+    : initializeApp(firebaseConfig);
+
+const db = getDatabase(app);
+
+/* =====================================
+   ELEMENTS
+===================================== */
+
+const form = document.getElementById("loginForm");
+const usernameInput = document.getElementById("username");
+const passwordInput = document.getElementById("password");
+const loginBtn = document.getElementById("loginBtn");
+
+const statusEl = document.getElementById("status");
+const togglePassword = document.getElementById("togglePassword");
+const eyeIcon = document.getElementById("eyeIcon");
+
+const attemptInfo = document.getElementById("attemptInfo");
+const lockPanel = document.getElementById("lockPanel");
+const countdown = document.getElementById("countdown");
+
+const robot = document.getElementById("robot");
+const robotTalk = document.getElementById("robotTalk");
+const talkTitle = document.getElementById("talkTitle");
+const talkMessage = document.getElementById("talkMessage");
+
+const brandLogo = document.getElementById("brandLogo");
+const logoFallback = document.getElementById("logoFallback");
+
+let countdownInterval = null;
+let talkTimeout = null;
+
+let isDragging = false;
+let dragMoved = false;
+let dragOffsetX = 0;
+let dragOffsetY = 0;
+let pointerStartX = 0;
+let pointerStartY = 0;
+
+/* =====================================
+   LOGO
+===================================== */
+
+brandLogo.src = LOGO_URL;
+
+brandLogo.addEventListener("error", () => {
+    brandLogo.style.display = "none";
+    logoFallback.style.display = "block";
+});
+
+/* =====================================
+   BACKGROUND VIDEO
+===================================== */
+
+const bgVideo = document.getElementById("bgVideo");
+
+function attemptPlayVideo() {
+    bgVideo.play().catch(() => {});
+}
+
+attemptPlayVideo();
+
+document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) attemptPlayVideo();
+});
+
+/* =====================================
+   ROBOT CHAT
+===================================== */
+
+function robotSpeak(title, message, type = "normal", duration = 4500) {
+    clearTimeout(talkTimeout);
+
+    talkTitle.textContent = title;
+    talkMessage.textContent = message;
+
+    robotTalk.classList.add("show");
+    robotTalk.classList.toggle("danger", type === "danger");
+
+    talkTimeout = setTimeout(() => {
+        robotTalk.classList.remove("show");
+    }, duration);
+}
+
+function robotError(message, title = "Login gagal!") {
+    robot.classList.add("eyes-red");
+
+    robotSpeak(title, message, "danger", 6500);
+}
+
+function robotNormal(message, title = "DzakkBot") {
+    robot.classList.remove("eyes-red");
+
+    robotSpeak(title, message, "normal", 4000);
+}
+
+/* =====================================
+   ROBOT EYES
+===================================== */
+
+function updateRobotEyes() {
+    const passwordVisible = passwordInput.type === "text";
+    const passwordFocused = document.activeElement === passwordInput;
+    const hasPassword = passwordInput.value.length > 0;
+
+    const shouldCloseEyes =
+        passwordFocused &&
+        hasPassword &&
+        !passwordVisible;
+
+    robot.classList.toggle("eyes-closed", shouldCloseEyes);
+}
+
+passwordInput.addEventListener("focus", () => {
+    updateRobotEyes();
+
+    if (!robot.classList.contains("eyes-red")) {
+        robotSpeak(
+            "Mode privasi aktif",
+            "Aku menutup mata saat kamu mengetik password.",
+            "normal",
+            2800
+        );
+    }
+});
+
+passwordInput.addEventListener("input", updateRobotEyes);
+passwordInput.addEventListener("blur", updateRobotEyes);
+
+togglePassword.addEventListener("click", () => {
+    const isHidden = passwordInput.type === "password";
+
+    passwordInput.type = isHidden ? "text" : "password";
+
+    eyeIcon.className = isHidden
+        ? "fa-solid fa-eye-slash"
+        : "fa-solid fa-eye";
+
+    togglePassword.setAttribute(
+        "aria-pressed",
+        String(isHidden)
+    );
+
+    togglePassword.setAttribute(
+        "aria-label",
+        isHidden ? "Sembunyikan password" : "Tampilkan password"
+    );
+
+    updateRobotEyes();
+
+    if (!robot.classList.contains("eyes-red")) {
+        robotSpeak(
+            isHidden ? "Mata terbuka!" : "Mata tertutup!",
+            isHidden
+                ? "Aku ikut membuka mata karena password sedang ditampilkan."
+                : "Oke, password disembunyikan lagi.",
+            "normal",
+            2200
+        );
+    }
+});
+
+/* =====================================
+   DRAG ROBOT
+===================================== */
+
+robot.addEventListener("pointerdown", (e) => {
+    if (e.target.closest(".robot-talk")) return;
+
+    isDragging = true;
+    dragMoved = false;
+
+    const rect = robot.getBoundingClientRect();
+
+    dragOffsetX = e.clientX - rect.left;
+    dragOffsetY = e.clientY - rect.top;
+
+    pointerStartX = e.clientX;
+    pointerStartY = e.clientY;
+
+    robot.classList.add("dragging");
+    robot.style.animation = "none";
+
+    robot.setPointerCapture(e.pointerId);
+});
+
+robot.addEventListener("pointermove", (e) => {
+    if (!isDragging) return;
+
+    const dx = e.clientX - pointerStartX;
+    const dy = e.clientY - pointerStartY;
+
+    if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
+        dragMoved = true;
+    }
+
+    if (!dragMoved) return;
+
+    const width = robot.offsetWidth;
+    const height = robot.offsetHeight;
+
+    let left = e.clientX - dragOffsetX;
+    let top = e.clientY - dragOffsetY;
+
+    left = Math.max(0, Math.min(left, innerWidth - width));
+    top = Math.max(0, Math.min(top, innerHeight - height));
+
+    robot.style.left = left + "px";
+    robot.style.top = top + "px";
+    robot.style.right = "auto";
+    robot.style.bottom = "auto";
+});
+
+function stopRobotDrag() {
+    if (!isDragging) return;
+
+    isDragging = false;
+    robot.classList.remove("dragging");
+    robot.style.animation = "";
+}
+
+robot.addEventListener("pointerup", stopRobotDrag);
+robot.addEventListener("pointercancel", stopRobotDrag);
+
+window.addEventListener("resize", () => {
+    const rect = robot.getBoundingClientRect();
+
+    if (rect.right > innerWidth) {
+        robot.style.left =
+            Math.max(0, innerWidth - rect.width) + "px";
+        robot.style.right = "auto";
+    }
+
+    if (rect.bottom > innerHeight) {
+        robot.style.top =
+            Math.max(0, innerHeight - rect.height) + "px";
+        robot.style.bottom = "auto";
+    }
+});
+
+robot.addEventListener("click", () => {
+    if (dragMoved) {
+        dragMoved = false;
+        return;
+    }
+
+    if (robot.classList.contains("eyes-red")) return;
+
+    robotSpeak(
+        "Halo, aku DzakkBot!",
+        "Aku robot pendamping login DzakkSystem. Geser aku sesuka kamu!",
+        "normal",
+        5000
+    );
+});
+
+/* =====================================
+   ATTEMPT STORAGE
+===================================== */
+
+function getAttemptKey(username) {
+    return STORAGE_PREFIX + "_attempts_" + username.toLowerCase();
+}
+
+function getLockKey(username) {
+    return STORAGE_PREFIX + "_lock_" + username.toLowerCase();
+}
+
+function readAttempts(username) {
+    try {
+        const value = Number(
+            localStorage.getItem(getAttemptKey(username))
+        );
+
+        return Number.isFinite(value) && value > 0
+            ? Math.floor(value)
+            : 0;
+    } catch {
+        return 0;
+    }
+}
+
+function saveAttempts(username, attempts) {
+    localStorage.setItem(
+        getAttemptKey(username),
+        String(attempts)
+    );
+}
+
+function getLockUntil(username) {
+    try {
+        const value = Number(
+            localStorage.getItem(getLockKey(username))
+        );
+
+        return Number.isFinite(value) ? value : 0;
+    } catch {
+        return 0;
+    }
+}
+
+function saveLock(username, until) {
+    localStorage.setItem(
+        getLockKey(username),
+        String(until)
+    );
+}
+
+function clearAttemptData(username) {
+    localStorage.removeItem(getAttemptKey(username));
+    localStorage.removeItem(getLockKey(username));
+}
+
+/* =====================================
+   STATUS
+===================================== */
+
+function showStatus(message, type = "error") {
+    statusEl.textContent = message;
+    statusEl.className = "status show " + type;
+}
+
+function resetButton() {
+    loginBtn.disabled = false;
+
+    loginBtn.innerHTML = `
+        <span>MASUK SEKARANG</span>
+        <i class="fa-solid fa-arrow-right"></i>
+    `;
+}
+
+function setLoading() {
+    loginBtn.disabled = true;
+
+    loginBtn.innerHTML = `
+        <i class="fa-solid fa-spinner fa-spin"></i>
+        <span>MEMERIKSA AKUN...</span>
+    `;
+}
+
+function updateAttemptInfo(username) {
+    const attempts = readAttempts(username);
+    const remaining = Math.max(0, MAX_ATTEMPTS - attempts);
+
+    if (attempts > 0 && remaining > 0) {
+        attemptInfo.textContent =
+            `Sisa percobaan login: ${remaining} kali`;
+
+        attemptInfo.classList.add("show");
+    } else {
+        attemptInfo.textContent = "";
+        attemptInfo.classList.remove("show");
+    }
+}
+
+/* =====================================
+   LOCKOUT COUNTDOWN
+===================================== */
+
+function formatTime(milliseconds) {
+    const totalSeconds = Math.max(
+        0,
+        Math.ceil(milliseconds / 1000)
+    );
+
+    const hours = Math.floor(totalSeconds / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+
+    return [
+        String(hours).padStart(2, "0"),
+        String(minutes).padStart(2, "0"),
+        String(seconds).padStart(2, "0")
+    ].join(":");
+}
+
+function stopCountdown() {
+    if (countdownInterval) {
+        clearInterval(countdownInterval);
+        countdownInterval = null;
+    }
+}
+
+function setLockedUI(username, until) {
+    stopCountdown();
+
+    loginBtn.disabled = true;
+    usernameInput.disabled = true;
+    passwordInput.disabled = true;
+    togglePassword.disabled = true;
+
+    lockPanel.classList.add("show");
+
+    showStatus(
+        "Akses dikunci karena terlalu banyak percobaan gagal.",
+        "error"
+    );
+
+    robot.classList.add("eyes-red");
+    robotTalk.classList.add("show", "danger");
+
+    talkTitle.textContent = "HUKUMAN AKTIF!";
+    talkMessage.textContent =
+        "Kamu sudah gagal 3 kali. Login dikunci selama 3 jam.";
+
+    function tick() {
+        const remaining = until - Date.now();
+
+        if (remaining <= 0) {
+            stopCountdown();
+
+            clearAttemptData(username);
+
+            usernameInput.disabled = false;
+            passwordInput.disabled = false;
+            togglePassword.disabled = false;
+
+            lockPanel.classList.remove("show");
+            attemptInfo.classList.remove("show");
+
+            robot.classList.remove("eyes-red");
+            robotTalk.classList.remove("show", "danger");
+
+            showStatus(
+                "Waktu penguncian selesai. Kamu bisa mencoba lagi.",
+                "success"
+            );
+
+            resetButton();
+            updateRobotEyes();
+            return;
+        }
+
+        countdown.textContent = formatTime(remaining);
+    }
+
+    tick();
+    countdownInterval = setInterval(tick, 1000);
+}
+
+function checkExistingLock(username) {
+    if (!username) return false;
+
+    const until = getLockUntil(username);
+
+    if (until > Date.now()) {
+        setLockedUI(username, until);
+        return true;
+    }
+
+    if (until > 0) {
+        clearAttemptData(username);
+    }
+
+    return false;
+}
+
+/* =====================================
+   FAILED LOGIN
+===================================== */
+
+function registerFailedLogin(username, reason) {
+    const attempts = readAttempts(username) + 1;
+
+    saveAttempts(username, attempts);
+
+    const remaining = MAX_ATTEMPTS - attempts;
+
+    if (remaining <= 0) {
+        const until = Date.now() + LOCK_DURATION;
+
+        saveLock(username, until);
+
+        setLockedUI(username, until);
+
+        robotError(
+            "Kamu sudah gagal 3 kali. Sekarang kamu tidak bisa login selama 3 jam.",
+            "HUKUMAN 3 JAM!"
+        );
+
+        robotTalk.classList.add("show", "danger");
+        talkTitle.textContent = "HUKUMAN 3 JAM!";
+        talkMessage.textContent =
+            "Akses login dikunci. Tunggu sampai timer selesai.";
+
+        return;
+    }
+
+    updateAttemptInfo(username);
+
+    robotError(
+        `${reason} Jika salah ${remaining} kali lagi, kamu kena hukuman tidak bisa login selama 3 jam.`,
+        "Login gagal!"
+    );
+
+    showStatus(reason, "error");
+
+    resetButton();
+}
+
+/* =====================================
+   LOGIN
+===================================== */
+
+async function login() {
+    if (loginBtn.disabled) return;
+
+    const username = usernameInput.value.trim();
+    const password = passwordInput.value;
+
+    if (!username) {
+        showStatus("Masukkan username terlebih dahulu!", "error");
+        usernameInput.focus();
+        return;
+    }
+
+    if (!password) {
+        showStatus("Masukkan password terlebih dahulu!", "error");
+        passwordInput.focus();
+        return;
+    }
+
+    if (checkExistingLock(username)) return;
+
+    setLoading();
+
+    try {
+        const userRef = ref(
+            db,
+            "users/" + username.toLowerCase()
+        );
+
+        const snapshot = await get(userRef);
+
+        if (!snapshot.exists()) {
+            registerFailedLogin(
+                username,
+                "Username tidak ditemukan!"
+            );
+            return;
+        }
+
+        const userData = snapshot.val();
+
+        if (userData.password !== password) {
+            registerFailedLogin(
+                username,
+                "Password salah!"
+            );
+            return;
+        }
+
+        if (userData.banned === true) {
+            showStatus(
+                "Akun ini telah diblokir permanen!",
+                "error"
+            );
+
+            robotError(
+                "Akun ini diblokir. Hubungi pengelola sistem jika kamu yakin ini kesalahan.",
+                "AKUN DIBLOKIR"
+            );
+
+            resetButton();
+            return;
+        }
+
+        const now = Date.now();
+        const role = String(userData.role || "guest").toLowerCase();
+
+        if (role !== "owner" && role !== "co owner") {
+            if (userData.expiredAt && now > userData.expiredAt) {
+                showStatus(
+                    "Masa aktif akun telah habis!",
+                    "error"
+                );
+
+                robotError(
+                    "Masa aktif akunmu sudah habis. Silakan hubungi pengelola.",
+                    "AKUN KEDALUWARSA"
+                );
+
+                resetButton();
+                return;
+            }
+        }
+
+        clearAttemptData(username);
+
+        localStorage.setItem("login", "true");
+        localStorage.setItem(
+            "username",
+            userData.username || username
+        );
+        localStorage.setItem(
+            "role",
+            userData.role || "guest"
+        );
+        localStorage.setItem(
+            "expiredAt",
+            String(userData.expiredAt || 0)
+        );
+
+        robot.classList.remove("eyes-red", "eyes-closed");
+
+        robotSpeak(
+            "Akses diterima!",
+            "Login berhasil. Selamat datang kembali!",
+            "normal",
+            4000
+        );
+
+        showStatus(
+            "Login berhasil! Mengalihkan ke halaman utama...",
+            "success"
+        );
+
+        loginBtn.innerHTML = `
+            <i class="fa-solid fa-check"></i>
+            <span>LOGIN BERHASIL</span>
+        `;
+
+        setTimeout(() => {
+            window.location.href = "home.html";
+        }, 1200);
+
+    } catch (error) {
+        console.error("Login error:", error);
+
+        showStatus(
+            "Koneksi bermasalah. Coba lagi beberapa saat.",
+            "error"
+        );
+
+        robotNormal(
+            "Aku tidak bisa menghubungi server. Periksa koneksi internetmu lalu coba lagi.",
+            "Koneksi bermasalah"
+        );
+
+        resetButton();
+    }
+}
+
+/* =====================================
+   EVENTS
+===================================== */
+
+form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    login();
+});
+
+usernameInput.addEventListener("input", () => {
+    const username = usernameInput.value.trim();
+
+    if (!username) {
+        attemptInfo.textContent = "";
+        attemptInfo.classList.remove("show");
+        return;
+    }
+
+    if (checkExistingLock(username)) return;
+
+    updateAttemptInfo(username);
+});
+
+usernameInput.addEventListener("blur", () => {
+    const username = usernameInput.value.trim();
+
+    if (username) {
+        checkExistingLock(username);
+    }
+});
+
+/* =====================================
+   RESTORE LOCK ON PAGE LOAD
+===================================== */
+
+function restoreLockOnLoad() {
+    const username = usernameInput.value.trim();
+
+    if (username && checkExistingLock(username)) {
+        return;
+    }
+
+    resetButton();
+}
+
+restoreLockOnLoad();
+
+robotSpeak(
+    "Halo, pengguna!",
+    "Aku DzakkBot. Aku akan menutup mata saat kamu mengetik password.",
+    "normal",
+    5000
+);
+</script>
+
+</body>
+</html>

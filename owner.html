@@ -1,0 +1,7646 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<title>Owner Panel | DzakkSystem</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+:root{
+    --bg:#050b14;
+    --panel:#091321;
+    --panel2:#0d1b2d;
+    --line:rgba(85,170,255,.15);
+    --blue:#1688ff;
+    --blue2:#0066ff;
+    --cyan:#35c7ff;
+    --text:#f4f8ff;
+    --muted:#8ea4bd;
+    --green:#20c997;
+    --amber:#ffbd45;
+    --red:#ff5c6c;
+    --shadow:0 15px 45px rgba(0,0,0,.35);
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Poppins,sans-serif;
+    background:
+        radial-gradient(circle at 20% 0%,rgba(0,119,255,.13),transparent 30%),
+        radial-gradient(circle at 100% 20%,rgba(0,190,255,.08),transparent 30%),
+        var(--bg);
+    color:var(--text);
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+button,
+input,
+select,
+textarea{
+    font-family:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+.hidden{
+    display:none!important;
+}
+
+/* LOADING */
+
+#loading{
+    position:fixed;
+    inset:0;
+    background:#050b14;
+    z-index:9999;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    gap:15px;
+}
+
+.loader{
+    width:44px;
+    height:44px;
+    border:3px solid rgba(22,136,255,.2);
+    border-top-color:var(--blue);
+    border-radius:50%;
+    animation:spin .8s linear infinite;
+}
+
+#loading p{
+    color:var(--muted);
+    font-size:13px;
+}
+
+@keyframes spin{
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+/* TOPBAR */
+
+.topbar{
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    height:72px;
+    z-index:100;
+    background:rgba(5,11,20,.78);
+    backdrop-filter:blur(18px);
+    border-bottom:1px solid var(--line);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 24px;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.brand-icon{
+    width:40px;
+    height:40px;
+    border-radius:13px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(135deg,var(--blue),#003fbd);
+    box-shadow:0 8px 25px rgba(0,102,255,.25);
+}
+
+.brand-icon i{
+    font-size:18px;
+}
+
+.brand-text h1{
+    font-size:15px;
+    font-weight:700;
+}
+
+.brand-text p{
+    color:var(--muted);
+    font-size:10px;
+    margin-top:1px;
+}
+
+.top-user{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.top-user-info{
+    text-align:right;
+}
+
+.top-user-info strong{
+    display:block;
+    font-size:12px;
+}
+
+.top-user-info span{
+    font-size:9px;
+    color:var(--cyan);
+}
+
+.user-circle{
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#102f50,#0c5db2);
+    border:1px solid rgba(53,199,255,.25);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+/* MOBILE MENU */
+
+.mobile-menu{
+    display:none;
+    width:38px;
+    height:38px;
+    border-radius:11px;
+    border:1px solid var(--line);
+    background:rgba(22,136,255,.08);
+    color:#b9d8f2;
+    align-items:center;
+    justify-content:center;
+}
+
+.mobile-menu:hover{
+    background:rgba(22,136,255,.16);
+    color:#fff;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    position:fixed;
+    left:0;
+    top:72px;
+    bottom:0;
+    width:245px;
+    padding:18px 14px;
+    border-right:1px solid var(--line);
+    background:rgba(5,11,20,.72);
+    backdrop-filter:blur(18px);
+    z-index:90;
+    overflow-y:auto;
+}
+
+.side-label{
+    font-size:9px;
+    color:#54718f;
+    text-transform:uppercase;
+    letter-spacing:1.4px;
+    padding:8px 11px;
+    margin-top:5px;
+}
+
+.nav-btn{
+    width:100%;
+    border:1px solid transparent;
+    background:transparent;
+    color:#91a7bf;
+    border-radius:12px;
+    padding:11px 12px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:5px;
+    text-align:left;
+    transition:.2s ease;
+}
+
+.nav-btn i{
+    width:18px;
+    text-align:center;
+    font-size:14px;
+}
+
+.nav-btn span{
+    font-size:12px;
+}
+
+.nav-btn:hover{
+    color:#fff;
+    background:rgba(22,136,255,.08);
+    border-color:var(--line);
+    transform:translateX(2px);
+}
+
+.nav-btn.active{
+    color:#fff;
+    background:linear-gradient(
+        90deg,
+        rgba(22,136,255,.18),
+        rgba(22,136,255,.05)
+    );
+    border-color:rgba(22,136,255,.22);
+}
+
+.nav-btn.active i{
+    color:var(--cyan);
+}
+
+.payment-btn{
+    margin-top:8px;
+    color:#fff;
+    background:linear-gradient(135deg,#0878ee,#004fc5);
+    box-shadow:0 8px 22px rgba(0,102,255,.2);
+}
+
+.payment-btn:hover{
+    transform:translateY(-1px);
+    background:linear-gradient(135deg,#1490ff,#0059d8);
+}
+
+.sidebar-overlay{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.58);
+    backdrop-filter:blur(2px);
+    z-index:80;
+}
+
+.sidebar-overlay.show{
+    display:block;
+}
+
+/* MAIN */
+
+.main{
+    margin-left:245px;
+    padding:100px 25px 35px;
+    min-height:100vh;
+}
+
+.page{
+    max-width:1200px;
+    margin:auto;
+    animation:fadeUp .35s ease;
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(8px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.page-head{
+    margin-bottom:22px;
+}
+
+.page-head h2{
+    font-size:24px;
+    font-weight:700;
+}
+
+.page-head p{
+    color:var(--muted);
+    font-size:12px;
+    margin-top:4px;
+}
+
+/* CARDS */
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:14px;
+    margin-bottom:20px;
+}
+
+.stat{
+    background:
+        linear-gradient(
+            145deg,
+            rgba(13,27,45,.96),
+            rgba(7,17,29,.96)
+        );
+    border:1px solid var(--line);
+    border-radius:17px;
+    padding:18px;
+    box-shadow:var(--shadow);
+    position:relative;
+    overflow:hidden;
+}
+
+.stat:after{
+    content:"";
+    position:absolute;
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    background:rgba(22,136,255,.08);
+    right:-30px;
+    top:-30px;
+}
+
+.stat-icon{
+    width:38px;
+    height:38px;
+    border-radius:11px;
+    background:rgba(22,136,255,.12);
+    border:1px solid rgba(22,136,255,.15);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--cyan);
+    margin-bottom:14px;
+}
+
+.stat h3{
+    font-size:25px;
+}
+
+.stat p{
+    color:var(--muted);
+    font-size:10px;
+    margin-top:2px;
+}
+
+/* PANEL */
+
+.panel{
+    background:rgba(9,19,33,.88);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:20px;
+    box-shadow:var(--shadow);
+    margin-bottom:18px;
+}
+
+.panel-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin-bottom:17px;
+}
+
+.panel-title{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.panel-title i{
+    width:35px;
+    height:35px;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--cyan);
+    background:rgba(22,136,255,.1);
+}
+
+.panel-title h3{
+    font-size:14px;
+}
+
+.panel-title p{
+    font-size:9px;
+    color:var(--muted);
+}
+
+/* FORM */
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:13px;
+}
+
+.form-group{
+    margin-bottom:3px;
+}
+
+.form-group.full{
+    grid-column:1/-1;
+}
+
+.form-group label{
+    display:block;
+    font-size:10px;
+    color:#8da5bf;
+    margin-bottom:7px;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+    border:1px solid rgba(79,148,211,.16);
+    background:#071321;
+    color:#fff;
+    border-radius:11px;
+    outline:none;
+    padding:12px 13px;
+    font-size:11px;
+    transition:.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+    border-color:rgba(22,136,255,.65);
+    box-shadow:0 0 0 3px rgba(22,136,255,.08);
+}
+
+textarea{
+    min-height:100px;
+    resize:vertical;
+}
+
+select option{
+    background:#071321;
+}
+
+/* BUTTON */
+
+.btn{
+    border:1px solid rgba(22,136,255,.25);
+    background:rgba(22,136,255,.1);
+    color:#fff;
+    padding:11px 14px;
+    border-radius:11px;
+    font-size:11px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    transition:.2s;
+}
+
+.btn:hover{
+    transform:translateY(-1px);
+    background:rgba(22,136,255,.18);
+}
+
+.btn-primary{
+    background:linear-gradient(135deg,#087df5,#0054ce);
+    border-color:transparent;
+}
+
+.btn-primary:hover{
+    background:linear-gradient(135deg,#1590ff,#0065e8);
+}
+
+.btn-green{
+    background:rgba(32,201,151,.1);
+    border-color:rgba(32,201,151,.2);
+    color:#5ff0c3;
+}
+
+.btn-amber{
+    background:rgba(255,189,69,.1);
+    border-color:rgba(255,189,69,.2);
+    color:#ffd477;
+}
+
+.btn-neutral{
+    background:rgba(142,164,189,.08);
+    border-color:rgba(142,164,189,.15);
+    color:#b8c9da;
+}
+
+.btn-small{
+    padding:8px 10px;
+    font-size:9px;
+}
+
+/* TABLE */
+
+.table-wrap{
+    width:100%;
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:750px;
+}
+
+th{
+    text-align:left;
+    color:#63809c;
+    font-size:9px;
+    text-transform:uppercase;
+    letter-spacing:.7px;
+    padding:11px 9px;
+    border-bottom:1px solid var(--line);
+}
+
+td{
+    padding:13px 9px;
+    font-size:10px;
+    border-bottom:1px solid rgba(85,170,255,.07);
+    vertical-align:middle;
+}
+
+tr:last-child td{
+    border-bottom:none;
+}
+
+.user-name{
+    display:flex;
+    align-items:center;
+    gap:9px;
+}
+
+.avatar{
+    width:32px;
+    height:32px;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(135deg,#103c67,#0750a4);
+    color:#dff5ff;
+}
+
+.user-name strong{
+    display:block;
+    font-size:10px;
+}
+
+.user-name small{
+    color:#637c96;
+    font-size:8px;
+}
+
+/* BADGES */
+
+.badge{
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    border-radius:20px;
+    padding:5px 8px;
+    font-size:8px;
+    border:1px solid rgba(22,136,255,.16);
+    background:rgba(22,136,255,.08);
+    color:#82c8ff;
+}
+
+.badge.owner{
+    color:#d8eaff;
+    background:rgba(105,155,255,.12);
+}
+
+.badge.tk{
+    color:#62d8ff;
+}
+
+.badge.admin{
+    color:#83b8ff;
+}
+
+.badge.coadmin{
+    color:#8ccaff;
+}
+
+.badge.reseller{
+    color:#35c7ff;
+    background:rgba(53,199,255,.12);
+}
+
+.badge.guest{
+    color:#a9b8c8;
+}
+
+.badge.banned{
+    color:#ffd477;
+    background:rgba(255,189,69,.1);
+}
+
+.badge.used{
+    color:#ffd477;
+    background:rgba(255,189,69,.1);
+}
+
+.badge.processed{
+    color:#5ff0c3;
+    background:rgba(32,201,151,.1);
+}
+
+/* ACTIONS */
+
+.actions{
+    display:flex;
+    gap:5px;
+    flex-wrap:wrap;
+}
+
+.icon-btn{
+    width:31px;
+    height:31px;
+    border-radius:9px;
+    border:1px solid rgba(22,136,255,.15);
+    background:rgba(22,136,255,.07);
+    color:#a6c9e8;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:11px;
+}
+
+.icon-btn:hover{
+    color:#fff;
+    background:rgba(22,136,255,.16);
+}
+
+.icon-btn.amber{
+    color:#ffd477;
+}
+
+/* REDEEM */
+
+.redeem-item{
+    padding:15px;
+    border:1px solid rgba(85,170,255,.1);
+    background:rgba(5,14,25,.55);
+    border-radius:14px;
+    margin-bottom:9px;
+    transition:.2s;
+}
+
+.redeem-item:hover{
+    border-color:rgba(22,136,255,.25);
+    transform:translateY(-1px);
+}
+
+.redeem-item.locked{
+    opacity:.8;
+}
+
+.redeem-top{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:10px;
+}
+
+.redeem-code{
+    font-family:monospace;
+    font-size:14px;
+    letter-spacing:1px;
+    color:#fff;
+}
+
+.redeem-info{
+    color:var(--muted);
+    font-size:9px;
+    margin-top:5px;
+    line-height:1.8;
+}
+
+.redeem-info strong{
+    color:#dcecff;
+}
+
+.redeem-actions{
+    margin-top:11px;
+    display:flex;
+    gap:7px;
+    flex-wrap:wrap;
+}
+
+/* SUGGESTION */
+
+.suggestion{
+    padding:16px;
+    border:1px solid var(--line);
+    border-radius:14px;
+    background:rgba(5,14,25,.5);
+    margin-bottom:10px;
+}
+
+.suggestion-head{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    margin-bottom:8px;
+}
+
+.suggestion-head strong{
+    font-size:11px;
+}
+
+.suggestion-head span{
+    color:#607993;
+    font-size:8px;
+}
+
+.suggestion p{
+    font-size:10px;
+    color:#b8c7d8;
+    line-height:1.7;
+}
+
+/* EMPTY */
+
+.empty{
+    padding:35px 15px;
+    text-align:center;
+    color:#617a94;
+}
+
+.empty i{
+    font-size:25px;
+    margin-bottom:10px;
+}
+
+.empty p{
+    font-size:10px;
+}
+
+/* MODAL */
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.65);
+    backdrop-filter:blur(7px);
+    z-index:500;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:18px;
+}
+
+.modal-box{
+    width:100%;
+    max-width:470px;
+    max-height:90vh;
+    overflow-y:auto;
+    background:#091522;
+    border:1px solid rgba(85,170,255,.18);
+    border-radius:20px;
+    box-shadow:0 25px 80px rgba(0,0,0,.55);
+    padding:20px;
+    animation:modalIn .22s ease;
+}
+
+@keyframes modalIn{
+    from{
+        opacity:0;
+        transform:scale(.96) translateY(8px);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1) translateY(0);
+    }
+}
+
+.modal-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:17px;
+}
+
+.modal-head h3{
+    font-size:14px;
+}
+
+.close{
+    width:32px;
+    height:32px;
+    border-radius:9px;
+    border:1px solid var(--line);
+    background:rgba(22,136,255,.07);
+    color:#9eb7cf;
+}
+
+.close:hover{
+    color:#fff;
+}
+
+.target-info{
+    padding:12px;
+    border-radius:12px;
+    background:rgba(22,136,255,.06);
+    border:1px solid rgba(22,136,255,.1);
+    margin-bottom:15px;
+}
+
+.target-info strong{
+    font-size:12px;
+}
+
+.target-info p{
+    color:var(--muted);
+    font-size:9px;
+    margin-top:2px;
+}
+
+/* ROLE BUTTONS */
+
+.role-buttons{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:8px;
+}
+
+.role-btn{
+    padding:13px 10px;
+    border-radius:12px;
+    border:1px solid rgba(22,136,255,.15);
+    background:#071321;
+    color:#c5d8eb;
+    text-align:left;
+    transition:.2s;
+}
+
+.role-btn:hover{
+    border-color:rgba(22,136,255,.5);
+    background:rgba(22,136,255,.08);
+}
+
+.role-btn i{
+    color:var(--cyan);
+    margin-right:7px;
+}
+
+.role-btn strong{
+    display:block;
+    font-size:10px;
+}
+
+.role-btn small{
+    color:#607993;
+    font-size:8px;
+}
+
+/* REDEEM CONFIRM */
+
+.reward-preview{
+    padding:15px;
+    border-radius:14px;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(22,136,255,.11),
+            rgba(53,199,255,.04)
+        );
+    border:1px solid rgba(22,136,255,.18);
+    margin-bottom:15px;
+}
+
+.reward-preview-label{
+    color:#6d8aa5;
+    font-size:8px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+}
+
+.reward-preview-name{
+    color:#fff;
+    font-size:15px;
+    font-weight:600;
+    margin-top:5px;
+}
+
+.reward-preview-detail{
+    color:#8fa9c1;
+    font-size:9px;
+    line-height:1.7;
+    margin-top:4px;
+}
+
+.modal-actions{
+    display:flex;
+    gap:8px;
+    margin-top:15px;
+}
+
+.modal-actions .btn{
+    flex:1;
+}
+
+/* TOAST */
+
+#toast{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    z-index:1000;
+    width:min(350px,calc(100vw - 40px));
+    padding:13px 15px;
+    border-radius:13px;
+    background:#0b1b2b;
+    border:1px solid rgba(22,136,255,.25);
+    box-shadow:0 15px 40px rgba(0,0,0,.4);
+    transform:translateY(100px);
+    opacity:0;
+    pointer-events:none;
+    transition:.25s;
+}
+
+#toast.show{
+    transform:translateY(0);
+    opacity:1;
+}
+
+.toast-inner{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.toast-inner i{
+    color:var(--cyan);
+}
+
+.toast-inner span{
+    font-size:10px;
+    color:#d7e6f5;
+}
+
+/* ACCESS APK STYLING */
+
+.access-apk-layout{
+    display:grid;
+    grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);
+    gap:16px;
+}
+
+.access-apk-card{
+    position:relative;
+}
+
+.access-apk-note{
+    padding:12px 13px;
+    border-radius:12px;
+    background:rgba(22,136,255,.055);
+    border:1px solid rgba(22,136,255,.12);
+    color:#88a5bf;
+    font-size:9px;
+    line-height:1.75;
+    margin-bottom:15px;
+}
+
+.access-apk-note i{
+    color:var(--cyan);
+    margin-right:5px;
+}
+
+.access-apk-section{
+    padding:15px;
+    border:1px solid rgba(85,170,255,.09);
+    border-radius:14px;
+    background:rgba(5,14,25,.38);
+    margin-bottom:12px;
+}
+
+.access-apk-section:last-child{
+    margin-bottom:0;
+}
+
+.access-apk-section-title{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:11px;
+}
+
+.access-apk-section-title i{
+    width:30px;
+    height:30px;
+    border-radius:9px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:rgba(22,136,255,.09);
+    color:var(--cyan);
+    font-size:11px;
+}
+
+.access-apk-section-title strong{
+    display:block;
+    font-size:11px;
+}
+
+.access-apk-section-title span{
+    display:block;
+    color:#627d98;
+    font-size:8px;
+    margin-top:2px;
+}
+
+.access-logo-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:8px;
+}
+
+.access-logo-option{
+    min-height:70px;
+    padding:9px 6px;
+    border-radius:12px;
+    border:1px solid rgba(85,170,255,.11);
+    background:#071321;
+    color:#8da6bf;
+    transition:.2s ease;
+}
+
+.access-logo-option:hover{
+    border-color:rgba(22,136,255,.4);
+    color:#fff;
+    transform:translateY(-1px);
+}
+
+.access-logo-option.active{
+    border-color:rgba(53,199,255,.55);
+    background:rgba(22,136,255,.1);
+    color:#fff;
+    box-shadow:0 0 0 1px rgba(53,199,255,.08);
+}
+
+.access-logo-option i{
+    display:block;
+    font-size:19px;
+    margin-bottom:6px;
+}
+
+.access-logo-option span{
+    display:block;
+    font-size:8px;
+}
+
+.access-color-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:8px;
+}
+
+.access-color-option{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    padding:9px 8px;
+    border-radius:10px;
+    border:1px solid rgba(85,170,255,.1);
+    background:#071321;
+    color:#91a8be;
+    font-size:8px;
+    transition:.2s ease;
+}
+
+.access-color-option:hover{
+    border-color:rgba(22,136,255,.4);
+    color:#fff;
+}
+
+.access-color-option.active{
+    color:#fff;
+    border-color:rgba(53,199,255,.55);
+    background:rgba(22,136,255,.08);
+}
+
+.access-color-dot{
+    width:16px;
+    height:16px;
+    min-width:16px;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,.18);
+    box-shadow:0 0 0 2px rgba(255,255,255,.025);
+}
+
+.access-toggle-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding:12px 13px;
+    border-radius:12px;
+    border:1px solid rgba(85,170,255,.09);
+    background:rgba(5,14,25,.35);
+}
+
+.access-toggle-copy strong{
+    display:block;
+    font-size:10px;
+}
+
+.access-toggle-copy span{
+    display:block;
+    color:#637d97;
+    font-size:8px;
+    margin-top:3px;
+    line-height:1.5;
+}
+
+.access-switch{
+    position:relative;
+    width:44px;
+    min-width:44px;
+    height:24px;
+}
+
+.access-switch input{
+    position:absolute;
+    opacity:0;
+    width:0;
+    height:0;
+}
+
+.access-switch-track{
+    position:absolute;
+    inset:0;
+    border-radius:20px;
+    background:#182638;
+    border:1px solid rgba(255,255,255,.08);
+    transition:.2s;
+    cursor:pointer;
+}
+
+.access-switch-track:before{
+    content:"";
+    position:absolute;
+    width:18px;
+    height:18px;
+    left:2px;
+    top:2px;
+    border-radius:50%;
+    background:#71849a;
+    transition:.2s;
+}
+
+.access-switch input:checked + .access-switch-track{
+    background:rgba(22,136,255,.28);
+    border-color:rgba(53,199,255,.35);
+}
+
+.access-switch input:checked + .access-switch-track:before{
+    transform:translateX(20px);
+    background:#53d7ff;
+    box-shadow:0 0 12px rgba(53,199,255,.4);
+}
+
+.access-preview-wrap{
+    position:relative;
+    min-height:380px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    border-radius:16px;
+    background:
+        radial-gradient(circle at 50% 35%,rgba(22,136,255,.08),transparent 42%),
+        #050c16;
+    border:1px solid rgba(85,170,255,.08);
+    overflow:hidden;
+}
+
+.access-preview-backdrop{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,.28);
+    pointer-events:none;
+}
+
+.access-preview-box{
+    position:relative;
+    z-index:1;
+    width:min(360px,100%);
+    padding:25px 20px 22px;
+    border-radius:18px;
+    background:rgba(9,18,31,.97);
+    border:1px solid rgba(255,255,255,.09);
+    box-shadow:0 24px 60px rgba(0,0,0,.5);
+    text-align:center;
+}
+
+.access-preview-logo{
+    width:58px;
+    height:58px;
+    border-radius:17px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:0 auto 14px;
+    color:#fff;
+    font-size:23px;
+    box-shadow:0 12px 28px rgba(0,0,0,.22);
+}
+
+.access-preview-title{
+    font-size:16px;
+    line-height:1.35;
+    font-weight:700;
+    word-break:break-word;
+}
+
+.access-preview-description{
+    margin-top:7px;
+    font-size:9px;
+    line-height:1.75;
+    word-break:break-word;
+    opacity:.88;
+}
+
+.access-preview-lock{
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    margin-top:15px;
+    padding:5px 8px;
+    border-radius:20px;
+    border:1px solid rgba(255,255,255,.08);
+    background:rgba(255,255,255,.035);
+    color:#728ba3;
+    font-size:7px;
+}
+
+.access-preview-off{
+    opacity:.42;
+}
+
+.access-status-list{
+    margin-top:13px;
+}
+
+.access-status-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    padding:9px 0;
+    border-bottom:1px solid rgba(85,170,255,.06);
+    font-size:9px;
+}
+
+.access-status-row:last-child{
+    border-bottom:0;
+}
+
+.access-status-row span{
+    color:#627b95;
+}
+
+.access-status-row strong{
+    color:#cfe2f4;
+    font-size:9px;
+}
+
+.access-status-online{
+    color:#5ff0c3!important;
+}
+
+.access-status-offline{
+    color:#ff9eaa!important;
+}
+
+.access-help-list{
+    margin:0;
+    padding-left:17px;
+    color:#7892ab;
+    font-size:8px;
+    line-height:1.9;
+}
+
+.access-help-list strong{
+    color:#bdd4e9;
+}
+
+.access-actions{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-top:13px;
+}
+
+.access-actions .btn{
+    flex:1;
+    min-width:120px;
+}
+
+.access-danger-btn{
+    color:#ff8d9a;
+    background:rgba(255,92,108,.08);
+    border-color:rgba(255,92,108,.18);
+}
+
+.access-danger-btn:hover{
+    background:rgba(255,92,108,.14);
+}
+
+@media(max-width:950px){
+    .access-apk-layout{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:600px){
+    .access-logo-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .access-color-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .access-preview-wrap{
+        min-height:330px;
+        padding:12px;
+    }
+
+    .access-preview-box{
+        padding:21px 15px 18px;
+    }
+}
+
+@media(max-width:900px){
+    .sidebar{
+        transform:translateX(-105%);
+        transition:transform .25s ease;
+        box-shadow:20px 0 60px rgba(0,0,0,.45);
+    }
+
+    .sidebar.open{
+        transform:translateX(0);
+    }
+
+    .sidebar-overlay{
+        display:block;
+        opacity:0;
+        visibility:hidden;
+        transition:.25s ease;
+    }
+
+    .sidebar-overlay.show{
+        opacity:1;
+        visibility:visible;
+    }
+
+    .main{
+        margin-left:0;
+        padding:92px 15px 30px;
+    }
+
+    .mobile-menu{
+        display:flex;
+    }
+
+    .topbar{
+        padding:0 14px;
+    }
+
+    .brand{
+        margin-left:8px;
+    }
+
+    .top-user-info{
+        display:none;
+    }
+
+    .grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:600px){
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .form-group.full{
+        grid-column:auto;
+    }
+
+    .role-buttons{
+        grid-template-columns:1fr;
+    }
+
+    .page-head h2{
+        font-size:20px;
+    }
+
+    .panel{
+        padding:15px;
+    }
+
+    .grid{
+        gap:9px;
+    }
+
+    .stat{
+        padding:14px;
+    }
+
+    .stat h3{
+        font-size:21px;
+    }
+
+    .redeem-top{
+        flex-direction:column;
+    }
+
+    .modal{
+        padding:10px;
+    }
+
+    .modal-box{
+        padding:16px;
+        border-radius:17px;
+    }
+
+    .modal-actions{
+        flex-direction:column;
+    }
+}
+
+/* GLOBAL SENDER */
+.global-sender-empty{
+    min-height:330px;display:flex;align-items:center;justify-content:center;
+    flex-direction:column;text-align:center;gap:12px;padding:30px 18px;
+    border:1px dashed rgba(85,170,255,.28);border-radius:22px;
+    background:rgba(8,20,36,.42)
+}
+.global-sender-big-icon{
+    width:76px;height:76px;border-radius:24px;display:flex;align-items:center;justify-content:center;
+    font-size:29px;color:#9bdcff;background:linear-gradient(145deg,rgba(22,136,255,.2),rgba(53,199,255,.06));
+    border:1px solid rgba(53,199,255,.25);box-shadow:0 12px 35px rgba(0,102,255,.12)
+}
+
+.global-sender-empty h3{font-size:19px}
+.global-sender-empty p{font-size:12px;color:var(--muted)}
+.global-sender-count{font-size:13px;color:#9bdcff;font-weight:600}
+.global-sender-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.global-sender-card{padding:17px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,rgba(13,27,45,.88),rgba(6,15,27,.85));box-shadow:var(--shadow)}
+.global-sender-card-head{display:flex;align-items:center;gap:11px;margin-bottom:15px}
+.global-sender-card-logo{width:43px;height:43px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:rgba(22,136,255,.14);color:#80ceff;font-size:18px}
+.global-sender-card-head h3{font-size:13px}.global-sender-card-head p{font-size:10px;color:var(--muted);margin-top:3px}
+.global-sender-number{font-size:15px;font-weight:600;overflow-wrap:anywhere;margin:8px 0}
+.global-sender-meta{font-size:11px;color:var(--muted);line-height:1.8}
+.global-sender-status{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:999px;font-size:10px;font-weight:700;margin-top:9px}
+.global-sender-status.active{color:#71f0be;background:rgba(32,201,151,.12);border:1px solid rgba(32,201,151,.22)}
+.global-sender-status.cooldown{color:#ffd17a;background:rgba(255,189,69,.12);border:1px solid rgba(255,189,69,.22)}
+.global-sender-card-actions{display:flex;justify-content:flex-end;margin-top:13px}
+.global-sender-delete{border:1px solid rgba(255,92,108,.25);background:rgba(255,92,108,.08);color:#ff8a96;padding:8px 10px;border-radius:10px;font-size:11px}
+.global-sender-modal{position:fixed;inset:0;z-index:3000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(0,5,14,.78);backdrop-filter:blur(12px)}
+.global-sender-modal.hidden{display:none!important}
+.global-sender-modal-box{width:min(100%,440px);max-height:90vh;overflow-y:auto;padding:22px;border-radius:22px;border:1px solid rgba(85,170,255,.24);background:linear-gradient(145deg,#0d1b2d,#050b14);box-shadow:0 25px 80px rgba(0,0,0,.5)}
+.global-sender-modal-head{display:flex;align-items:center;gap:11px;margin-bottom:20px}
+.global-sender-modal-head .global-sender-big-icon{width:48px;height:48px;border-radius:15px;font-size:19px;flex-shrink:0}
+.global-sender-modal-head h3{font-size:15px}.global-sender-modal-head p{font-size:10px;color:var(--muted);margin-top:3px}
+.global-sender-close{margin-left:auto;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#b8cbe0;font-size:15px;flex-shrink:0}
+.global-sender-phone-row{display:grid;grid-template-columns:minmax(0,1.5fr) 82px minmax(0,1fr);gap:9px}
+.global-sender-phone-row select,.global-sender-phone-row input{width:100%;min-width:0;padding:12px 10px;border:1px solid rgba(85,170,255,.2);border-radius:12px;background:#081321;color:#fff;outline:none;font-size:12px}
+.global-sender-phone-row select:focus,.global-sender-phone-row input:focus{border-color:var(--blue)}
+.global-sender-help{font-size:10px;color:var(--muted);line-height:1.7;margin:9px 0 17px}
+.global-sender-submit{width:100%;justify-content:center;margin-top:5px}
+.global-sender-progress{height:7px;background:rgba(85,170,255,.12);border-radius:999px;overflow:hidden;margin:18px 0 10px}
+.global-sender-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:999px;transition:width .1s linear}
+.global-sender-loading{text-align:center;padding:20px 5px}
+.global-sender-loading .spin-icon{font-size:35px;color:#70caff;margin-bottom:14px}
+.global-sender-loading h3{font-size:16px;margin-bottom:7px}.global-sender-loading p{font-size:11px;color:var(--muted)}
+.global-sender-success{text-align:center;padding:15px 4px 5px}
+.global-sender-success .success-icon{width:70px;height:70px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 15px;background:rgba(32,201,151,.12);border:1px solid rgba(32,201,151,.35);color:#42e6ad;font-size:30px}
+.global-sender-success h3{font-size:17px;margin-bottom:7px}.global-sender-success p{font-size:11px;color:var(--muted);line-height:1.7}
+.global-sender-code{margin:15px 0;padding:13px;border-radius:12px;background:rgba(22,136,255,.1);border:1px solid rgba(53,199,255,.2);font-size:18px;letter-spacing:1.4px;font-weight:700;color:#9bdcff}
+@media(max-width:520px){.global-sender-phone-row{grid-template-columns:minmax(0,1fr) 82px}.global-sender-phone-row input:last-child{grid-column:1 / -1}.global-sender-modal-box{padding:17px}.global-sender-empty{min-height:290px}}
+
+/* ===== CREATE ACCOUNT RESULT CARD ===== */
+.create-result{
+    margin-top:16px;
+    padding:16px;
+    border-radius:16px;
+    background:
+        linear-gradient(145deg,rgba(22,136,255,.12),rgba(53,199,255,.04));
+    border:1px solid rgba(53,199,255,.28);
+    box-shadow:0 12px 35px rgba(0,102,255,.12);
+    animation:fadeUp .3s ease;
+}
+
+.create-result-head{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:12px;
+}
+
+.create-result-head .create-result-icon{
+    width:38px;
+    height:38px;
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(135deg,#20c997,#0d8f6a);
+    color:#fff;
+    font-size:17px;
+    flex-shrink:0;
+    box-shadow:0 8px 20px rgba(32,201,151,.25);
+}
+
+.create-result-head h4{
+    font-size:13px;
+    font-weight:700;
+    color:#eafff7;
+}
+
+.create-result-head p{
+    font-size:9px;
+    color:#7fe0bd;
+    margin-top:1px;
+}
+
+.create-result-body{
+    padding:13px 14px;
+    border-radius:12px;
+    background:rgba(5,14,25,.6);
+    border:1px solid rgba(85,170,255,.12);
+    font-family:monospace;
+    font-size:11px;
+    line-height:1.9;
+    color:#d7e9fb;
+    white-space:pre-wrap;
+    word-break:break-word;
+    user-select:text;
+}
+
+.create-result-body .cr-label{
+    color:#6d8aa5;
+}
+
+.create-result-body .cr-value{
+    color:#8fdcff;
+    font-weight:600;
+}
+
+.create-result-body .cr-highlight{
+    color:#5ff0c3;
+    font-weight:700;
+}
+
+.create-result-body .cr-footer{
+    display:block;
+    margin-top:8px;
+    padding-top:8px;
+    border-top:1px dashed rgba(85,170,255,.15);
+    color:#7c93aa;
+    font-size:10px;
+}
+
+.create-result-actions{
+    display:flex;
+    gap:8px;
+    margin-top:13px;
+    flex-wrap:wrap;
+}
+
+.create-result-actions .btn{
+    flex:1;
+    min-width:130px;
+}
+
+.btn-copy{
+    background:linear-gradient(135deg,#087df5,#0054ce);
+    border-color:transparent;
+    color:#fff;
+}
+
+.btn-copy:hover{
+    background:linear-gradient(135deg,#1590ff,#0065e8);
+}
+
+.btn-copy.copied{
+    background:linear-gradient(135deg,#20c997,#0d8f6a);
+}
+
+@media(max-width:600px){
+    .create-result-actions .btn{
+        min-width:100%;
+    }
+}
+
+ </style>
+</head>
+
+<body>
+
+<div id="loading">
+    <div class="loader"></div>
+    <p>Memeriksa akses panel...</p>
+</div>
+
+<header class="topbar">
+
+    <div style="display:flex;align-items:center;">
+
+        <button
+            class="mobile-menu"
+            onclick="toggleSidebar()">
+
+            <i class="fa-solid fa-bars"></i>
+
+        </button>
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                <i class="fa-solid fa-crown"></i>
+            </div>
+
+            <div class="brand-text">
+                <h1>DzakkSystem</h1>
+                <p>Management Panel</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="top-user">
+
+        <div class="top-user-info">
+            <strong id="topUsername">Loading...</strong>
+            <span id="topRole">...</span>
+        </div>
+
+        <div class="user-circle">
+            <i class="fa-solid fa-user-shield"></i>
+        </div>
+
+    </div>
+
+</header>
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="side-label">
+        Management
+    </div>
+
+    <button
+        class="nav-btn active"
+        data-page="dashboard"
+        onclick="showPage('dashboard')">
+
+        <i class="fa-solid fa-chart-pie"></i>
+        <span>Dashboard</span>
+
+    </button>
+
+    <button
+        class="nav-btn"
+        data-page="users"
+        onclick="showPage('users')">
+
+        <i class="fa-solid fa-users"></i>
+        <span>Kelola Akun</span>
+
+    </button>
+
+    <button
+        class="nav-btn"
+        data-page="redeem"
+        onclick="showPage('redeem')">
+
+        <i class="fa-solid fa-ticket"></i>
+        <span>Kode Redeem</span>
+
+    </button>
+
+    <button
+        class="nav-btn"
+        data-page="suggestions"
+        onclick="showPage('suggestions')">
+
+        <i class="fa-solid fa-comments"></i>
+        <span>Saran User</span>
+
+    </button>
+
+    <button
+        class="nav-btn"
+        data-page="system"
+        onclick="showPage('system')">
+
+        <i class="fa-solid fa-circle-info"></i>
+        <span>System Info</span>
+
+    </button>
+
+    <button
+        class="nav-btn"
+        data-page="global-sender"
+        onclick="showPage('global-sender')">
+        <i class="fa-solid fa-earth-asia"></i>
+        <span>Add Global Sender</span>
+    </button>
+
+    <button
+        class="nav-btn"
+        data-page="access-apk"
+        onclick="showPage('access-apk')">
+
+        <i class="fa-solid fa-shield-halved"></i>
+        <span>Access APK</span>
+
+    </button>
+
+    <div class="side-label">
+        Owner
+    </div>
+
+    <button
+        id="paymentNav"
+        class="nav-btn payment-btn"
+        onclick="openPayment()">
+
+        <i class="fa-solid fa-wallet"></i>
+        <span>Payment</span>
+
+    </button>
+
+    <button
+        class="nav-btn"
+        onclick="location.href='home.html'">
+
+        <i class="fa-solid fa-house"></i>
+        <span>Kembali ke Home</span>
+
+    </button>
+
+</aside>
+
+<div
+    class="sidebar-overlay"
+    id="sidebarOverlay"
+    onclick="closeSidebar()">
+</div>
+
+<main class="main">
+
+<section class="page" id="page-dashboard">
+
+    <div class="page-head">
+        <h2>Dashboard</h2>
+        <p>Panel kontrol DzakkSystem.</p>
+    </div>
+
+    <div class="grid">
+
+        <div class="stat">
+            <div class="stat-icon">
+                <i class="fa-solid fa-users"></i>
+            </div>
+
+            <h3 id="statUsers">0</h3>
+            <p>Total Akun</p>
+        </div>
+
+        <div class="stat">
+            <div class="stat-icon">
+                <i class="fa-solid fa-user-check"></i>
+            </div>
+
+            <h3 id="statActive">0</h3>
+            <p>Akun Aktif</p>
+        </div>
+
+        <div class="stat">
+            <div class="stat-icon">
+                <i class="fa-solid fa-ticket"></i>
+            </div>
+
+            <h3 id="statRedeem">0</h3>
+            <p>Redeem Tersedia</p>
+        </div>
+
+        <div class="stat">
+            <div class="stat-icon">
+                <i class="fa-solid fa-clock"></i>
+            </div>
+
+            <h3 id="statPending">0</h3>
+            <p>Redeem Pending</p>
+        </div>
+
+    </div>
+
+    <div class="panel">
+
+        <div class="panel-head">
+
+            <div class="panel-title">
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+                <div>
+                    <h3>Status Akses</h3>
+                    <p>Hak akses akun yang sedang digunakan</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div id="accessInfo"></div>
+
+    </div>
+
+    <div class="panel">
+
+        <div class="panel-head">
+
+            <div class="panel-title">
+
+                <i class="fa-solid fa-bolt"></i>
+
+                <div>
+                    <h3>Aksi Cepat</h3>
+                    <p>Fitur yang tersedia untuk role ini</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="actions">
+
+            <button
+                class="btn btn-primary"
+                onclick="showPage('users')">
+
+                <i class="fa-solid fa-user-plus"></i>
+                Kelola Akun
+
+            </button>
+
+            <button
+                class="btn"
+                onclick="showPage('redeem')">
+
+                <i class="fa-solid fa-ticket"></i>
+                Redeem
+
+            </button>
+
+            <button
+                class="btn"
+                onclick="showPage('suggestions')">
+
+                <i class="fa-solid fa-comments"></i>
+                Lihat Saran
+
+            </button>
+
+            <button
+                class="btn"
+                onclick="showPage('system')">
+
+                <i class="fa-solid fa-circle-info"></i>
+                System Info
+
+            </button>
+
+            <button
+                id="quickPayment"
+                class="btn btn-primary"
+                onclick="openPayment()">
+
+                <i class="fa-solid fa-wallet"></i>
+                Payment
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="page hidden" id="page-users">
+
+    <div class="page-head">
+        <h2>Kelola Akun</h2>
+        <p>Buat akun, ubah role, dan kelola status akun.</p>
+    </div>
+
+    <div class="panel">
+
+        <div class="panel-head">
+
+            <div class="panel-title">
+
+                <i class="fa-solid fa-user-plus"></i>
+
+                <div>
+                    <h3>Buat Akun Baru</h3>
+                    <p>Tambahkan pengguna baru ke sistem</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+
+                <label>Username</label>
+
+                <input
+                    id="newUsername"
+                    type="text"
+                    placeholder="Masukkan username"
+                    autocomplete="off">
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Password</label>
+
+                <input
+                    id="newPassword"
+                    type="text"
+                    placeholder="Masukkan password"
+                    autocomplete="off">
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Role</label>
+
+                <select id="newRole">
+
+                    <option value="guest">Guest</option>
+                    <option value="reseller">Reseller</option>
+                    <option value="admin">Admin</option>
+                    <option value="co admin">Co Admin</option>
+                    <option value="tk">tk</option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Masa Aktif Akun (Durasi)</label>
+
+                <select id="accountDays">
+
+                    <option value="3">3 Hari</option>
+                    <option value="7">7 Hari</option>
+                    <option value="15">15 Hari</option>
+                    <option value="30">30 Hari</option>
+                    <option value="0">Permanen (Tanpa Expired)</option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group full">
+
+                <button
+                    class="btn btn-primary"
+                    onclick="createUser()">
+
+                    <i class="fa-solid fa-user-plus"></i>
+                    Tambahkan Akun
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <div id="createResultCard" class="create-result hidden">
+            <div class="create-result-head">
+                <div class="create-result-icon">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <div>
+                    <h4>Akun Berhasil Dibuat 🎉</h4>
+                    <p>Salin detail akun di bawah ini</p>
+                </div>
+            </div>
+
+            <div class="create-result-body" id="createResultBody"></div>
+
+            <div class="create-result-actions">
+                <button
+                    class="btn btn-copy"
+                    id="copyAccountBtn"
+                    onclick="copyCreatedAccount()">
+                    <i class="fa-solid fa-copy"></i>
+                    Salin Semua
+                </button>
+                <button
+                    class="btn btn-neutral"
+                    onclick="hideCreateResult()">
+                    <i class="fa-solid fa-xmark"></i>
+                    Tutup
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="panel">
+
+        <div class="panel-head">
+
+            <div class="panel-title">
+
+                <i class="fa-solid fa-users"></i>
+
+                <div>
+                    <h3>Daftar Akun</h3>
+                    <p>Semua akun yang tersimpan</p>
+                </div>
+
+            </div>
+
+            <button
+                class="btn btn-small"
+                onclick="loadUsers()">
+
+                <i class="fa-solid fa-rotate"></i>
+                Refresh
+
+            </button>
+
+        </div>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Akun</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>Expired</th>
+                        <th>Aksi</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="usersTable"></tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="page hidden" id="page-redeem">
+
+    <div class="page-head">
+        <h2>Kode Redeem</h2>
+        <p>Buat dan proses kode redeem user.</p>
+    </div>
+
+    <div class="panel">
+
+        <div class="panel-head">
+
+            <div class="panel-title">
+
+                <i class="fa-solid fa-ticket"></i>
+
+                <div>
+                    <h3>Buat Kode Redeem</h3>
+                    <p>Reward tersimpan di dalam kode</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+
+                <label>Kode Redeem</label>
+
+                <input
+                    id="redeemCode"
+                    type="text"
+                    placeholder="Contoh: DZK1212WAY"
+                    autocomplete="off">
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Reward</label>
+
+                <select id="redeemReward">
+
+                    <option value="tk5">
+                        tk 5 Hari
+                    </option>
+
+                    <option value="coadmin10">
+                        Co Admin 10 Hari
+                    </option>
+
+                    <option value="admin10">
+                        Admin 10 Hari
+                    </option>
+
+                    <option value="free">
+                        Free Access
+                    </option>
+
+                    <option value="tk_permanent">
+                        Permanen tk
+                    </option>
+
+                    <option value="coadmin_permanent">
+                        Permanen Co Admin
+                    </option>
+
+                    <option value="admin_permanent">
+                        Permanen Admin
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group full">
+
+                <button
+                    class="btn btn-primary"
+                    onclick="createRedeem()">
+
+                    <i class="fa-solid fa-plus"></i>
+                    Tambahkan Kode Redeem
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="panel">
+
+        <div class="panel-head">
+
+            <div class="panel-title">
+
+                <i class="fa-solid fa-list-check"></i>
+
+                <div>
+                    <h3>Redeem Request</h3>
+                    <p>User yang sudah menggunakan kode</p>
+                </div>
+
+            </div>
+
+            <button
+                class="btn btn-small"
+                onclick="loadRedeems()">
+
+                <i class="fa-solid fa-rotate"></i>
+                Refresh
+
+            </button>
+
+        </div>
+
+        <div id="redeemList"></div>
+
+    </div>
+
+</section>
+
+<section class="page hidden" id="page-suggestions">
+
+    <div class="page-head">
+        <h2>Saran User</h2>
+        <p>Lihat masukan yang dikirim pengguna.</p>
+    </div>
+
+    <div class="panel">
+
+        <div class="panel-head">
+
+            <div class="panel-title">
+
+                <i class="fa-solid fa-comments"></i>
+
+                <div>
+                    <h3>Inbox Saran</h3>
+                    <p>Data dari user_suggestions</p>
+                </div>
+
+            </div>
+
+            <button
+                class="btn btn-small"
+                onclick="loadSuggestions()">
+
+                <i class="fa-solid fa-rotate"></i>
+                Refresh
+
+            </button>
+
+        </div>
+
+        <div id="suggestionList"></div>
+
+    </div>
+
+</section>
+
+<section class="page hidden" id="page-system">
+
+    <div class="page-head">
+        <h2>System Info</h2>
+        <p>Informasi yang ditampilkan kepada pengguna.</p>
+    </div>
+
+    <div class="panel">
+
+        <div class="panel-head">
+
+            <div class="panel-title">
+
+                <i class="fa-solid fa-circle-info"></i>
+
+                <div>
+                    <h3>Tambah Info</h3>
+                    <p>Update informasi global DzakkSystem</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Isi Informasi</label>
+
+            <textarea
+                id="systemInfo"
+                placeholder="Tulis informasi yang ingin ditampilkan..."></textarea>
+
+        </div>
+
+        <div style="margin-top:12px;">
+
+            <button
+                class="btn btn-primary"
+                onclick="saveSystemInfo()">
+
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+                Simpan Info
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="panel">
+
+        <div class="panel-head">
+
+            <div class="panel-title">
+
+                <i class="fa-solid fa-eye"></i>
+
+                <div>
+                    <h3>Info Saat Ini</h3>
+                    <p>Data yang tersimpan di Firebase</p>
+                </div>
+
+            </div>
+
+            <button
+                class="btn btn-small"
+                onclick="loadSystemInfo()">
+
+                <i class="fa-solid fa-rotate"></i>
+                Refresh
+
+            </button>
+
+        </div>
+
+        <div
+            id="currentSystemInfo"
+            class="empty">
+
+            <i class="fa-solid fa-spinner fa-spin"></i>
+
+            <p>Memuat...</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================================================
+     ACCESS APK PAGE
+========================================================= -->
+
+<section class="page hidden" id="page-access-apk">
+
+    <div class="page-head">
+
+        <h2>Access APK</h2>
+
+        <p>
+            Atur box peringatan yang akan dibaca oleh index.html.
+            Owner tetap dapat masuk, sedangkan role lain dapat dikunci.
+        </p>
+
+    </div>
+
+    <div class="access-apk-layout">
+
+        <div class="access-apk-card">
+
+            <div class="panel">
+
+                <div class="panel-head">
+
+                    <div class="panel-title">
+
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                        <div>
+                            <h3>Pengaturan Access APK</h3>
+                            <p>Logo, judul, deskripsi, warna, dan lock screen</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="access-apk-note">
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                    Konfigurasi ini disimpan di Firebase pada node
+                    <strong>access_apk</strong>. Nantinya index.html
+                    dapat membaca data yang sama untuk menampilkan box
+                    secara realtime.
+
+                </div>
+
+                <!-- LOGO -->
+
+                <div class="access-apk-section">
+
+                    <div class="access-apk-section-title">
+
+                        <i class="fa-solid fa-icons"></i>
+
+                        <div>
+                            <strong>Logo</strong>
+                            <span>Pilih logo Font Awesome untuk box.</span>
+                        </div>
+
+                    </div>
+
+                    <div class="access-logo-grid" id="accessLogoGrid">
+
+                        <button
+                            type="button"
+                            class="access-logo-option active"
+                            data-access-icon="fa-triangle-exclamation"
+                            onclick="selectAccessLogo(this)">
+
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                            <span>Warning</span>
+
+                        </button>
+
+                        <button
+                            type="button"
+                            class="access-logo-option"
+                            data-access-icon="fa-screwdriver-wrench"
+                            onclick="selectAccessLogo(this)">
+
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                            <span>Perbaikan</span>
+
+                        </button>
+
+                        <button
+                            type="button"
+                            class="access-logo-option"
+                            data-access-icon="fa-circle-xmark"
+                            onclick="selectAccessLogo(this)">
+
+                            <i class="fa-solid fa-circle-xmark"></i>
+                            <span>Rusak</span>
+
+                        </button>
+
+                        <button
+                            type="button"
+                            class="access-logo-option"
+                            data-access-icon="fa-clock"
+                            onclick="selectAccessLogo(this)">
+
+                            <i class="fa-solid fa-clock"></i>
+                            <span>Jam Dinding</span>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- TEXT -->
+
+                <div class="access-apk-section">
+
+                    <div class="access-apk-section-title">
+
+                        <i class="fa-solid fa-pen-to-square"></i>
+
+                        <div>
+                            <strong>Isi Box</strong>
+                            <span>Judul dan deskripsi yang tampil kepada user.</span>
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Judul</label>
+
+                        <input
+                            id="accessApkTitle"
+                            type="text"
+                            maxlength="100"
+                            placeholder="Contoh: APK Sedang Maintenance"
+                            oninput="updateAccessPreview()">
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Deskripsi</label>
+
+                        <textarea
+                            id="accessApkDescription"
+                            maxlength="500"
+                            placeholder="Contoh: Sistem sedang diperbaiki. Silakan tunggu sampai selesai."
+                            oninput="updateAccessPreview()"></textarea>
+
+                    </div>
+
+                    <div class="access-field" style="margin-top:14px;">
+                        <label for="accessApkPin">
+                            PIN Buka APK
+                        </label>
+                        <input
+                            id="accessApkPin"
+                            type="password"
+                            inputmode="numeric"
+                            maxlength="4"
+                            autocomplete="off"
+                            placeholder="4 digit"
+                            oninput="this.value=this.value.replace(/\D/g,'').slice(0,4)">
+                        <small style="display:block;margin-top:6px;opacity:.65;">
+                            PIN 4 digit yang diminta saat user menekan tombol X.
+                        </small>
+                    </div>
+
+                </div>
+
+                <!-- LOGO COLOR -->
+
+                <div class="access-apk-section">
+
+                    <div class="access-apk-section-title">
+
+                        <i class="fa-solid fa-palette"></i>
+
+                        <div>
+                            <strong>Logo Color</strong>
+                            <span>Warna background kotak logo.</span>
+                        </div>
+
+                    </div>
+
+                    <div class="access-color-grid" id="accessLogoColorGrid">
+
+                        <button type="button" class="access-color-option active"
+                            data-access-color="#ef4444"
+                            onclick="selectAccessLogoColor(this)">
+                            <span class="access-color-dot" style="background:#ef4444"></span>
+                            Merah
+                        </button>
+
+                        <button type="button" class="access-color-option"
+                            data-access-color="#f59e0b"
+                            onclick="selectAccessLogoColor(this)">
+                            <span class="access-color-dot" style="background:#f59e0b"></span>
+                            Kuning
+                        </button>
+
+                        <button type="button" class="access-color-option"
+                            data-access-color="#22c55e"
+                            onclick="selectAccessLogoColor(this)">
+                            <span class="access-color-dot" style="background:#22c55e"></span>
+                            Hijau
+                        </button>
+
+                        <button type="button" class="access-color-option"
+                            data-access-color="#3b82f6"
+                            onclick="selectAccessLogoColor(this)">
+                            <span class="access-color-dot" style="background:#3b82f6"></span>
+                            Biru
+                        </button>
+
+                        <button type="button" class="access-color-option"
+                            data-access-color="#8b5cf6"
+                            onclick="selectAccessLogoColor(this)">
+                            <span class="access-color-dot" style="background:#8b5cf6"></span>
+                            Ungu
+                        </button>
+
+                        <button type="button" class="access-color-option"
+                            data-access-color="#ec4899"
+                            onclick="selectAccessLogoColor(this)">
+                            <span class="access-color-dot" style="background:#ec4899"></span>
+                            Pink
+                        </button>
+
+                        <button type="button" class="access-color-option"
+                            data-access-color="#06b6d4"
+                            onclick="selectAccessLogoColor(this)">
+                            <span class="access-color-dot" style="background:#06b6d4"></span>
+                            Cyan
+                        </button>
+
+                        <button type="button" class="access-color-option"
+                            data-access-color="#f97316"
+                            onclick="selectAccessLogoColor(this)">
+                            <span class="access-color-dot" style="background:#f97316"></span>
+                            Orange
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- TEXT COLOR -->
+
+                <div class="access-apk-section">
+
+                    <div class="access-apk-section-title">
+
+                        <i class="fa-solid fa-font"></i>
+
+                        <div>
+                            <strong>Text Color</strong>
+                            <span>Warna judul dan deskripsi di index.html.</span>
+                        </div>
+
+                    </div>
+
+                    <div class="access-color-grid" id="accessTextColorGrid">
+
+                        <button type="button" class="access-color-option active"
+                            data-access-color="#ffffff"
+                            onclick="selectAccessTextColor(this)">
+                            <span class="access-color-dot" style="background:#ffffff"></span>
+                            Putih
+                        </button>
+
+                        <button type="button" class="access-color-option"
+                            data-access-color="#ff5c6c"
+                            onclick="selectAccessTextColor(this)">
+                            <span class="access-color-dot" style="background:#ff5c6c"></span>
+                            Merah
+                        </button>
+
+                        <button type="button" class="access-color-option"
+                            data-access-color="#ffd166"
+                            onclick="selectAccessTextColor(this)">
+                            <span class="access-color-dot" style="background:#ffd166"></span>
+                            Kuning
+                        </button>
+
+                        <button type="button" class="access-color-option"
+                            data-access-color="#55e6a5"
+                            onclick="selectAccessTextColor(this)">
+                            <span class="access-color-dot" style="background:#55e6a5"></span>
+                            Hijau
+                        </button>
+
+                        <button type="button" class="access-color-option"
+                            data-access-color="#65a7ff"
+                            onclick="selectAccessTextColor(this)">
+                            <span class="access-color-dot" style="background:#65a7ff"></span>
+                            Biru
+                        </button>
+
+                        <button type="button" class="access-color-option"
+                            data-access-color="#bd93ff"
+                            onclick="selectAccessTextColor(this)">
+                            <span class="access-color-dot" style="background:#bd93ff"></span>
+                            Ungu
+                        </button>
+
+                        <button type="button" class="access-color-option"
+                            data-access-color="#ff82c9"
+                            onclick="selectAccessTextColor(this)">
+                            <span class="access-color-dot" style="background:#ff82c9"></span>
+                            Pink
+                        </button>
+
+                        <button type="button" class="access-color-option"
+                            data-access-color="#63e6ff"
+                            onclick="selectAccessTextColor(this)">
+                            <span class="access-color-dot" style="background:#63e6ff"></span>
+                            Cyan
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- LOCK -->
+
+                <div class="access-apk-section">
+
+                    <div class="access-toggle-row">
+
+                        <div class="access-toggle-copy">
+
+                            <strong>Tampilkan Box</strong>
+
+                            <span>
+                                Jika aktif, index.html membaca konfigurasi ini
+                                dan menampilkan box peringatan.
+                            </span>
+
+                        </div>
+
+                        <label class="access-switch">
+
+                            <input
+                                type="checkbox"
+                                id="accessApkEnabled"
+                                onchange="updateAccessPreview()">
+
+                            <span class="access-switch-track"></span>
+
+                        </label>
+
+                    </div>
+
+                    <div style="height:8px;"></div>
+
+                    <div class="access-toggle-row">
+
+                        <div class="access-toggle-copy">
+
+                            <strong>Lock untuk Role Selain Owner</strong>
+
+                            <span>
+                                User, Guest, Admin, dan Co Admin akan tertahan
+                                oleh box. Owner tetap dapat masuk.
+                            </span>
+
+                        </div>
+
+                        <label class="access-switch">
+
+                            <input
+                                type="checkbox"
+                                id="accessApkLocked"
+                                checked
+                                onchange="updateAccessPreview()">
+
+                            <span class="access-switch-track"></span>
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <div class="access-actions">
+
+                    <button
+                        class="btn btn-primary"
+                        onclick="saveAccessAPK()">
+
+                        <i class="fa-solid fa-paper-plane"></i>
+                        Kirim
+
+                    </button>
+
+                    <button
+                        class="btn btn-neutral"
+                        onclick="loadAccessAPK()">
+
+                        <i class="fa-solid fa-rotate"></i>
+                        Muat Data
+
+                    </button>
+
+                    <button
+                        class="btn access-danger-btn"
+                        onclick="removeAccessAPK()">
+
+                        <i class="fa-solid fa-trash"></i>
+                        Hapus
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- PREVIEW -->
+
+        <div class="access-apk-card">
+
+            <div class="panel">
+
+                <div class="panel-head">
+
+                    <div class="panel-title">
+
+                        <i class="fa-solid fa-eye"></i>
+
+                        <div>
+                            <h3>Preview Box</h3>
+                            <p>Tampilan yang akan dipakai oleh index.html</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="access-preview-wrap">
+
+                    <div class="access-preview-backdrop"></div>
+
+                    <div
+                        class="access-preview-box"
+                        id="accessPreviewBox">
+
+                        <div
+                            class="access-preview-logo"
+                            id="accessPreviewLogo">
+
+                            <i
+                                class="fa-solid fa-triangle-exclamation"
+                                id="accessPreviewIcon"></i>
+
+                        </div>
+
+                        <div
+                            class="access-preview-title"
+                            id="accessPreviewTitle">
+
+                            APK Sedang Maintenance
+
+                        </div>
+
+                        <div
+                            class="access-preview-description"
+                            id="accessPreviewDescription">
+
+                            Sistem sedang diperbaiki.
+                            Silakan tunggu sampai selesai.
+
+                        </div>
+
+                        <div class="access-preview-lock">
+
+                            <i class="fa-solid fa-lock"></i>
+
+                            <span id="accessPreviewLockText">
+                                LOCK UNTUK ROLE SELAIN OWNER
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="access-status-list">
+
+                    <div class="access-status-row">
+
+                        <span>Status Box</span>
+
+                        <strong
+                            id="accessApkStatus"
+                            class="access-status-offline">
+
+                            Tidak aktif
+
+                        </strong>
+
+                    </div>
+
+                    <div class="access-status-row">
+
+                        <span>Lock</span>
+
+                        <strong id="accessApkLockStatus">
+
+                            Aktif
+
+                        </strong>
+
+                    </div>
+
+                    <div class="access-status-row">
+
+                        <span>Logo</span>
+
+                        <strong id="accessApkLogoStatus">
+
+                            Warning
+
+                        </strong>
+
+                    </div>
+
+                    <div class="access-status-row">
+
+                        <span>Terakhir diubah</span>
+
+                        <strong id="accessApkUpdatedStatus">
+
+                            Belum ada
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-head">
+
+                    <div class="panel-title">
+
+                        <i class="fa-solid fa-circle-question"></i>
+
+                        <div>
+                            <h3>Cara Kerja</h3>
+                            <p>Catatan untuk Access APK</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <ul class="access-help-list">
+
+                    <li>
+                        <strong>Logo</strong> memakai icon Font Awesome,
+                        bukan gambar eksternal.
+                    </li>
+
+                    <li>
+                        <strong>Logo Color</strong> hanya mengubah
+                        background kotak logo.
+                    </li>
+
+                    <li>
+                        <strong>Text Color</strong> mengubah warna judul
+                        dan deskripsi.
+                    </li>
+
+                    <li>
+                        <strong>Hapus</strong> mematikan box dengan
+                        menghapus konfigurasi Access APK.
+                    </li>
+
+                    <li>
+                        Owner tetap dapat masuk walaupun lock aktif.
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- GLOBAL SENDER PAGE -->
+<section class="page hidden" id="page-global-sender">
+    <div class="page-head">
+        <h2>Add Global Sender</h2>
+        <p>Kelola daftar sender global dan status ketersediaannya.</p>
+    </div>
+
+    <div class="panel">
+        <div id="globalSenderEmpty" class="global-sender-empty">
+            <div class="global-sender-big-icon"><i class="fa-solid fa-earth-asia"></i></div>
+            <h3>Global Sender</h3>
+            <div class="global-sender-count" id="globalSenderCount">0 sender found</div>
+            <p>Belum ada sender global yang ditambahkan.</p>
+            <button class="btn btn-primary" onclick="openGlobalSenderModal()">
+                <i class="fa-solid fa-plus"></i> Add sender global +
+            </button>
+        </div>
+        <div id="globalSenderListWrap" class="hidden">
+            <div class="panel-head">
+                <div class="panel-title">
+                    <i class="fa-solid fa-earth-asia"></i>
+                    <div><h3>Global sender</h3><p id="globalSenderSubcount">0 sender found</p></div>
+                </div>
+                <button class="btn btn-primary btn-small" onclick="openGlobalSenderModal()">
+                    <i class="fa-solid fa-plus"></i> Add sender global
+                </button>
+            </div>
+            <div id="globalSenderList" class="global-sender-grid"></div>
+        </div>
+    </div>
+    <div class="panel">
+        <div class="panel-title"><i class="fa-solid fa-clock-rotate-left"></i><div><h3>Aturan cooldown</h3><p>Sender yang ditandai sedang digunakan dapat tersedia kembali setelah 24 jam.</p></div></div>
+        <p style="font-size:11px;color:var(--muted);line-height:1.8;margin-top:12px">Data disimpan pada Firebase di node <strong>global_senders</strong>. Status dan cooldown di halaman ini merupakan pengelolaan inventaris; penggunaan aktual dari halaman lain perlu diintegrasikan secara terpisah.</p>
+    </div>
+</section>
+
+</main>
+
+<!-- Modal Global Sender -->
+<div class="global-sender-modal hidden" id="globalSenderModal" role="dialog" aria-modal="true" aria-labelledby="globalSenderModalTitle">
+    <div class="global-sender-modal-box">
+        <div id="globalSenderFormView">
+            <div class="global-sender-modal-head">
+                <div class="global-sender-big-icon"><i class="fa-solid fa-earth-asia"></i></div>
+                <div><h3 id="globalSenderModalTitle">Add global sender</h3><p>Tambahkan nomor ke daftar sender global</p></div>
+                <button class="global-sender-close" onclick="closeGlobalSenderModal()" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="globalSenderForm" onsubmit="submitGlobalSender(event)">
+                <div class="global-sender-phone-row">
+                    <select id="globalSenderCountry" aria-label="Pilih negara" required>
+                        <option value="+62|ID|🇮🇩">🇮🇩 Indonesia (+62)</option>
+                        <option value="+1|US|🇺🇸">🇺🇸 Amerika Serikat (+1)</option>
+                        <option value="+60|MY|🇲🇾">🇲🇾 Malaysia (+60)</option>
+                        <option value="+65|SG|🇸🇬">🇸🇬 Singapura (+65)</option>
+                        <option value="+63|PH|🇵🇭">🇵🇭 Filipina (+63)</option>
+                        <option value="+66|TH|🇹🇭">🇹🇭 Thailand (+66)</option>
+                        <option value="+84|VN|🇻🇳">🇻🇳 Vietnam (+84)</option>
+                        <option value="+91|IN|🇮🇳">🇮🇳 India (+91)</option>
+                        <option value="+92|PK|🇵🇰">🇵🇰 Pakistan (+92)</option>
+                        <option value="+880|BD|🇧🇩">🇧🇩 Bangladesh (+880)</option>
+                        <option value="+44|GB|🇬🇧">🇬🇧 Inggris (+44)</option>
+                        <option value="+61|AU|🇦🇺">🇦🇺 Australia (+61)</option>
+                        <option value="+81|JP|🇯🇵">🇯🇵 Jepang (+81)</option>
+                        <option value="+82|KR|🇰🇷">🇰🇷 Korea Selatan (+82)</option>
+                        <option value="+971|AE|🇦🇪">🇦🇪 UEA (+971)</option>
+                    </select>
+                    <input id="globalSenderDial" value="+62" readonly aria-label="Kode negara" />
+                    <input id="globalSenderPhone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="812345678" maxlength="15" required />
+                </div>
+                <p class="global-sender-help" id="globalSenderPhoneHelp">Untuk Indonesia, masukkan nomor tanpa +62 dan tanpa angka 0 di depan. Contoh: 812345678.</p>
+                <button type="submit" class="btn btn-primary global-sender-submit"><i class="fa-solid fa-plus"></i> Add sender global +</button>
+            </form>
+        </div>
+        <div id="globalSenderLoadingView" class="global-sender-loading hidden">
+            <i class="fa-solid fa-earth-asia fa-spin spin-icon"></i>
+            <h3>Menambahkan sender...</h3>
+            <p>Mohon tunggu, sedang menyimpan data.</p>
+            <div class="global-sender-progress"><span id="globalSenderProgressBar"></span></div>
+            <p id="globalSenderProgressText">0%</p>
+        </div>
+        <div id="globalSenderSuccessView" class="global-sender-success hidden">
+            <div class="success-icon"><i class="fa-solid fa-check"></i></div>
+            <h3>Sender berhasil ditambahkan!</h3>
+            <p>Data sender sudah tersimpan di Firebase.</p>
+            <div class="global-sender-code">DZAK-SYST</div>
+            <button class="btn btn-primary global-sender-submit" onclick="finishGlobalSenderModal()">Selesai</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal hidden" id="roleModal">
+
+    <div class="modal-box">
+
+        <div class="modal-head">
+
+            <h3>Kelola Role</h3>
+
+            <button
+                class="close"
+                onclick="closeRoleModal()">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+        <div class="target-info">
+
+            <strong id="targetUsername">
+                Username
+            </strong>
+
+            <p id="targetRole">
+                Role saat ini
+            </p>
+
+        </div>
+
+        <div
+            id="normalRoleButtons"
+            class="role-buttons">
+
+            <button
+                class="role-btn"
+                onclick="applyRole('tk',5,false)">
+
+                <i class="fa-solid fa-crown"></i>
+
+                <strong>tk 5 Hari</strong>
+
+                <small>Temporary</small>
+
+            </button>
+
+            <button
+                class="role-btn"
+                onclick="applyRole('admin',10,false)">
+
+                <i class="fa-solid fa-user-shield"></i>
+
+                <strong>Admin 10 Hari</strong>
+
+                <small>Temporary</small>
+
+            </button>
+
+            <button
+                class="role-btn"
+                onclick="applyRole('co admin',10,false)">
+
+                <i class="fa-solid fa-user-gear"></i>
+
+                <strong>Co Admin 10 Hari</strong>
+
+                <small>Temporary</small>
+
+            </button>
+
+            <button
+                class="role-btn"
+                onclick="applyRole('reseller',30,false)">
+
+                <i class="fa-solid fa-store"></i>
+
+                <strong>Reseller 30 Hari</strong>
+
+                <small>Temporary</small>
+
+            </button>
+
+            <button
+                class="role-btn"
+                onclick="applyRole('tk',0,true)">
+
+                <i class="fa-solid fa-crown"></i>
+
+                <strong>tk Permanen</strong>
+
+                <small>Permanent</small>
+
+            </button>
+
+            <button
+                class="role-btn"
+                onclick="applyRole('co admin',0,true)">
+
+                <i class="fa-solid fa-user-gear"></i>
+
+                <strong>Co Admin Permanen</strong>
+
+                <small>Permanent</small>
+
+            </button>
+
+            <button
+                class="role-btn"
+                onclick="applyRole('admin',0,true)">
+
+                <i class="fa-solid fa-user-shield"></i>
+
+                <strong>Admin Permanen</strong>
+
+                <small>Permanent</small>
+
+            </button>
+
+            <button
+                class="role-btn"
+                onclick="applyRole('reseller',0,true)">
+
+                <i class="fa-solid fa-store"></i>
+
+                <strong>Reseller Permanen</strong>
+
+                <small>Permanent</small>
+
+            </button>
+
+            <button
+                class="role-btn"
+                onclick="applyRole('guest',0,false)">
+
+                <i class="fa-solid fa-user"></i>
+
+                <strong>Guest</strong>
+
+                <small>Kembali ke Guest</small>
+
+            </button>
+
+        </div>
+
+        <div
+            id="redeemProcessArea"
+            class="hidden">
+
+            <div class="reward-preview">
+
+                <div class="reward-preview-label">
+                    Reward Redeem
+                </div>
+
+                <div
+                    id="redeemPreviewName"
+                    class="reward-preview-name">
+                    Reward
+                </div>
+
+                <div
+                    id="redeemPreviewDetail"
+                    class="reward-preview-detail">
+                    -
+                </div>
+
+            </div>
+
+            <div class="target-info">
+
+                <strong>Kode Redeem</strong>
+
+                <p id="redeemPreviewCode">-</p>
+
+            </div>
+
+            <div class="modal-actions">
+
+                <button
+                    class="btn btn-neutral"
+                    onclick="closeRoleModal()">
+
+                    <i class="fa-solid fa-xmark"></i>
+                    Batal
+
+                </button>
+
+                <button
+                    class="btn btn-primary"
+                    id="confirmRedeemBtn"
+                    onclick="confirmProcessRedeem()">
+
+                    <i class="fa-solid fa-gift"></i>
+                    Berikan Reward
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div id="toast">
+
+    <div class="toast-inner">
+
+        <i class="fa-solid fa-circle-info"></i>
+
+        <span id="toastText"></span>
+
+    </div>
+
+</div>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+
+import {
+    getDatabase,
+    ref,
+    get,
+    set,
+    update,
+    remove,
+    onValue,
+    runTransaction
+}
+from "https://www.gstatic.com/firebasejs/12.0.0/firebase-database.js";
+
+
+/* =========================
+   FIREBASE
+========================= */
+
+const firebaseConfig = {
+
+    apiKey:
+        "AIzaSyCpRQdXEDX57Nr3fk0vo8_jvdPl5SpbA",
+
+    authDomain:
+        "penyimpanan-87946.firebaseapp.com",
+
+    databaseURL:
+        "https://penyimpanan-87946-default-rtdb.asia-southeast1.firebasedatabase.app",
+
+    projectId:
+        "penyimpanan-87946",
+
+    storageBucket:
+        "penyimpanan-87946.firebasestorage.app",
+
+    messagingSenderId:
+        "645444224007",
+
+    appId:
+        "1:645444224007:web:dd54504e128448bb5216a2",
+
+    measurementId:
+        "G-0570XVQ4JV"
+};
+
+const app =
+    initializeApp(firebaseConfig);
+
+const db =
+    getDatabase(app);
+
+
+/* =========================
+   STATE
+========================= */
+
+let currentUsername = "";
+let currentUser = null;
+let currentRole = "";
+
+let usersData = {};
+let redeemData = {};
+
+let selectedUsername = "";
+let selectedRedeemCode = "";
+
+let lastCreatedAccount = null;
+
+/* =========================================================
+   ACCESS APK STATE
+========================================================= */
+
+let accessApkData = {
+    enabled:false,
+    locked:true,
+    icon:"fa-triangle-exclamation",
+    iconLabel:"Warning",
+    title:"APK Sedang Maintenance",
+    description:"Sistem sedang diperbaiki. Silakan tunggu sampai selesai.",
+    logoColor:"#ef4444",
+    textColor:"#ffffff",
+    updatedAt:0,
+    updatedBy:"",
+    pin:"0000"
+};
+
+const accessApkLogoLabels = {
+    "fa-triangle-exclamation":"Warning",
+    "fa-screwdriver-wrench":"Perbaikan",
+    "fa-circle-xmark":"Rusak",
+    "fa-clock":"Jam Dinding"
+};
+
+const DAY =
+    24 * 60 * 60 * 1000;
+
+
+/* =========================
+   HELPERS
+========================= */
+
+function userKey(username){
+
+    return String(username || "")
+        .trim()
+        .toLowerCase()
+        .replace(/[.#$/\[\]]/g,"_");
+}
+
+
+function escapeHTML(value){
+
+    return String(value ?? "")
+        .replace(/&/g,"&amp;")
+        .replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;")
+        .replace(/"/g,"&quot;")
+        .replace(/'/g,"&#039;");
+}
+
+
+function formatDate(timestamp){
+
+    if(
+        !timestamp ||
+        Number(timestamp) <= 0
+    ){
+        return "Permanen";
+    }
+
+    const date =
+        new Date(Number(timestamp));
+
+    return date.toLocaleString(
+        "id-ID",
+        {
+            day:"2-digit",
+            month:"short",
+            year:"numeric",
+            hour:"2-digit",
+            minute:"2-digit"
+        }
+    );
+}
+
+
+function normalizeRole(role){
+
+    return String(role || "guest")
+        .trim()
+        .toLowerCase();
+}
+
+
+function roleLabel(role){
+
+    const r =
+        normalizeRole(role);
+
+    if(r === "owner")
+        return "Owner";
+
+    if(r === "tk")
+        return "TK";
+
+    if(r === "co admin")
+        return "Co Admin";
+
+    if(r === "admin")
+        return "Admin";
+
+    if(r === "reseller")
+        return "Reseller";
+
+    return "Guest";
+}
+
+
+function roleClass(role){
+
+    const r =
+        normalizeRole(role);
+
+    if(r === "owner")
+        return "owner";
+
+    if(r === "tk")
+        return "TK";
+
+    if(r === "co admin")
+        return "coadmin";
+
+    if(r === "admin")
+        return "admin";
+
+    if(r === "reseller")
+        return "reseller";
+
+    return "guest";
+}
+
+
+function isOwner(){
+    return currentRole === "owner";
+}
+
+
+function istk(){
+    return currentRole === "tk";
+}
+
+
+function canManageUsers(){
+    return isOwner() || istk();
+}
+
+
+function showToast(message){
+
+    const toast =
+        document.getElementById("toast");
+
+    const text =
+        document.getElementById("toastText");
+
+    text.textContent =
+        message;
+
+    toast.classList.add("show");
+
+    clearTimeout(window.toastTimer);
+
+    window.toastTimer =
+        setTimeout(()=>{
+
+            toast.classList.remove("show");
+
+        },3000);
+}
+
+
+/* =========================
+   ACCESS
+========================= */
+
+async function verifyAccess(){
+
+    currentUsername =
+        localStorage.getItem("username") ||
+        localStorage.getItem("login") ||
+        "";
+
+    if(!currentUsername){
+
+        location.href =
+            "home.html";
+
+        return false;
+    }
+
+    try{
+
+        const snap =
+            await get(
+                ref(
+                    db,
+                    "users/" +
+                    userKey(currentUsername)
+                )
+            );
+
+        if(!snap.exists()){
+
+            location.href =
+                "home.html";
+
+            return false;
+        }
+
+        currentUser =
+            snap.val();
+
+        currentRole =
+            normalizeRole(
+                currentUser.role
+            );
+
+        if(
+            currentRole !== "owner" &&
+            currentRole !== "tk"
+        ){
+
+            alert(
+                "Akses panel tidak tersedia untuk akun ini."
+            );
+
+            location.href =
+                "home.html";
+
+            return false;
+        }
+
+        document
+            .getElementById("topUsername")
+            .textContent =
+                currentUsername;
+
+        document
+            .getElementById("topRole")
+            .textContent =
+                roleLabel(currentRole);
+
+        if(!isOwner()){
+
+            document
+                .getElementById("paymentNav")
+                .classList
+                .add("hidden");
+
+            document
+                .getElementById("quickPayment")
+                .classList
+                .add("hidden");
+        }
+
+        return true;
+
+    }catch(error){
+
+        console.error(error);
+
+        alert(
+            "Gagal memeriksa akses panel."
+        );
+
+        location.href =
+            "home.html";
+
+        return false;
+    }
+}
+
+
+/* =========================
+   SIDEBAR
+========================= */
+
+window.toggleSidebar = function(){
+
+    const sidebar =
+        document.getElementById("sidebar");
+
+    const overlay =
+        document.getElementById(
+            "sidebarOverlay"
+        );
+
+    const isOpen =
+        sidebar.classList.toggle("open");
+
+    overlay.classList.toggle(
+        "show",
+        isOpen
+    );
+};
+
+
+window.closeSidebar = function(){
+
+    document
+        .getElementById("sidebar")
+        .classList
+        .remove("open");
+
+    document
+        .getElementById("sidebarOverlay")
+        .classList
+        .remove("show");
+};
+
+
+/* =========================
+   NAVIGATION
+========================= */
+
+window.showPage = function(page){
+
+    document
+        .querySelectorAll(".page")
+        .forEach(el=>{
+
+            el.classList.add("hidden");
+
+        });
+
+    const target =
+        document.getElementById(
+            "page-" + page
+        );
+
+    if(target){
+        target.classList.remove("hidden");
+    }
+
+    document
+        .querySelectorAll(
+            ".nav-btn[data-page]"
+        )
+        .forEach(btn=>{
+
+            btn.classList.toggle(
+                "active",
+                btn.dataset.page === page
+            );
+
+        });
+
+    closeSidebar();
+
+    if(page !== "users"){
+        hideCreateResult();
+    }
+
+    if(page === "dashboard"){
+        updateDashboard();
+    }
+
+    if(page === "users"){
+        loadUsers();
+    }
+
+    if(page === "redeem"){
+        loadRedeems();
+    }
+
+    if(page === "suggestions"){
+        loadSuggestions();
+    }
+
+    if(page === "system"){
+        loadSystemInfo();
+    }
+
+    if(page === "access-apk"){
+        loadAccessAPK();
+    }
+
+    if(page === "global-sender"){
+        renderGlobalSenders(globalSenderRecords);
+    }
+};
+
+
+window.openPayment = function(){
+
+    if(!isOwner()){
+
+        showToast(
+            "Fitur Payment hanya tersedia untuk Owner."
+        );
+
+        return;
+    }
+
+    location.href =
+        "ownshop.html";
+};
+
+
+/* =========================
+   USER LOAD
+========================= */
+
+async function loadUsers(){
+
+    try{
+
+        const snap =
+            await get(
+                ref(db,"users")
+            );
+
+        usersData =
+            snap.exists()
+            ? snap.val()
+            : {};
+
+        await processExpiredTemporaryRoles();
+
+        const refreshed =
+            await get(
+                ref(db,"users")
+            );
+
+        usersData =
+            refreshed.exists()
+            ? refreshed.val()
+            : {};
+
+        renderUsers();
+
+        updateDashboard();
+
+    }catch(error){
+
+        console.error(error);
+
+        showToast(
+            "Gagal memuat akun."
+        );
+    }
+}
+
+
+/* =========================
+   TEMP EXPIRATION
+========================= */
+
+async function processExpiredTemporaryRoles(){
+
+    const now =
+        Date.now();
+
+    for(
+        const [key,user]
+        of Object.entries(usersData)
+    ){
+
+        if(!user)
+            continue;
+
+        if(
+            user.temporaryRole === true &&
+            Number(user.temporaryUntil || 0) > 0 &&
+            Number(user.temporaryUntil) <= now
+        ){
+
+            const restoredRole =
+                normalizeRole(
+                    user.previousRole ||
+                    "guest"
+                );
+
+            let restoredExpiredAt =
+                Number(
+                    user.previousExpiredAt ||
+                    0
+                );
+
+            if(restoredRole === "guest"){
+
+                const base =
+                    Math.max(
+                        restoredExpiredAt,
+                        now
+                    );
+
+                restoredExpiredAt =
+                    base +
+                    (3 * DAY);
+            }
+
+            await update(
+                ref(
+                    db,
+                    "users/" + key
+                ),
+                {
+                    role:
+                        restoredRole,
+
+                    expiredAt:
+                        restoredExpiredAt,
+
+                    temporaryRole:
+                        false,
+
+                    temporaryUntil:
+                        0,
+
+                    previousRole:
+                        null,
+
+                    previousExpiredAt:
+                        0
+                }
+            );
+        }
+    }
+}
+
+
+/* =========================
+   RENDER USERS
+========================= */
+
+function renderUsers(){
+
+    const table =
+        document.getElementById(
+            "usersTable"
+        );
+
+    const entries =
+        Object.entries(usersData);
+
+    if(!entries.length){
+
+        table.innerHTML = `
+
+            <tr>
+
+                <td colspan="5">
+
+                    <div class="empty">
+
+                        <i class="fa-solid fa-users-slash"></i>
+
+                        <p>
+                            Belum ada akun.
+                        </p>
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+        `;
+
+        return;
+    }
+
+    table.innerHTML =
+
+        entries
+
+        .sort((a,b)=>
+
+            String(
+                a[1]?.username ||
+                a[0]
+            )
+            .localeCompare(
+                String(
+                    b[1]?.username ||
+                    b[0]
+                )
+            )
+
+        )
+
+        .map(([key,user])=>{
+
+            const username =
+                user.username ||
+                key;
+
+            const role =
+                normalizeRole(
+                    user.role
+                );
+
+            const banned =
+                user.banned === true;
+
+            const isTargetOwner =
+                role === "owner";
+
+            let expiredText =
+                formatDate(
+                    user.expiredAt
+                );
+
+            if(
+                user.temporaryRole === true &&
+                user.temporaryUntil
+            ){
+
+                expiredText =
+                    "Temporary sampai " +
+                    formatDate(
+                        user.temporaryUntil
+                    );
+            }
+
+            const blockedFortk =
+                istk() &&
+                isTargetOwner;
+
+            let actionHTML = "";
+
+            if(blockedFortk){
+
+                actionHTML = `
+
+                    <span class="badge owner">
+
+                        <i class="fa-solid fa-lock"></i>
+
+                        Dilindungi
+
+                    </span>
+
+                `;
+
+            }else{
+
+                actionHTML = `
+
+                    <div class="actions">
+
+                        <button
+                            class="icon-btn"
+                            title="Ubah Role"
+                            onclick="openRoleModal('${encodeURIComponent(username)}')">
+
+                            <i class="fa-solid fa-user-gear"></i>
+
+                        </button>
+
+                        <button
+                            class="icon-btn ${banned ? "" : "amber"}"
+                            title="${banned ? "Unban" : "Ban"}"
+                            onclick="toggleBan('${encodeURIComponent(username)}')">
+
+                            <i class="fa-solid ${
+                                banned
+                                ? "fa-unlock"
+                                : "fa-ban"
+                            }"></i>
+
+                        </button>
+
+                        ${
+                            isOwner()
+                            ?
+                            `
+
+                            <button
+                                class="icon-btn"
+                                title="Hapus Akun"
+                                onclick="deleteUser('${encodeURIComponent(username)}')">
+
+                                <i class="fa-solid fa-trash"></i>
+
+                            </button>
+
+                            `
+                            :
+                            ""
+                        }
+
+                    </div>
+
+                `;
+            }
+
+            return `
+
+                <tr>
+
+                    <td>
+
+                        <div class="user-name">
+
+                            <div class="avatar">
+
+                                <i class="fa-solid fa-user"></i>
+
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    ${escapeHTML(username)}
+                                </strong>
+
+                                <small>
+                                    ${
+                                        escapeHTML(
+                                            user.createdAt
+                                            ?
+                                            formatDate(
+                                                user.createdAt
+                                            )
+                                            :
+                                            "Tanggal tidak tersedia"
+                                        )
+                                    }
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </td>
+
+                    <td>
+
+                        <span class="badge ${roleClass(role)}">
+
+                            ${escapeHTML(
+                                roleLabel(role)
+                            )}
+
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        ${
+                            banned
+                            ?
+                            `
+
+                            <span class="badge banned">
+
+                                <i class="fa-solid fa-ban"></i>
+
+                                Banned
+
+                            </span>
+
+                            `
+                            :
+                            `
+
+                            <span class="badge">
+
+                                <i class="fa-solid fa-circle-check"></i>
+
+                                Aktif
+
+                            </span>
+
+                            `
+                        }
+
+                    </td>
+
+                    <td>
+                        ${escapeHTML(expiredText)}
+                    </td>
+
+                    <td>
+                        ${actionHTML}
+                    </td>
+
+                </tr>
+
+            `;
+
+        })
+
+        .join("");
+}
+
+
+/* =========================
+   FIND USER
+========================= */
+
+function findUser(username){
+
+    const key =
+        userKey(username);
+
+    if(usersData[key]){
+
+        return {
+            key,
+            user:
+                usersData[key]
+        };
+    }
+
+    for(
+        const [k,user]
+        of Object.entries(usersData)
+    ){
+
+        if(
+            String(
+                user?.username ||
+                ""
+            ).toLowerCase()
+            ===
+            String(
+                username
+            ).toLowerCase()
+        ){
+
+            return {
+                key:k,
+                user
+            };
+        }
+    }
+
+    return null;
+}
+
+
+/* =========================
+   CREATE USER
+========================= */
+
+window.createUser = async function(){
+
+    if(!canManageUsers()){
+        showToast("Akses ditolak.");
+        return;
+    }
+
+    const username = document.getElementById("newUsername").value.trim();
+    const password = document.getElementById("newPassword").value.trim();
+    const role = normalizeRole(document.getElementById("newRole").value);
+    const guestDays = Number(document.getElementById("accountDays").value);
+
+    if(!username || !password){
+        showToast("Username dan password wajib diisi.");
+        return;
+    }
+
+    if(role === "owner"){
+        showToast("Akun Owner tidak dibuat dari panel ini.");
+        return;
+    }
+
+    const key = userKey(username);
+
+    try{
+
+        const existing = await get(ref(db, "users/" + key));
+
+        if(existing.exists()){
+            showToast("Username tersebut sudah digunakan.");
+            return;
+        }
+
+        const now = Date.now();
+
+        const data = {
+            username,
+            password,
+            role,
+            banned: false,
+            createdAt: now,
+            expiredAt: (role === "owner" || role === "tk" || guestDays === 0) ? 0 : now + (guestDays * DAY),
+            temporaryRole: false,
+            temporaryUntil: 0,
+            previousRole: null,
+            previousExpiredAt: 0
+        };
+
+        await set(ref(db, "users/" + key), data);
+
+        let expiredText;
+        if(!data.expiredAt){
+            expiredText = "Permanen";
+        }else{
+            expiredText = new Date(data.expiredAt).toLocaleString("id-ID", {
+                day:"2-digit",
+                month:"short",
+                year:"numeric",
+                hour:"2-digit",
+                minute:"2-digit"
+            });
+        }
+
+        showCreateResult({
+            username,
+            password,
+            role,
+            expiredText
+        });
+
+        document.getElementById("newUsername").value = "";
+        document.getElementById("newPassword").value = "";
+
+        showToast("Akun berhasil dibuat.");
+
+        await loadUsers();
+
+    }catch(error){
+
+        console.error(error);
+
+        showToast("Gagal membuat akun.");
+    }
+};
+
+
+/* =========================
+   CREATE ACCOUNT RESULT
+========================= */
+
+function buildCreatedAccountText(data){
+    return [
+        "AKUN BERHASIL DIBUAT🎉",
+        `Username: ${data.username}`,
+        `Password: ${data.password}`,
+        `Role: ${roleLabel(data.role)}`,
+        `Expired: ${data.expiredText}`,
+        "",
+        "By dzaksystem"
+    ].join("\n");
+}
+
+
+function showCreateResult(data){
+
+    lastCreatedAccount = data;
+
+    const card = document.getElementById("createResultCard");
+    const body = document.getElementById("createResultBody");
+
+    body.innerHTML = `
+        <span class="cr-highlight">AKUN BERHASIL DIBUAT🎉</span>
+        <br><span class="cr-label">Username:</span> <span class="cr-value">${escapeHTML(data.username)}</span>
+        <br><span class="cr-label">Password:</span> <span class="cr-value">${escapeHTML(data.password)}</span>
+        <br><span class="cr-label">Role:</span> <span class="cr-value">${escapeHTML(roleLabel(data.role))}</span>
+        <br><span class="cr-label">Expired:</span> <span class="cr-value">${escapeHTML(data.expiredText)}</span>
+        <span class="cr-footer">By dzaksystem</span>
+    `;
+
+    card.classList.remove("hidden");
+    card.scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+
+
+window.hideCreateResult = function(){
+    document.getElementById("createResultCard").classList.add("hidden");
+    lastCreatedAccount = null;
+};
+
+
+window.copyCreatedAccount = async function(){
+
+    if(!lastCreatedAccount){
+        showToast("Tidak ada akun untuk disalin.");
+        return;
+    }
+
+    const text = buildCreatedAccountText(lastCreatedAccount);
+    const btn = document.getElementById("copyAccountBtn");
+
+    try{
+
+        if(navigator.clipboard && window.isSecureContext){
+            await navigator.clipboard.writeText(text);
+        }else{
+            const textarea = document.createElement("textarea");
+            textarea.value = text;
+            textarea.style.position = "fixed";
+            textarea.style.opacity = "0";
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand("copy");
+            document.body.removeChild(textarea);
+        }
+
+        btn.classList.add("copied");
+        btn.innerHTML = `<i class="fa-solid fa-check"></i> Tersalin!`;
+        showToast("Detail akun berhasil disalin.");
+
+        setTimeout(()=>{
+            btn.classList.remove("copied");
+            btn.innerHTML = `<i class="fa-solid fa-copy"></i> Salin Semua`;
+        }, 2200);
+
+    }catch(error){
+
+        console.error("Copy error:", error);
+
+        showToast("Gagal menyalin. Salin manual dari kotak.");
+    }
+};
+
+
+/* =========================
+   ROLE MODAL
+========================= */
+
+window.openRoleModal = function(
+    encodedUsername
+){
+
+    const username =
+        decodeURIComponent(
+            encodedUsername
+        );
+
+    const found =
+        findUser(username);
+
+    if(!found){
+
+        showToast(
+            "Akun tidak ditemukan."
+        );
+
+        return;
+    }
+
+    const role =
+        normalizeRole(
+            found.user.role
+        );
+
+    if(
+        istk() &&
+        role === "owner"
+    ){
+
+        showToast(
+            "tk tidak dapat mengubah role Owner."
+        );
+
+        return;
+    }
+
+    selectedUsername =
+        username;
+
+    selectedRedeemCode =
+        "";
+
+    document
+        .getElementById("targetUsername")
+        .textContent =
+            username;
+
+    document
+        .getElementById("targetRole")
+        .textContent =
+            "Role sekarang: " +
+            roleLabel(role);
+
+    document
+        .getElementById("normalRoleButtons")
+        .classList
+        .remove("hidden");
+
+    document
+        .getElementById("redeemProcessArea")
+        .classList
+        .add("hidden");
+
+    document
+        .getElementById("roleModal")
+        .classList
+        .remove("hidden");
+};
+
+
+window.closeRoleModal = function(){
+
+    selectedUsername =
+        "";
+
+    selectedRedeemCode =
+        "";
+
+    document
+        .getElementById("normalRoleButtons")
+        .classList
+        .remove("hidden");
+
+    document
+        .getElementById("redeemProcessArea")
+        .classList
+        .add("hidden");
+
+    document
+        .getElementById("roleModal")
+        .classList
+        .add("hidden");
+};
+
+
+/* =========================
+   APPLY ROLE
+========================= */
+
+window.applyRole = async function(
+    newRole,
+    days,
+    permanent
+){
+
+    if(!selectedUsername){
+
+        showToast(
+            "Akun belum dipilih."
+        );
+
+        return;
+    }
+
+    const found =
+        findUser(
+            selectedUsername
+        );
+
+    if(!found){
+
+        showToast(
+            "Akun tidak ditemukan."
+        );
+
+        return;
+    }
+
+    const key =
+        found.key;
+
+    const current =
+        found.user;
+
+    const currentRole =
+        normalizeRole(
+            current.role
+        );
+
+    if(
+        istk() &&
+        currentRole === "owner"
+    ){
+
+        showToast(
+            "tk tidak dapat mengubah akun Owner."
+        );
+
+        return;
+    }
+
+    if(newRole === "owner"){
+
+        showToast(
+            "Role Owner tidak dapat diberikan dari panel."
+        );
+
+        return;
+    }
+
+    const now =
+        Date.now();
+
+    try{
+
+        const baseRole =
+            current.temporaryRole === true &&
+            current.previousRole
+            ?
+            normalizeRole(
+                current.previousRole
+            )
+            :
+            currentRole;
+
+        const baseExpiredAt =
+            current.temporaryRole === true
+            ?
+            Number(
+                current.previousExpiredAt ||
+                0
+            )
+            :
+            Number(
+                current.expiredAt ||
+                0
+            );
+
+        const updates = {};
+
+        if(permanent){
+
+            updates.role =
+                newRole;
+
+            updates.expiredAt =
+                0;
+
+            updates.temporaryRole =
+                false;
+
+            updates.temporaryUntil =
+                0;
+
+            updates.previousRole =
+                null;
+
+            updates.previousExpiredAt =
+                0;
+
+        }else if(newRole === "guest"){
+
+            updates.role =
+                "guest";
+
+            updates.expiredAt =
+                now +
+                (
+                    3 * DAY
+                );
+
+            updates.temporaryRole =
+                false;
+
+            updates.temporaryUntil =
+                0;
+
+            updates.previousRole =
+                null;
+
+            updates.previousExpiredAt =
+                0;
+
+        }else{
+
+            updates.role =
+                newRole;
+
+            updates.expiredAt =
+                0;
+
+            updates.temporaryRole =
+                true;
+
+            updates.temporaryUntil =
+                now +
+                (
+                    days * DAY
+                );
+
+            updates.previousRole =
+                baseRole;
+
+            updates.previousExpiredAt =
+                baseExpiredAt;
+        }
+
+        await update(
+            ref(
+                db,
+                "users/" + key
+            ),
+            updates
+        );
+
+        closeRoleModal();
+
+        showToast(
+            "Role akun berhasil diperbarui."
+        );
+
+        await loadUsers();
+
+    }catch(error){
+
+        console.error(error);
+
+        showToast(
+            "Gagal memperbarui role."
+        );
+    }
+};
+
+
+/* =========================
+   BAN / UNBAN
+========================= */
+
+window.toggleBan = async function(
+    encodedUsername
+){
+
+    if(!canManageUsers()){
+
+        showToast(
+            "Akses ditolak."
+        );
+
+        return;
+    }
+
+    const username =
+        decodeURIComponent(
+            encodedUsername
+        );
+
+    const found =
+        findUser(username);
+
+    if(!found){
+
+        showToast(
+            "Akun tidak ditemukan."
+        );
+
+        return;
+    }
+
+    const role =
+        normalizeRole(
+            found.user.role
+        );
+
+    if(
+        role === "owner" &&
+        !isOwner()
+    ){
+
+        showToast(
+            "Akun Owner tidak dapat diban."
+        );
+
+        return;
+    }
+
+    const newStatus =
+        found.user.banned !== true;
+
+    try{
+
+        await update(
+            ref(
+                db,
+                "users/" +
+                found.key
+            ),
+            {
+                banned:
+                    newStatus
+            }
+        );
+
+        showToast(
+            newStatus
+            ?
+            "Akun berhasil diban."
+            :
+            "Ban akun berhasil dicabut."
+        );
+
+        await loadUsers();
+
+    }catch(error){
+
+        console.error(error);
+
+        showToast(
+            "Gagal mengubah status ban."
+        );
+    }
+};
+
+
+/* =========================
+   DELETE USER
+========================= */
+
+window.deleteUser = async function(
+    encodedUsername
+){
+
+    if(!isOwner()){
+
+        showToast(
+            "Hanya Owner yang dapat menghapus akun."
+        );
+
+        return;
+    }
+
+    const username =
+        decodeURIComponent(
+            encodedUsername
+        );
+
+    const found =
+        findUser(username);
+
+    if(!found){
+
+        showToast(
+            "Akun tidak ditemukan."
+        );
+
+        return;
+    }
+
+    const role =
+        normalizeRole(
+            found.user.role
+        );
+
+    if(role === "owner"){
+
+        showToast(
+            "Akun Owner tidak dapat dihapus dari panel."
+        );
+
+        return;
+    }
+
+    const confirmed =
+        confirm(
+            "Hapus akun " +
+            username +
+            "?"
+        );
+
+    if(!confirmed)
+        return;
+
+    try{
+
+        await remove(
+            ref(
+                db,
+                "users/" +
+                found.key
+            )
+        );
+
+        showToast(
+            "Akun berhasil dihapus."
+        );
+
+        await loadUsers();
+
+    }catch(error){
+
+        console.error(error);
+
+        showToast(
+            "Gagal menghapus akun."
+        );
+    }
+};
+
+
+/* =========================
+   REWARD DATA
+========================= */
+
+function rewardData(id){
+
+    const rewards = {
+
+        tk5:{
+            label:"tk 5 Hari",
+            type:"temporary_role",
+            role:"tk",
+            days:5,
+            permanent:false
+        },
+
+        coadmin10:{
+            label:"Co Admin 10 Hari",
+            type:"temporary_role",
+            role:"co admin",
+            days:10,
+            permanent:false
+        },
+
+        admin10:{
+            label:"Admin 10 Hari",
+            type:"temporary_role",
+            role:"admin",
+            days:10,
+            permanent:false
+        },
+
+        free:{
+            label:"Free Access",
+            type:"free",
+            role:"guest",
+            days:3,
+            permanent:false
+        },
+
+        tk_permanent:{
+            label:"Permanen tk",
+            type:"permanent_role",
+            role:"tk",
+            days:0,
+            permanent:true
+        },
+
+        coadmin_permanent:{
+            label:"Permanen Co Admin",
+            type:"permanent_role",
+            role:"co admin",
+            days:0,
+            permanent:true
+        },
+
+        admin_permanent:{
+            label:"Permanen Admin",
+            type:"permanent_role",
+            role:"admin",
+            days:0,
+            permanent:true
+        }
+
+    };
+
+    return rewards[id] || null;
+}
+
+
+/* =========================
+   CREATE REDEEM
+========================= */
+
+window.createRedeem = async function(){
+
+    const input =
+        document.getElementById(
+            "redeemCode"
+        );
+
+    const select =
+        document.getElementById(
+            "redeemReward"
+        );
+
+    const code =
+        input.value
+            .trim()
+            .toUpperCase()
+            .replace(/\s+/g,"");
+
+    const rewardId =
+        select.value;
+
+    if(!code){
+
+        showToast(
+            "Masukkan kode redeem."
+        );
+
+        return;
+    }
+
+    if(
+        !/^[A-Z0-9_-]+$/.test(code)
+    ){
+
+        showToast(
+            "Kode hanya boleh berisi huruf, angka, _ atau -."
+        );
+
+        return;
+    }
+
+    const reward =
+        rewardData(
+            rewardId
+        );
+
+    if(!reward){
+
+        showToast(
+            "Reward tidak valid."
+        );
+
+        return;
+    }
+
+    try{
+
+        const redeemRef =
+            ref(
+                db,
+                "redeem_codes/" +
+                code
+            );
+
+        const existing =
+            await get(
+                redeemRef
+            );
+
+        if(existing.exists()){
+
+            showToast(
+                "Kode tersebut sudah ada dan tidak dapat dibuat ulang."
+            );
+
+            return;
+        }
+
+        await set(
+            redeemRef,
+            {
+
+                code,
+
+                rewardId,
+
+                rewardLabel:
+                    reward.label,
+
+                rewardType:
+                    reward.type,
+
+                role:
+                    reward.role,
+
+                durationDays:
+                    reward.days,
+
+                permanent:
+                    reward.permanent,
+
+                createdAt:
+                    Date.now(),
+
+                used:
+                    false,
+
+                usedBy:
+                    "",
+
+                usedAt:
+                    0,
+
+                processed:
+                    false,
+
+                processedAt:
+                    0,
+
+                processedRole:
+                    "",
+
+                processedDurationDays:
+                    0,
+
+                processedPermanent:
+                    false
+            }
+        );
+
+        input.value =
+            "";
+
+        showToast(
+            "Kode redeem berhasil dibuat."
+        );
+
+        await loadRedeems();
+
+    }catch(error){
+
+        console.error(error);
+
+        showToast(
+            "Gagal membuat kode redeem."
+        );
+    }
+};
+
+
+/* =========================
+   LOAD REDEEMS
+========================= */
+
+async function loadRedeems(){
+
+    try{
+
+        const snap =
+            await get(
+                ref(
+                    db,
+                    "redeem_codes"
+                )
+            );
+
+        redeemData =
+            snap.exists()
+            ?
+            snap.val()
+            :
+            {};
+
+        renderRedeems();
+
+        updateDashboard();
+
+    }catch(error){
+
+        console.error(error);
+
+        showToast(
+            "Gagal memuat kode redeem."
+        );
+    }
+}
+
+
+/* =========================
+   REALTIME REDEEM
+========================= */
+
+function listenRedeems(){
+
+    onValue(
+        ref(
+            db,
+            "redeem_codes"
+        ),
+        snap=>{
+
+            redeemData =
+                snap.exists()
+                ?
+                snap.val()
+                :
+                {};
+
+            renderRedeems();
+
+            updateDashboard();
+
+        },
+        error=>{
+
+            console.error(
+                "Realtime redeem:",
+                error
+            );
+
+        }
+    );
+}
+
+
+/* =========================
+   RENDER REDEEMS
+========================= */
+
+function renderRedeems(){
+
+    const container =
+        document.getElementById(
+            "redeemList"
+        );
+
+    if(!container)
+        return;
+
+    const entries =
+        Object.entries(
+            redeemData
+        );
+
+    if(!entries.length){
+
+        container.innerHTML = `
+
+            <div class="empty">
+
+                <i class="fa-solid fa-ticket"></i>
+
+                <p>
+                    Belum ada kode redeem.
+                </p>
+
+            </div>
+
+        `;
+
+        return;
+    }
+
+    container.innerHTML =
+
+        entries
+
+        .sort((a,b)=>
+
+            Number(
+                b[1]?.createdAt ||
+                0
+            )
+            -
+            Number(
+                a[1]?.createdAt ||
+                0
+            )
+
+        )
+
+        .map(([code,data])=>{
+
+            const used =
+                data.used === true;
+
+            const processed =
+                data.processed === true;
+
+            let statusHTML = "";
+
+            if(!used){
+
+                statusHTML = `
+
+                    <span class="badge">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                        Belum Digunakan
+
+                    </span>
+
+                `;
+
+            }else if(!processed){
+
+                statusHTML = `
+
+                    <span class="badge used">
+
+                        <i class="fa-solid fa-clock"></i>
+
+                        Menunggu Proses
+
+                    </span>
+
+                `;
+
+            }else{
+
+                statusHTML = `
+
+                    <span class="badge processed">
+
+                        <i class="fa-solid fa-lock"></i>
+
+                        Sudah Diproses
+
+                    </span>
+
+                `;
+            }
+
+            let actionHTML = "";
+
+            if(
+                used &&
+                !processed
+            ){
+
+                const username =
+                    data.usedBy || "";
+
+                actionHTML = `
+
+                    <button
+                        class="btn btn-primary btn-small"
+                        onclick="processRedeem(
+                            '${encodeURIComponent(code)}',
+                            '${encodeURIComponent(username)}'
+                        )">
+
+                        <i class="fa-solid fa-gift"></i>
+
+                        Proses Reward
+
+                    </button>
+
+                `;
+
+            }else if(!used){
+
+                actionHTML = `
+
+                    <button
+                        class="btn btn-small"
+                        onclick="deleteRedeem(
+                            '${encodeURIComponent(code)}'
+                        )">
+
+                        <i class="fa-solid fa-trash"></i>
+
+                        Hapus
+
+                    </button>
+
+                `;
+
+            }else{
+
+                actionHTML = `
+
+                    <span class="badge processed">
+
+                        <i class="fa-solid fa-lock"></i>
+
+                        Kode Terkunci
+
+                    </span>
+
+                `;
+            }
+
+            return `
+
+                <div class="redeem-item ${
+                    processed
+                    ? "locked"
+                    : ""
+                }">
+
+                    <div class="redeem-top">
+
+                        <div>
+
+                            <div class="redeem-code">
+
+                                ${escapeHTML(code)}
+
+                            </div>
+
+                            <div class="redeem-info">
+
+                                Reward:
+
+                                <strong>
+
+                                    ${escapeHTML(
+                                        data.rewardLabel ||
+                                        "-"
+                                    )}
+
+                                </strong>
+
+                                <br>
+
+                                Dibuat:
+
+                                ${escapeHTML(
+                                    formatDate(
+                                        data.createdAt
+                                    )
+                                )}
+
+                                <br>
+
+                                ${
+                                    used
+                                    ?
+
+                                    `
+
+                                    Digunakan oleh:
+
+                                    <strong>
+
+                                        ${escapeHTML(
+                                            data.usedBy ||
+                                            "-"
+                                        )}
+
+                                    </strong>
+
+                                    <br>
+
+                                    Waktu:
+
+                                    ${escapeHTML(
+                                        formatDate(
+                                            data.usedAt
+                                        )
+                                    )}
+
+                                    ${
+                                        processed
+                                        ?
+
+                                        `
+
+                                        <br>
+
+                                        Diproses:
+
+                                        ${escapeHTML(
+                                            formatDate(
+                                                data.processedAt
+                                            )
+                                        )}
+
+                                        <br>
+
+                                        Reward diberikan:
+
+                                        <strong>
+
+                                            ${escapeHTML(
+                                                data.rewardLabel ||
+                                                "-"
+                                            )}
+
+                                        </strong>
+
+                                        `
+
+                                        :
+                                        ""
+                                    }
+
+                                    `
+
+                                    :
+
+                                    "Kode belum digunakan."
+                                }
+
+                            </div>
+
+                        </div>
+
+                        <div>
+                            ${statusHTML}
+                        </div>
+
+                    </div>
+
+                    <div class="redeem-actions">
+                        ${actionHTML}
+                    </div>
+
+                </div>
+
+            `;
+
+        })
+
+        .join("");
+}
+
+
+/* =========================
+   PROCESS REDEEM
+========================= */
+
+window.processRedeem = async function(
+    encodedCode,
+    encodedUsername
+){
+
+    const code =
+        decodeURIComponent(
+            encodedCode
+        );
+
+    const username =
+        decodeURIComponent(
+            encodedUsername
+        );
+
+    try{
+
+        const snap =
+            await get(
+                ref(
+                    db,
+                    "redeem_codes/" +
+                    code
+                )
+            );
+
+        if(!snap.exists()){
+
+            showToast(
+                "Kode redeem tidak ditemukan."
+            );
+
+            return;
+        }
+
+        const redeem =
+            snap.val();
+
+        if(redeem.used !== true){
+
+            showToast(
+                "Kode tersebut belum digunakan."
+            );
+
+            return;
+        }
+
+        if(redeem.processed === true){
+
+            showToast(
+                "Redeem tersebut sudah diproses."
+            );
+
+            return;
+        }
+
+        if(
+            String(
+                redeem.usedBy ||
+                ""
+            ).toLowerCase()
+            !==
+            String(
+                username ||
+                ""
+            ).toLowerCase()
+        ){
+
+            showToast(
+                "Data pengguna redeem tidak cocok."
+            );
+
+            return;
+        }
+
+        const found =
+            findUser(username);
+
+        if(!found){
+
+            showToast(
+                "Akun yang menggunakan redeem tidak ditemukan."
+            );
+
+            return;
+        }
+
+        const role =
+            normalizeRole(
+                found.user.role
+            );
+
+        if(
+            role === "owner" &&
+            !isOwner()
+        ){
+
+            showToast(
+                "tk tidak dapat memproses akun Owner."
+            );
+
+            return;
+        }
+
+        const reward =
+            rewardData(
+                redeem.rewardId
+            );
+
+        const finalRole =
+            normalizeRole(
+                redeem.role ||
+                reward?.role ||
+                "guest"
+            );
+
+        const finalDays =
+            Number(
+                redeem.durationDays ??
+                reward?.days ??
+                0
+            );
+
+        const finalPermanent =
+            redeem.permanent === true ||
+            reward?.permanent === true;
+
+        const finalLabel =
+            redeem.rewardLabel ||
+            reward?.label ||
+            "Reward";
+
+        if(
+            finalRole === "owner"
+        ){
+
+            showToast(
+                "Reward Owner tidak diperbolehkan."
+            );
+
+            return;
+        }
+
+        selectedUsername =
+            username;
+
+        selectedRedeemCode =
+            code;
+
+        document
+            .getElementById("targetUsername")
+            .textContent =
+                username;
+
+        document
+            .getElementById("targetRole")
+            .textContent =
+                "Reward redeem siap diproses";
+
+        document
+            .getElementById("redeemPreviewName")
+            .textContent =
+                finalLabel;
+
+        document
+            .getElementById("redeemPreviewDetail")
+            .textContent =
+
+                finalPermanent
+
+                ?
+                "Role: " +
+                roleLabel(finalRole) +
+                " • Permanen"
+
+                :
+
+                "Role: " +
+                roleLabel(finalRole) +
+                " • " +
+                finalDays +
+                " Hari";
+
+        document
+            .getElementById("redeemPreviewCode")
+            .textContent =
+                code;
+
+        document
+            .getElementById("normalRoleButtons")
+            .classList
+            .add("hidden");
+
+        document
+            .getElementById("redeemProcessArea")
+            .classList
+            .remove("hidden");
+
+        document
+            .getElementById("roleModal")
+            .classList
+            .remove("hidden");
+
+    }catch(error){
+
+        console.error(error);
+
+        showToast(
+            "Gagal memuat data redeem."
+        );
+    }
+};
+
+
+/* =========================
+   CONFIRM REDEEM
+========================= */
+
+window.confirmProcessRedeem =
+async function(){
+
+    if(
+        !selectedRedeemCode ||
+        !selectedUsername
+    ){
+
+        showToast(
+            "Data redeem belum lengkap."
+        );
+
+        return;
+    }
+
+    const code =
+        selectedRedeemCode;
+
+    const username =
+        selectedUsername;
+
+    const button =
+        document.getElementById(
+            "confirmRedeemBtn"
+        );
+
+    button.disabled =
+        true;
+
+    button.innerHTML = `
+
+        <i class="fa-solid fa-spinner fa-spin"></i>
+
+        Memproses...
+
+    `;
+
+    try{
+
+        const userKeyValue =
+            userKey(username);
+
+        const userRef =
+            ref(
+                db,
+                "users/" +
+                userKeyValue
+            );
+
+        const userSnap =
+            await get(
+                userRef
+            );
+
+        if(!userSnap.exists()){
+
+            throw new Error(
+                "Akun user tidak ditemukan."
+            );
+        }
+
+        const current =
+            userSnap.val();
+
+        const currentRole =
+            normalizeRole(
+                current.role
+            );
+
+        if(
+            currentRole === "owner" &&
+            !isOwner()
+        ){
+
+            throw new Error(
+                "tk tidak dapat memproses akun Owner."
+            );
+        }
+
+        const redeemRef =
+            ref(
+                db,
+                "redeem_codes/" +
+                code
+            );
+
+        const redeemSnap =
+            await get(
+                redeemRef
+            );
+
+        if(!redeemSnap.exists()){
+
+            throw new Error(
+                "Kode redeem tidak ditemukan."
+            );
+        }
+
+        const redeem =
+            redeemSnap.val();
+
+        if(redeem.used !== true){
+
+            throw new Error(
+                "Kode redeem belum digunakan."
+            );
+        }
+
+        if(redeem.processed === true){
+
+            throw new Error(
+                "Kode redeem sudah diproses."
+            );
+        }
+
+        if(
+            String(
+                redeem.usedBy ||
+                ""
+            ).toLowerCase()
+            !==
+            String(
+                username ||
+                ""
+            ).toLowerCase()
+        ){
+
+            throw new Error(
+                "Pengguna redeem tidak cocok."
+            );
+        }
+
+        const reward =
+            rewardData(
+                redeem.rewardId
+            );
+
+        const finalRole =
+            normalizeRole(
+                redeem.role ||
+                reward?.role ||
+                "guest"
+            );
+
+        const finalDays =
+            Number(
+                redeem.durationDays ??
+                reward?.days ??
+                0
+            );
+
+        const finalPermanent =
+            redeem.permanent === true ||
+            reward?.permanent === true;
+
+        const finalLabel =
+            redeem.rewardLabel ||
+            reward?.label ||
+            "Reward";
+
+        if(
+            finalRole === "owner"
+        ){
+
+            throw new Error(
+                "Reward Owner tidak diperbolehkan."
+            );
+        }
+
+        const transactionResult =
+            await runTransaction(
+                redeemRef,
+                data=>{
+
+                    if(!data)
+                        return;
+
+                    if(
+                        data.used !== true
+                    ){
+                        return;
+                    }
+
+                    if(
+                        data.processed === true
+                    ){
+                        return;
+                    }
+
+                    if(
+                        String(
+                            data.usedBy ||
+                            ""
+                        ).toLowerCase()
+                        !==
+                        String(
+                            username ||
+                            ""
+                        ).toLowerCase()
+                    ){
+                        return;
+                    }
+
+                    return {
+
+                        ...data,
+
+                        processed:true,
+
+                        processedAt:
+                            Date.now(),
+
+                        processedRole:
+                            finalRole,
+
+                        processedDurationDays:
+                            finalDays,
+
+                        processedPermanent:
+                            finalPermanent
+                    };
+
+                }
+            );
+
+        if(
+            !transactionResult.committed
+        ){
+
+            throw new Error(
+                "Kode sudah diproses atau berubah. Silakan refresh."
+            );
+        }
+
+        const now =
+            Date.now();
+
+        const baseRole =
+            current.temporaryRole === true &&
+            current.previousRole
+            ?
+            normalizeRole(
+                current.previousRole
+            )
+            :
+            currentRole;
+
+        const baseExpiredAt =
+            current.temporaryRole === true
+            ?
+            Number(
+                current.previousExpiredAt ||
+                0
+            )
+            :
+            Number(
+                current.expiredAt ||
+                0
+            );
+
+        const userUpdates = {};
+
+        if(finalPermanent){
+
+            userUpdates.role =
+                finalRole;
+
+            userUpdates.expiredAt =
+                0;
+
+            userUpdates.temporaryRole =
+                false;
+
+            userUpdates.temporaryUntil =
+                0;
+
+            userUpdates.previousRole =
+                null;
+
+            userUpdates.previousExpiredAt =
+                0;
+
+        }else if(
+            finalRole === "guest"
+        ){
+
+            userUpdates.role =
+                "guest";
+
+            userUpdates.expiredAt =
+                now +
+                (
+                    finalDays *
+                    DAY
+                );
+
+            userUpdates.temporaryRole =
+                false;
+
+            userUpdates.temporaryUntil =
+                0;
+
+            userUpdates.previousRole =
+                null;
+
+            userUpdates.previousExpiredAt =
+                0;
+
+        }else{
+
+            userUpdates.role =
+                finalRole;
+
+            userUpdates.expiredAt =
+                0;
+
+            userUpdates.temporaryRole =
+                true;
+
+            userUpdates.temporaryUntil =
+                now +
+                (
+                    finalDays *
+                    DAY
+                );
+
+            userUpdates.previousRole =
+                baseRole;
+
+            userUpdates.previousExpiredAt =
+                baseExpiredAt;
+        }
+
+        try{
+
+            await update(
+                userRef,
+                userUpdates
+            );
+
+        }catch(userError){
+
+            console.error(
+                "User update failed:",
+                userError
+            );
+
+            try{
+
+                await runTransaction(
+                    redeemRef,
+                    data=>{
+
+                        if(!data)
+                            return;
+
+                        if(
+                            data.processed !== true
+                        )
+                            return data;
+
+                        return {
+
+                            ...data,
+
+                            processed:false,
+
+                            processedAt:0,
+
+                            processedRole:"",
+
+                            processedDurationDays:0,
+
+                            processedPermanent:false
+                        };
+
+                    }
+                );
+
+            }catch(rollbackError){
+
+                console.error(
+                    "Rollback failed:",
+                    rollbackError
+                );
+            }
+
+            throw userError;
+        }
+
+        closeRoleModal();
+
+        showToast(
+            "Reward " +
+            finalLabel +
+            " berhasil diberikan ke " +
+            username +
+            "."
+        );
+
+        await loadUsers();
+
+        await loadRedeems();
+
+    }catch(error){
+
+        console.error(error);
+
+        showToast(
+            error.message ||
+            "Gagal memproses redeem."
+        );
+
+    }finally{
+
+        button.disabled =
+            false;
+
+        button.innerHTML = `
+
+            <i class="fa-solid fa-gift"></i>
+
+            Berikan Reward
+
+        `;
+    }
+};
+
+
+/* =========================
+   DELETE REDEEM
+========================= */
+
+window.deleteRedeem = async function(
+    encodedCode
+){
+
+    const code =
+        decodeURIComponent(
+            encodedCode
+        );
+
+    try{
+
+        const redeemRef =
+            ref(
+                db,
+                "redeem_codes/" +
+                code
+            );
+
+        const snap =
+            await get(
+                redeemRef
+            );
+
+        if(!snap.exists()){
+
+            showToast(
+                "Kode redeem tidak ditemukan."
+            );
+
+            await loadRedeems();
+
+            return;
+        }
+
+        const data =
+            snap.val();
+
+        if(
+            data.used === true
+        ){
+
+            showToast(
+                "Kode yang sudah digunakan tidak dapat dihapus."
+            );
+
+            return;
+        }
+
+        const confirmed =
+            confirm(
+                "Hapus kode redeem " +
+                code +
+                "?"
+            );
+
+        if(!confirmed)
+            return;
+
+        await remove(
+            redeemRef
+        );
+
+        showToast(
+            "Kode redeem berhasil dihapus."
+        );
+
+        await loadRedeems();
+
+    }catch(error){
+
+        console.error(error);
+
+        showToast(
+            "Gagal menghapus kode redeem."
+        );
+    }
+};
+
+
+/* =========================
+   SUGGESTIONS
+========================= */
+
+async function loadSuggestions(){
+
+    const container =
+        document.getElementById(
+            "suggestionList"
+        );
+
+    try{
+
+        const snap =
+            await get(
+                ref(
+                    db,
+                    "user_suggestions"
+                )
+            );
+
+        if(!snap.exists()){
+
+            container.innerHTML = `
+
+                <div class="empty">
+
+                    <i class="fa-solid fa-comments"></i>
+
+                    <p>
+                        Belum ada saran.
+                    </p>
+
+                </div>
+
+            `;
+
+            return;
+        }
+
+        const data =
+            snap.val();
+
+        const entries =
+            Object.entries(
+                data
+            );
+
+        container.innerHTML =
+
+            entries
+
+            .sort((a,b)=>
+
+                Number(
+                    b[1]?.createdAt ||
+                    b[1]?.timestamp ||
+                    0
+                )
+                -
+                Number(
+                    a[1]?.createdAt ||
+                    a[1]?.timestamp ||
+                    0
+                )
+
+            )
+
+            .map(([id,item])=>{
+
+                const username =
+                    item.username ||
+                    item.user ||
+                    "Anonymous";
+
+                const message =
+                    item.message ||
+                    item.saran ||
+                    item.text ||
+                    item.content ||
+                    "-";
+
+                const time =
+                    item.createdAt ||
+                    item.timestamp ||
+                    0;
+
+                return `
+
+                    <div class="suggestion">
+
+                        <div class="suggestion-head">
+
+                            <strong>
+
+                                <i class="fa-solid fa-user"></i>
+
+                                ${escapeHTML(
+                                    username
+                                )}
+
+                            </strong>
+
+                            <span>
+
+                                ${escapeHTML(
+                                    formatDate(time)
+                                )}
+
+                            </span>
+
+                        </div>
+
+                        <p>
+
+                            ${escapeHTML(
+                                message
+                            )}
+
+                        </p>
+
+                    </div>
+
+                `;
+
+            })
+
+            .join("");
+
+    }catch(error){
+
+        console.error(error);
+
+        container.innerHTML = `
+
+            <div class="empty">
+
+                <i class="fa-solid fa-triangle-exclamation"></i>
+
+                <p>
+                    Gagal memuat saran.
+                </p>
+
+            </div>
+
+        `;
+    }
+}
+
+
+/* =========================
+   SYSTEM INFO
+========================= */
+
+async function loadSystemInfo(){
+
+    const container =
+        document.getElementById(
+            "currentSystemInfo"
+        );
+
+    try{
+
+        const snap =
+            await get(
+                ref(
+                    db,
+                    "system_info"
+                )
+            );
+
+        if(!snap.exists()){
+
+            container.innerHTML = `
+
+                <div class="empty">
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                    <p>
+                        Belum ada system info.
+                    </p>
+
+                </div>
+
+            `;
+
+            return;
+        }
+
+        const data =
+            snap.val();
+
+        let text = "";
+
+        if(
+            typeof data === "string"
+        ){
+
+            text =
+                data;
+
+        }else{
+
+            text =
+                data.message ||
+                data.info ||
+                data.text ||
+                JSON.stringify(data);
+        }
+
+        container.innerHTML = `
+
+            <div style="
+                padding:15px;
+                border:1px solid var(--line);
+                border-radius:13px;
+                background:rgba(5,14,25,.55);
+                color:#c5d7e8;
+                font-size:11px;
+                line-height:1.8;
+                white-space:pre-wrap;
+            ">${escapeHTML(text)}</div>
+
+        `;
+
+        document
+            .getElementById("systemInfo")
+            .value =
+                text;
+
+    }catch(error){
+
+        console.error(error);
+
+        container.innerHTML = `
+
+            <div class="empty">
+
+                <i class="fa-solid fa-triangle-exclamation"></i>
+
+                <p>
+                    Gagal memuat system info.
+                </p>
+
+            </div>
+
+        `;
+    }
+}
+
+
+window.saveSystemInfo =
+async function(){
+
+    const text =
+        document
+            .getElementById("systemInfo")
+            .value
+            .trim();
+
+    if(!text){
+
+        showToast(
+            "Isi informasi terlebih dahulu."
+        );
+
+        return;
+    }
+
+    try{
+
+        await set(
+            ref(
+                db,
+                "system_info"
+            ),
+            {
+
+                message:
+                    text,
+
+                updatedAt:
+                    Date.now(),
+
+                updatedBy:
+                    currentUsername
+            }
+        );
+
+        showToast(
+            "System info berhasil disimpan."
+        );
+
+        await loadSystemInfo();
+
+    }catch(error){
+
+        console.error(error);
+
+        showToast(
+            "Gagal menyimpan system info."
+        );
+    }
+};
+
+
+/* =========================
+   DASHBOARD
+========================= */
+
+function updateDashboard(){
+
+    const users =
+        Object.values(
+            usersData
+        );
+
+    const total =
+        users.length;
+
+    const active =
+        users.filter(
+            user=>
+                user &&
+                user.banned !== true
+        ).length;
+
+    const redeemEntries =
+        Object.values(
+            redeemData
+        );
+
+    const availableRedeem =
+        redeemEntries.filter(
+            item=>
+                item &&
+                item.used !== true
+        ).length;
+
+    const pendingRedeem =
+        redeemEntries.filter(
+            item=>
+                item &&
+                item.used === true &&
+                item.processed !== true
+        ).length;
+
+    document
+        .getElementById("statUsers")
+        .textContent =
+            total;
+
+    document
+        .getElementById("statActive")
+        .textContent =
+            active;
+
+    document
+        .getElementById("statRedeem")
+        .textContent =
+            availableRedeem;
+
+    document
+        .getElementById("statPending")
+        .textContent =
+            pendingRedeem;
+
+    document
+        .getElementById("accessInfo")
+        .innerHTML = `
+
+        <div style="
+            display:flex;
+            align-items:center;
+            gap:12px;
+            padding:13px;
+            border-radius:13px;
+            background:rgba(22,136,255,.06);
+            border:1px solid rgba(22,136,255,.12);
+        ">
+
+            <div class="avatar">
+
+                <i class="fa-solid ${
+                    isOwner()
+                    ?
+                    "fa-crown"
+                    :
+                    "fa-user-shield"
+                }"></i>
+
+            </div>
+
+            <div>
+
+                <strong style="font-size:11px;">
+
+                    ${escapeHTML(
+                        currentUsername
+                    )}
+
+                </strong>
+
+                <div style="
+                    color:#62d8ff;
+                    font-size:9px;
+                    margin-top:2px;
+                ">
+
+                    ${escapeHTML(
+                        roleLabel(
+                            currentRole
+                        )
+                    )}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div style="
+            margin-top:10px;
+            font-size:10px;
+            color:#718aa4;
+            line-height:1.7;
+        ">
+
+            ${
+                isOwner()
+                ?
+                "Akses penuh tersedia. Semua fitur management dapat digunakan."
+                :
+                "Akses tk aktif. Fitur Owner seperti Payment dan pengelolaan akun Owner dibatasi."
+            }
+
+        </div>
+
+    `;
+}
+
+
+/* =========================================================
+   ACCESS APK
+========================================================= */
+
+function getAccessApkElement(id){
+    return document.getElementById(id);
+}
+
+
+function accessApkSafeColor(value,fallback){
+
+    const color =
+        String(value || "").trim();
+
+    if(
+        /^#[0-9a-fA-F]{6}$/.test(color)
+    ){
+        return color;
+    }
+
+    return fallback;
+}
+
+
+function setAccessLogoActive(icon){
+
+    document
+        .querySelectorAll(
+            ".access-logo-option"
+        )
+        .forEach(button=>{
+
+            button.classList.toggle(
+                "active",
+                button.dataset.accessIcon === icon
+            );
+
+        });
+}
+
+
+function setAccessColorActive(
+    selector,
+    color
+){
+
+    document
+        .querySelectorAll(
+            selector
+        )
+        .forEach(button=>{
+
+            button.classList.toggle(
+                "active",
+                button.dataset.accessColor === color
+            );
+
+        });
+}
+
+
+window.selectAccessLogo =
+function(button){
+
+    const icon =
+        button.dataset.accessIcon ||
+        "fa-triangle-exclamation";
+
+    accessApkData.icon =
+        icon;
+
+    accessApkData.iconLabel =
+        accessApkLogoLabels[icon] ||
+        "Logo";
+
+    setAccessLogoActive(
+        icon
+    );
+
+    updateAccessPreview();
+};
+
+
+window.selectAccessLogoColor =
+function(button){
+
+    const color =
+        accessApkSafeColor(
+            button.dataset.accessColor,
+            "#ef4444"
+        );
+
+    accessApkData.logoColor =
+        color;
+
+    setAccessColorActive(
+        "#accessLogoColorGrid .access-color-option",
+        color
+    );
+
+    updateAccessPreview();
+};
+
+
+window.selectAccessTextColor =
+function(button){
+
+    const color =
+        accessApkSafeColor(
+            button.dataset.accessColor,
+            "#ffffff"
+        );
+
+    accessApkData.textColor =
+        color;
+
+    setAccessColorActive(
+        "#accessTextColorGrid .access-color-option",
+        color
+    );
+
+    updateAccessPreview();
+};
+
+
+window.updateAccessPreview =
+function(){
+
+    const titleElement =
+        getAccessApkElement(
+            "accessApkTitle"
+        );
+
+    const descriptionElement =
+        getAccessApkElement(
+            "accessApkDescription"
+        );
+
+    const enabledElement =
+        getAccessApkElement(
+            "accessApkEnabled"
+        );
+
+    const lockedElement =
+        getAccessApkElement(
+            "accessApkLocked"
+        );
+
+    if(
+        titleElement
+    ){
+
+        accessApkData.title =
+            titleElement.value;
+
+    }
+
+    if(
+        descriptionElement
+    ){
+
+        accessApkData.description =
+            descriptionElement.value;
+
+    }
+
+    if(
+        enabledElement
+    ){
+
+        accessApkData.enabled =
+            enabledElement.checked;
+
+    }
+
+    if(
+        lockedElement
+    ){
+
+        accessApkData.locked =
+            lockedElement.checked;
+
+    }
+
+    const previewIcon =
+        getAccessApkElement(
+            "accessPreviewIcon"
+        );
+
+    const previewLogo =
+        getAccessApkElement(
+            "accessPreviewLogo"
+        );
+
+    const previewTitle =
+        getAccessApkElement(
+            "accessPreviewTitle"
+        );
+
+    const previewDescription =
+        getAccessApkElement(
+            "accessPreviewDescription"
+        );
+
+    const previewBox =
+        getAccessApkElement(
+            "accessPreviewBox"
+        );
+
+    const previewLockText =
+        getAccessApkElement(
+            "accessPreviewLockText"
+        );
+
+    const status =
+        getAccessApkElement(
+            "accessApkStatus"
+        );
+
+    const lockStatus =
+        getAccessApkElement(
+            "accessApkLockStatus"
+        );
+
+    const logoStatus =
+        getAccessApkElement(
+            "accessApkLogoStatus"
+        );
+
+    if(
+        previewIcon
+    ){
+
+        previewIcon.className =
+            "fa-solid " +
+            accessApkData.icon;
+
+    }
+
+    if(
+        previewLogo
+    ){
+
+        previewLogo.style.background =
+            accessApkData.logoColor;
+
+    }
+
+    if(
+        previewTitle
+    ){
+
+        previewTitle.textContent =
+            accessApkData.title ||
+            "Judul Access APK";
+
+        previewTitle.style.color =
+            accessApkData.textColor;
+
+    }
+
+    if(
+        previewDescription
+    ){
+
+        previewDescription.textContent =
+            accessApkData.description ||
+            "Deskripsi Access APK";
+
+        previewDescription.style.color =
+            accessApkData.textColor;
+
+    }
+
+    if(
+        previewBox
+    ){
+
+        previewBox.classList.toggle(
+            "access-preview-off",
+            !accessApkData.enabled
+        );
+
+    }
+
+    if(
+        previewLockText
+    ){
+
+        previewLockText.textContent =
+            accessApkData.locked
+            ?
+            "LOCK UNTUK ROLE SELAIN OWNER"
+            :
+            "BOX SAJA • TANPA LOCK";
+
+    }
+
+    if(
+        status
+    ){
+
+        status.textContent =
+            accessApkData.enabled
+            ?
+            "Aktif"
+            :
+            "Tidak aktif";
+
+        status.classList.toggle(
+            "access-status-online",
+            accessApkData.enabled
+        );
+
+        status.classList.toggle(
+            "access-status-offline",
+            !accessApkData.enabled
+        );
+
+    }
+
+    if(
+        lockStatus
+    ){
+
+        lockStatus.textContent =
+            accessApkData.locked
+            ?
+            "Aktif"
+            :
+            "Nonaktif";
+
+    }
+
+    if(
+        logoStatus
+    ){
+
+        logoStatus.textContent =
+            accessApkData.iconLabel ||
+            accessApkLogoLabels[
+                accessApkData.icon
+            ] ||
+            "Logo";
+
+    }
+
+    const updatedStatus =
+        getAccessApkElement(
+            "accessApkUpdatedStatus"
+        );
+
+    if(
+        updatedStatus
+    ){
+
+        updatedStatus.textContent =
+            accessApkData.updatedAt
+            ?
+            formatDate(
+                accessApkData.updatedAt
+            )
+            :
+            "Belum ada";
+
+    }
+
+};
+
+
+function fillAccessApkForm(){
+    const accessApkPin = document.getElementById("accessApkPin");
+    if(accessApkPin) accessApkPin.value = accessApkData.pin || "0000";
+
+    const title =
+        getAccessApkElement(
+            "accessApkTitle"
+        );
+
+    const description =
+        getAccessApkElement(
+            "accessApkDescription"
+        );
+
+    const enabled =
+        getAccessApkElement(
+            "accessApkEnabled"
+        );
+
+    const locked =
+        getAccessApkElement(
+            "accessApkLocked"
+        );
+
+    if(title){
+        title.value = accessApkData.title || "";
+    }
+
+    if(description){
+        description.value = accessApkData.description || "";
+    }
+
+    if(enabled){
+        enabled.checked = accessApkData.enabled === true;
+    }
+
+    if(locked){
+        locked.checked = accessApkData.locked !== false;
+    }
+
+    setAccessLogoActive(accessApkData.icon);
+
+    setAccessColorActive(
+        "#accessLogoColorGrid .access-color-option",
+        accessApkData.logoColor
+    );
+
+    setAccessColorActive(
+        "#accessTextColorGrid .access-color-option",
+        accessApkData.textColor
+    );
+
+    updateAccessPreview();
+}
+
+
+window.loadAccessAPK =
+async function(){
+
+    try{
+
+        const snap =
+            await get(
+                ref(
+                    db,
+                    "access_apk"
+                )
+            );
+
+        if(
+            snap.exists()
+        ){
+
+            const data =
+                snap.val() || {};
+
+            accessApkData = {
+
+                enabled:
+                    data.enabled === true,
+
+                locked:
+                    data.locked !== false,
+
+                icon:
+                    data.icon ||
+                    "fa-triangle-exclamation",
+
+                iconLabel:
+                    data.iconLabel ||
+                    accessApkLogoLabels[
+                        data.icon ||
+                        "fa-triangle-exclamation"
+                    ] ||
+                    "Warning",
+
+                title:
+                    String(
+                        data.title ||
+                        "APK Sedang Maintenance"
+                    ),
+
+                description:
+                    String(
+                        data.description ||
+                        "Sistem sedang diperbaiki. Silakan tunggu sampai selesai."
+                    ),
+
+                logoColor:
+                    accessApkSafeColor(
+                        data.logoColor,
+                        "#ef4444"
+                    ),
+
+                textColor:
+                    accessApkSafeColor(
+                        data.textColor,
+                        "#ffffff"
+                    ),
+
+                updatedAt:
+                    Number(
+                        data.updatedAt ||
+                        0
+                    ),
+
+                pin:
+                    String(data.pin || "0000").replace(/\D/g,"").slice(0,4) || "0000",
+
+                updatedBy:
+                    String(
+                        data.updatedBy ||
+                        ""
+                    )
+
+            };
+
+        }else{
+
+            accessApkData = {
+
+                enabled:false,
+                locked:true,
+                icon:"fa-triangle-exclamation",
+                iconLabel:"Warning",
+                title:"APK Sedang Maintenance",
+                description:"Sistem sedang diperbaiki. Silakan tunggu sampai selesai.",
+                logoColor:"#ef4444",
+                textColor:"#ffffff",
+                updatedAt:0,
+                updatedBy:""
+
+            };
+
+        }
+
+        fillAccessApkForm();
+
+    }catch(error){
+
+        console.error(
+            "Access APK load error:",
+            error
+        );
+
+        showToast(
+            "Gagal memuat Access APK."
+        );
+
+    }
+
+};
+
+
+window.saveAccessAPK =
+async function(){
+    const accessApkPinElement =
+        document.getElementById("accessApkPin");
+
+    const accessApkPin =
+        accessApkPinElement
+        ? accessApkPinElement.value.replace(/\D/g,"").slice(0,4)
+        : "";
+
+    if(accessApkPin.length !== 4){
+        showToast("PIN harus tepat 4 digit.");
+        if(accessApkPinElement)
+            accessApkPinElement.focus();
+        return;
+    }
+
+    accessApkData.pin = accessApkPin;
+
+    const titleElement =
+        getAccessApkElement(
+            "accessApkTitle"
+        );
+
+    const descriptionElement =
+        getAccessApkElement(
+            "accessApkDescription"
+        );
+
+    const enabledElement =
+        getAccessApkElement(
+            "accessApkEnabled"
+        );
+
+    const lockedElement =
+        getAccessApkElement(
+            "accessApkLocked"
+        );
+
+    const title =
+        titleElement
+        ?
+        titleElement.value.trim()
+        :
+        "";
+
+    const description =
+        descriptionElement
+        ?
+        descriptionElement.value.trim()
+        :
+        "";
+
+    if(
+        !title
+    ){
+
+        showToast(
+            "Judul Access APK belum diisi."
+        );
+
+        if(titleElement)
+            titleElement.focus();
+
+        return;
+
+    }
+
+    if(
+        !description
+    ){
+
+        showToast(
+            "Deskripsi Access APK belum diisi."
+        );
+
+        if(descriptionElement)
+            descriptionElement.focus();
+
+        return;
+
+    }
+
+    accessApkData.title =
+        title;
+
+    accessApkData.description =
+        description;
+
+    accessApkData.enabled =
+        enabledElement
+        ?
+        enabledElement.checked
+        :
+        false;
+
+    accessApkData.locked =
+        lockedElement
+        ?
+        lockedElement.checked
+        :
+        true;
+
+    accessApkData.icon =
+        accessApkData.icon ||
+        "fa-triangle-exclamation";
+
+    accessApkData.iconLabel =
+        accessApkData.iconLabel ||
+        accessApkLogoLabels[
+            accessApkData.icon
+        ] ||
+        "Warning";
+
+    accessApkData.logoColor =
+        accessApkSafeColor(
+            accessApkData.logoColor,
+            "#ef4444"
+        );
+
+    accessApkData.textColor =
+        accessApkSafeColor(
+            accessApkData.textColor,
+            "#ffffff"
+        );
+
+    accessApkData.updatedAt =
+        Date.now();
+
+    accessApkData.updatedBy =
+        currentUsername;
+
+    try{
+
+        await set(
+            ref(
+                db,
+                "access_apk"
+            ),
+            {
+
+                enabled:
+                    accessApkData.enabled,
+
+                locked:
+                    accessApkData.locked,
+
+                icon:
+                    accessApkData.icon,
+
+                iconLabel:
+                    accessApkData.iconLabel,
+
+                title:
+                    accessApkData.title,
+
+                description:
+                    accessApkData.description,
+
+                logoColor:
+                    accessApkData.logoColor,
+
+                textColor:
+                    accessApkData.textColor,
+
+                pin:
+                    accessApkData.pin,
+
+                updatedAt:
+                    accessApkData.updatedAt,
+
+                updatedBy:
+                    accessApkData.updatedBy
+
+            }
+        );
+
+        updateAccessPreview();
+
+        showToast(
+            accessApkData.enabled
+            ?
+            "Access APK berhasil dikirim dan diaktifkan."
+            :
+            "Access APK berhasil disimpan dalam keadaan nonaktif."
+        );
+
+    }catch(error){
+
+        console.error(
+            "Access APK save error:",
+            error
+        );
+
+        showToast(
+            "Gagal menyimpan Access APK."
+        );
+
+    }
+
+};
+
+
+window.removeAccessAPK =
+async function(){
+
+    const confirmed =
+        confirm(
+            "Hapus konfigurasi Access APK dan matikan box?"
+        );
+
+    if(
+        !confirmed
+    ){
+
+        return;
+
+    }
+
+    try{
+
+        await remove(
+            ref(
+                db,
+                "access_apk"
+            )
+        );
+
+        accessApkData = {
+
+            enabled:false,
+            locked:true,
+            icon:"fa-triangle-exclamation",
+            iconLabel:"Warning",
+            title:"APK Sedang Maintenance",
+            description:"Sistem sedang diperbaiki. Silakan tunggu sampai selesai.",
+            logoColor:"#ef4444",
+            textColor:"#ffffff",
+            updatedAt:0,
+            pin:"0000",
+            updatedBy:""
+
+        };
+
+        fillAccessApkForm();
+
+        showToast(
+            "Access APK berhasil dihapus."
+        );
+
+    }catch(error){
+
+        console.error(
+            "Access APK remove error:",
+            error
+        );
+
+        showToast(
+            "Gagal menghapus Access APK."
+        );
+
+    }
+
+};
+
+/* =========================================================
+   GLOBAL SENDER
+========================================================= */
+let globalSenderRecords = {};
+let globalSenderPendingRecord = null;
+let globalSenderProgressTimer = null;
+
+function globalSenderStatus(record){
+    const cooldownUntil = Number(record?.cooldownUntil || 0);
+    if (cooldownUntil > Date.now()) return {key:"cooldown", label:"Cooldown", until:cooldownUntil};
+    return {key:"active", label:"Active", until:0};
+}
+
+function renderGlobalSenders(data){
+    globalSenderRecords = data && typeof data === "object" ? data : {};
+    const entries = Object.entries(globalSenderRecords).filter(([,v]) => v && typeof v === "object");
+    const count = entries.length;
+    const empty = document.getElementById("globalSenderEmpty");
+    const listWrap = document.getElementById("globalSenderListWrap");
+    document.getElementById("globalSenderCount").textContent = `${count} sender found`;
+    document.getElementById("globalSenderSubcount").textContent = `${count} sender found`;
+    empty.classList.toggle("hidden", count > 0);
+    listWrap.classList.toggle("hidden", count === 0);
+    const list = document.getElementById("globalSenderList");
+    if (!count){ list.innerHTML = ""; return; }
+    list.innerHTML = entries.map(([key,record]) => {
+        const status = globalSenderStatus(record);
+        const phone = `${record.dialCode || ""} ${record.phone || ""}`.trim();
+        const added = record.addedAt ? formatDate(record.addedAt) : "Tanggal tidak tersedia";
+        const statusDetail = status.key === "cooldown"
+            ? `Tersedia lagi: ${formatDate(status.until)}`
+            : "Sender tersedia";
+        return `<article class="global-sender-card">
+            <div class="global-sender-card-head"><div class="global-sender-card-logo"><i class="fa-solid fa-earth-asia"></i></div><div><h3>Global sender</h3><p>${escapeHTML(record.countryName || "Negara")}</p></div></div>
+            <div class="global-sender-number">${escapeHTML(record.flag || "🌐")} ${escapeHTML(phone)}</div>
+            <div class="global-sender-meta">Tanggal ditambahkan: ${escapeHTML(added)}<br>${escapeHTML(statusDetail)}</div>
+            <span class="global-sender-status ${status.key}"><i class="fa-solid ${status.key === "active" ? "fa-circle-check" : "fa-clock"}"></i>${status.label}</span>
+            <div class="global-sender-card-actions"><button class="global-sender-delete" onclick="deleteGlobalSender('${escapeHTML(key)}')"><i class="fa-solid fa-trash"></i> Hapus</button></div>
+        </article>`;
+    }).join("");
+}
+
+function listenGlobalSenders(){
+    onValue(ref(db, "global_senders"), snapshot => {
+        renderGlobalSenders(snapshot.exists() ? snapshot.val() : {});
+    }, error => {
+        console.error("Global sender listener:", error);
+        showToast("Gagal memuat Global Sender dari Firebase.");
+    });
+}
+
+window.openGlobalSenderModal = function(){
+    document.getElementById("globalSenderFormView").classList.remove("hidden");
+    document.getElementById("globalSenderLoadingView").classList.add("hidden");
+    document.getElementById("globalSenderSuccessView").classList.add("hidden");
+    document.getElementById("globalSenderModal").classList.remove("hidden");
+    document.getElementById("globalSenderPhone").value = "";
+    document.getElementById("globalSenderCountry").value = "+62|ID|🇮🇩";
+    document.getElementById("globalSenderDial").value = "+62";
+    updateGlobalSenderPhoneHelp();
+};
+
+window.closeGlobalSenderModal = function(){
+    if (globalSenderProgressTimer){ clearInterval(globalSenderProgressTimer); globalSenderProgressTimer = null; }
+    document.getElementById("globalSenderModal").classList.add("hidden");
+};
+
+window.finishGlobalSenderModal = function(){
+    closeGlobalSenderModal();
+    showToast("Global sender berhasil ditambahkan.");
+};
+
+function updateGlobalSenderPhoneHelp(){
+    const country = document.getElementById("globalSenderCountry").value.split("|");
+    const dial = country[0] || "+62";
+    document.getElementById("globalSenderDial").value = dial;
+    const help = document.getElementById("globalSenderPhoneHelp");
+    const phone = document.getElementById("globalSenderPhone");
+    if (country[1] === "ID"){
+        phone.placeholder = "812345678";
+        help.textContent = "Untuk Indonesia, masukkan nomor tanpa +62 dan tanpa angka 0 di depan. Contoh: 812345678.";
+    } else {
+        phone.placeholder = "Nomor tanpa kode negara";
+        help.textContent = `Masukkan nomor lokal untuk negara berkode ${dial}, hanya angka tanpa kode negara.`;
+    }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    const countrySelect = document.getElementById("globalSenderCountry");
+    if (countrySelect) countrySelect.addEventListener("change", updateGlobalSenderPhoneHelp);
+});
+
+window.submitGlobalSender = async function(event){
+    event.preventDefault();
+    if (!isOwner()) { showToast("Fitur ini hanya tersedia untuk Owner."); return; }
+    const country = document.getElementById("globalSenderCountry").value.split("|");
+    const dialCode = country[0] || "+62";
+    const countryCode = country[1] || "ID";
+    const flag = country[2] || "🌐";
+    const rawPhone = document.getElementById("globalSenderPhone").value.replace(/\D/g, "");
+    if (countryCode === "ID" && !/^8\d{8,12}$/.test(rawPhone)) {
+        showToast("Nomor Indonesia harus diawali angka 8, tanpa 0 atau +62. Contoh: 812345678.");
+        return;
+    }
+    if (countryCode !== "ID" && !/^\d{6,15}$/.test(rawPhone)) {
+        showToast("Periksa nomor telepon. Masukkan 6–15 digit tanpa kode negara.");
+        return;
+    }
+    const duplicate = Object.values(globalSenderRecords).some(record =>
+        record && record.dialCode === dialCode && String(record.phone || "") === rawPhone
+    );
+    if (duplicate) { showToast("Nomor tersebut sudah ada di daftar Global Sender."); return; }
+
+    globalSenderPendingRecord = {
+        phone: rawPhone,
+        dialCode,
+        countryCode,
+        countryName: countryCode === "ID" ? "Indonesia" : document.getElementById("globalSenderCountry").selectedOptions[0].textContent.replace(/^\S+\s*/, "").replace(/\s*\([^)]*\)$/, ""),
+        flag,
+        code: "DZAK-SYST",
+        status: "active",
+        addedAt: Date.now(),
+        cooldownUntil: 0
+    };
+    document.getElementById("globalSenderFormView").classList.add("hidden");
+    document.getElementById("globalSenderLoadingView").classList.remove("hidden");
+    document.getElementById("globalSenderSuccessView").classList.add("hidden");
+    const bar = document.getElementById("globalSenderProgressBar");
+    const textEl = document.getElementById("globalSenderProgressText");
+    let progress = 0;
+    bar.style.width = "0%";
+    textEl.textContent = "0%";
+    if (globalSenderProgressTimer) clearInterval(globalSenderProgressTimer);
+    globalSenderProgressTimer = setInterval(async () => {
+        progress = Math.min(100, progress + 1);
+        bar.style.width = `${progress}%`;
+        textEl.textContent = `${progress}%`;
+        if (progress < 100) return;
+        clearInterval(globalSenderProgressTimer);
+        globalSenderProgressTimer = null;
+        try {
+            const recordKey = `${Date.now()}_${Math.random().toString(36).slice(2,8)}`;
+            await set(ref(db, `global_senders/${recordKey}`), globalSenderPendingRecord);
+            document.getElementById("globalSenderLoadingView").classList.add("hidden");
+            document.getElementById("globalSenderSuccessView").classList.remove("hidden");
+        } catch (error) {
+            console.error("Add global sender error:", error);
+            document.getElementById("globalSenderLoadingView").classList.add("hidden");
+            document.getElementById("globalSenderFormView").classList.remove("hidden");
+            showToast("Gagal menyimpan sender. Periksa koneksi atau aturan Firebase.");
+        }
+    }, 100);
+};
+
+window.deleteGlobalSender = async function(key){
+    if (!isOwner()) { showToast("Fitur ini hanya tersedia untuk Owner."); return; }
+    const record = globalSenderRecords[key];
+    if (!record) return;
+    if (!confirm(`Hapus sender ${record.dialCode || ""} ${record.phone || ""} dari daftar?`)) return;
+    try {
+        await remove(ref(db, `global_senders/${key}`));
+        showToast("Sender berhasil dihapus.");
+    } catch (error) {
+        console.error("Delete global sender error:", error);
+        showToast("Gagal menghapus sender.");
+    }
+};
+
+
+/* =========================
+   INIT
+========================= */
+
+async function init(){
+
+    const allowed =
+        await verifyAccess();
+
+    if(!allowed)
+        return;
+
+    await loadUsers();
+
+    await loadRedeems();
+
+    await loadSuggestions();
+
+    await loadSystemInfo();
+
+    listenGlobalSenders();
+
+    listenRedeems();
+
+    updateDashboard();
+
+    document
+        .getElementById("loading")
+        .classList
+        .add("hidden");
+}
+
+init();
+
+</script>
+
+</body>
+</html>

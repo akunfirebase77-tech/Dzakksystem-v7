@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+    <title>Pinterest Downloader | DzakkSystem</title>
+
+    <style>
+        @font-face {
+            font-family: "MADE Evolve Sans";
+            src: url("./fonts/MADE Evolve Sans Medium EVO (PERSONAL USE).otf")
+                 format("opentype");
+            font-weight: 400 900;
+            font-display: swap;
+        }
+
+        :root {
+            --bg: #080808;
+            --panel: #111111;
+            --panel2: #151515;
+            --green: #20e878;
+            --green-light: #70ffa7;
+            --text: #f7f7f7;
+            --muted: #999999;
+            --border: #253a2d;
+            --danger: #ff5555;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            padding: 24px 16px 40px;
+            color: var(--text);
+            background:
+                radial-gradient(
+                    ellipse at top,
+                    #10351e 0%,
+                    transparent 43%
+                ),
+                var(--bg);
+            font-family: "MADE Evolve Sans", Arial, sans-serif;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 42px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            color: var(--green);
+            background: #10251a;
+            border: 1px solid #285c3b;
+            border-radius: 14px;
+            box-shadow: 0 0 24px #20e87822;
+            font-size: 22px;
+            font-weight: 900;
+        }
+
+        .brand-name {
+            font-size: 17px;
+            font-weight: 900;
+            letter-spacing: .3px;
+        }
+
+        .brand-sub {
+            margin-top: 3px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 11px;
+            color: var(--green-light);
+            background: #102017;
+            border: 1px solid #234a30;
+            border-radius: 30px;
+            font-size: 10px;
+            white-space: nowrap;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            background: var(--green);
+            border-radius: 50%;
+            box-shadow: 0 0 9px var(--green);
+        }
+
+        .hero {
+            margin-bottom: 26px;
+            text-align: center;
+        }
+
+        .hero-icon {
+            width: 78px;
+            height: 78px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 22px;
+            color: var(--green);
+            background: linear-gradient(145deg, #173723, #0b130e);
+            border: 1px solid #2b6841;
+            border-radius: 25px;
+            box-shadow: 0 0 40px #20e87820;
+        }
+
+        .hero-icon svg {
+            width: 39px;
+            height: 39px;
+        }
+
+        .hero h1 {
+            font-size: clamp(27px, 6vw, 43px);
+            line-height: 1.2;
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 span {
+            color: var(--green);
+            text-shadow: 0 0 24px #20e87828;
+        }
+
+        .hero p {
+            max-width: 440px;
+            margin: 13px auto 0;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .card {
+            padding: 22px;
+            background: linear-gradient(145deg, #141414, #0e0e0e);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            box-shadow: 0 15px 45px #00000040;
+        }
+
+        .field-label {
+            display: block;
+            margin-bottom: 11px;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .input-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 5px;
+            background: #080808;
+            border: 1px solid #303030;
+            border-radius: 13px;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        .input-wrap:focus-within {
+            border-color: var(--green);
+            box-shadow: 0 0 0 3px #20e87812;
+        }
+
+        .link-icon {
+            flex-shrink: 0;
+            padding-left: 9px;
+            color: var(--green);
+            font-size: 19px;
+        }
+
+        #pinUrl {
+            width: 100%;
+            min-width: 0;
+            padding: 12px 0;
+            color: white;
+            background: transparent;
+            border: none;
+            outline: none;
+            font-size: 12px;
+        }
+
+        #pinUrl::placeholder {
+            color: #696969;
+        }
+
+        .paste-btn {
+            flex-shrink: 0;
+            padding: 10px 12px;
+            color: var(--green-light);
+            background: #14251a;
+            border: 1px solid #274d33;
+            border-radius: 9px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .paste-btn:hover {
+            background: #1c3825;
+        }
+
+        .download-btn {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 15px;
+            padding: 15px;
+            color: #061109;
+            background: linear-gradient(110deg, #20e878, #70ffa7);
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 5px 23px #20e8781c;
+            font-size: 14px;
+            font-weight: 900;
+            transition: transform .2s, filter .2s;
+        }
+
+        .download-btn:hover {
+            filter: brightness(1.08);
+            transform: translateY(-2px);
+        }
+
+        .download-btn:disabled {
+            cursor: wait;
+            opacity: .65;
+            transform: none;
+        }
+
+        .note {
+            margin-top: 13px;
+            color: #777;
+            font-size: 10px;
+            line-height: 1.7;
+            text-align: center;
+        }
+
+        .message {
+            display: none;
+            margin-top: 16px;
+            padding: 12px 14px;
+            color: var(--green-light);
+            background: #102017;
+            border: 1px solid #234a30;
+            border-radius: 11px;
+            font-size: 12px;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        .message.error {
+            color: #ff8888;
+            background: #241010;
+            border-color: #512525;
+        }
+
+        .message.show {
+            display: block;
+        }
+
+        .result {
+            display: none;
+            margin-top: 20px;
+            overflow: hidden;
+            background: #101010;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+        }
+
+        .result.show {
+            display: block;
+            animation: appear .3s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            border-bottom: 1px solid #252525;
+        }
+
+        .result-heading h2 {
+            font-size: 14px;
+        }
+
+        .result-tag {
+            padding: 6px 9px;
+            color: var(--green-light);
+            background: #14251a;
+            border-radius: 20px;
+            font-size: 10px;
+        }
+
+        .preview {
+            display: grid;
+            place-items: center;
+            min-height: 130px;
+            max-height: 520px;
+            padding: 12px;
+            background: #080808;
+        }
+
+        .preview img,
+        .preview video {
+            display: block;
+            max-width: 100%;
+            max-height: 480px;
+            border-radius: 10px;
+            object-fit: contain;
+        }
+
+        .preview video {
+            width: 100%;
+        }
+
+        .result-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 15px;
+        }
+
+        .action-btn {
+            flex: 1;
+            min-width: 130px;
+            padding: 12px;
+            text-align: center;
+            text-decoration: none;
+            border: 1px solid #303030;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .action-primary {
+            color: #061109;
+            background: var(--green);
+            border-color: var(--green);
+        }
+
+        .action-secondary {
+            color: #eee;
+            background: #171717;
+        }
+
+        .tips {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 22px;
+        }
+
+        .tip {
+            padding: 14px 9px;
+            text-align: center;
+            background: #101010;
+            border: 1px solid #222;
+            border-radius: 13px;
+        }
+
+        .tip-icon {
+            margin-bottom: 8px;
+            color: var(--green);
+            font-size: 20px;
+        }
+
+        .tip-title {
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .tip-text {
+            margin-top: 5px;
+            color: var(--muted);
+            font-size: 10px;
+            line-height: 1.5;
+        }
+
+        .footer {
+            margin-top: 30px;
+            color: #666;
+            font-size: 10px;
+            line-height: 1.8;
+            text-align: center;
+        }
+
+        .footer span {
+            color: var(--green);
+        }
+
+        .spinner {
+            width: 16px;
+            height: 16px;
+            border: 2px solid #0b4b26;
+            border-top-color: #061109;
+            border-radius: 50%;
+            animation: spin .7s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 18px 13px 30px;
+            }
+
+            .topbar {
+                margin-bottom: 34px;
+            }
+
+            .card {
+                padding: 16px;
+            }
+
+            .brand-name {
+                font-size: 14px;
+            }
+
+            .status {
+                font-size: 9px;
+            }
+
+            .tips {
+                gap: 7px;
+            }
+
+            .tip {
+                padding: 12px 5px;
+            }
+        }
+        
+       .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 22px;
+    padding: 10px 16px;
+    color: #20e878;
+    background: #101510;
+    border: 1px solid #253a2d;
+    border-radius: 11px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 800;
+    transition: .2s ease;
+}
+
+.back-btn span {
+    font-size: 20px;
+    line-height: 1;
+}
+
+.back-btn:hover {
+    background: #173723;
+    border-color: #20e878;
+    box-shadow: 0 0 18px #20e87825;
+    transform: translateX(-3px);
+}
+
+    </style>
+</head>
+
+<body>
+    <main class="container">
+
+<a href="tools.html" class="back-btn">
+    <span>←</span> Back
+</a>
+
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-icon">D</div>
+                <div>
+                    <div class="brand-name">DzakkSystem</div>
+                    <div class="brand-sub">Media Downloader</div>
+                </div>
+            </div>
+
+            <div class="status">
+                <span class="status-dot"></span>
+                PINTEREST TOOLS
+            </div>
+        </header>
+
+        <section class="hero">
+            <div class="hero-icon">
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round"
+                     aria-hidden="true">
+                    <path d="M12 3v12"></path>
+                    <path d="m7 10 5 5 5-5"></path>
+                    <path d="M5 16v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"></path>
+                </svg>
+            </div>
+
+            <h1>Pinterest <span>Downloader</span></h1>
+            <p>
+                Download media Pinterest dengan mudah.
+                Tempel tautan pin, proses, lalu buka hasilnya.
+            </p>
+        </section>
+
+        <section class="card">
+            <label class="field-label" for="pinUrl">
+                Masukkan link Pinterest
+            </label>
+
+            <div class="input-wrap">
+                <span class="link-icon">↗</span>
+
+                <input
+                    type="url"
+                    id="pinUrl"
+                    placeholder="https://pin.it/..."
+                    autocomplete="url"
+                    spellcheck="false"
+                >
+
+                <button class="paste-btn" id="pasteBtn" type="button">
+                    Tempel
+                </button>
+            </div>
+
+            <button class="download-btn" id="downloadBtn" type="button">
+                <span id="buttonIcon">↓</span>
+                <span id="buttonText">Download Pinterest</span>
+            </button>
+
+            <p class="note">
+                Pastikan tautan Pinterest benar dan media bisa diakses.
+                Gunakan hasil unduhan sesuai izin pemilik konten.
+            </p>
+
+            <div class="message" id="message" role="status"></div>
+        </section>
+
+        <section class="result" id="result">
+            <div class="result-heading">
+                <h2>Hasil Download</h2>
+                <span class="result-tag" id="resultTag">MEDIA</span>
+            </div>
+
+            <div class="preview" id="preview">
+                <p style="color:#888;font-size:12px">
+                    Preview media akan muncul di sini.
+                </p>
+            </div>
+
+            <div class="result-actions">
+                <a
+                    href="#"
+                    id="openBtn"
+                    class="action-btn action-secondary"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >Buka Media ↗</a>
+
+                <a
+                    href="#"
+                    id="saveBtn"
+                    class="action-btn action-primary"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    download
+                >Download File ↓</a>
+            </div>
+        </section>
+
+        <section class="tips">
+            <div class="tip">
+                <div class="tip-icon">↗</div>
+                <div class="tip-title">Tempel Link</div>
+                <div class="tip-text">Masukkan URL Pinterest</div>
+            </div>
+
+            <div class="tip">
+                <div class="tip-icon">⌁</div>
+                <div class="tip-title">Proses</div>
+                <div class="tip-text">Cari media dari tautan</div>
+            </div>
+
+            <div class="tip">
+                <div class="tip-icon">↓</div>
+                <div class="tip-title">Simpan</div>
+                <div class="tip-text">Buka atau unduh hasilnya</div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>Powered by <span>DzakkSystem</span></p>
+            <p>Black × Neon Green Interface</p>
+        </footer>
+    </main>
+
+    <script>
+        /*
+         * KONFIGURASI API
+         *
+         * Isi API_KEY dengan API key milik lu.
+         * Jangan bagikan file HTML yang berisi API key rahasia.
+         *
+         * Parameter URL di bawah mengasumsikan API menerima
+         * ?apikey=...&url=...
+         * Sesuaikan jika dokumentasi API memakai parameter lain.
+         */
+
+        const API_ENDPOINT =
+            "https://liora-mmxxvi.my.id/api/downloader/pinterest";
+
+        const API_KEY = "lio_137f896d923563bd07d3c2c57bfd992f";
+
+        const pinUrl = document.getElementById("pinUrl");
+        const pasteBtn = document.getElementById("pasteBtn");
+        const downloadBtn = document.getElementById("downloadBtn");
+        const buttonIcon = document.getElementById("buttonIcon");
+        const buttonText = document.getElementById("buttonText");
+        const message = document.getElementById("message");
+        const result = document.getElementById("result");
+        const preview = document.getElementById("preview");
+        const resultTag = document.getElementById("resultTag");
+        const openBtn = document.getElementById("openBtn");
+        const saveBtn = document.getElementById("saveBtn");
+
+        let currentMediaUrl = "";
+
+        function showMessage(text, isError = false) {
+            message.textContent = text;
+            message.className = "message show";
+
+            if (isError) {
+                message.classList.add("error");
+            }
+        }
+
+        function clearMessage() {
+            message.textContent = "";
+            message.className = "message";
+        }
+
+        function setLoading(isLoading) {
+            downloadBtn.disabled = isLoading;
+
+            if (isLoading) {
+                buttonIcon.innerHTML = '<span class="spinner"></span>';
+                buttonText.textContent = "Sedang memproses...";
+            } else {
+                buttonIcon.textContent = "↓";
+                buttonText.textContent = "Download Pinterest";
+            }
+        }
+
+        function isPinterestUrl(value) {
+            try {
+                const parsed = new URL(value);
+                const host = parsed.hostname.toLowerCase();
+
+                return (
+                    parsed.protocol === "https:" &&
+                    (
+                        host === "pinterest.com" ||
+                        host.endsWith(".pinterest.com") ||
+                        host === "pin.it"
+                    )
+                );
+            } catch {
+                return false;
+            }
+        }
+
+        pasteBtn.addEventListener("click", async () => {
+            try {
+                const text = await navigator.clipboard.readText();
+
+                if (!text) {
+                    showMessage("Clipboard lu kosong.", true);
+                    return;
+                }
+
+                pinUrl.value = text.trim();
+                clearMessage();
+                pinUrl.focus();
+            } catch {
+                showMessage(
+                    "Clipboard tidak bisa diakses. Tempel link secara manual.",
+                    true
+                );
+            }
+        });
+
+        /*
+         * Cari URL media dari beberapa bentuk respons JSON.
+         * Karena struktur respons API belum diketahui,
+         * fungsi ini mencoba beberapa nama field yang umum.
+         */
+
+        function findMedia(data) {
+            const mediaKeys = [
+                "download_url",
+                "downloadUrl",
+                "video_url",
+                "videoUrl",
+                "image_url",
+                "imageUrl",
+                "media_url",
+                "mediaUrl",
+                "original_url",
+                "originalUrl",
+                "hd_url",
+                "hdUrl",
+                "url",
+                "src",
+                "link"
+            ];
+
+            const videoKeys = [
+                "video_url",
+                "videoUrl",
+                "video",
+                "video_hd",
+                "videoHd"
+            ];
+
+            const imageKeys = [
+                "image_url",
+                "imageUrl",
+                "image",
+                "image_hd",
+                "imageHd",
+                "thumbnail"
+            ];
+
+            const found = [];
+            const visited = new Set();
+
+            function addUrl(value, kind = "media") {
+                if (typeof value !== "string") return;
+
+                const url = value.trim();
+
+                if (!/^https?:\/\//i.test(url)) return;
+
+                if (/pinterest\.com|pin\.it/i.test(url)) return;
+
+                if (!found.some(item => item.url === url)) {
+                    found.push({ url, kind });
+                }
+            }
+
+            function walk(value, depth = 0, parentKey = "") {
+                if (depth > 9 || value == null) return;
+
+                if (typeof value === "string") {
+                    if (mediaKeys.includes(parentKey)) {
+                        let kind = "media";
+
+                        if (videoKeys.includes(parentKey)) {
+                            kind = "video";
+                        } else if (imageKeys.includes(parentKey)) {
+                            kind = "image";
+                        }
+
+                        addUrl(value, kind);
+                    }
+                    return;
+                }
+
+                if (typeof value !== "object") return;
+                if (visited.has(value)) return;
+
+                visited.add(value);
+
+                if (Array.isArray(value)) {
+                    for (const item of value) {
+                        walk(item, depth + 1, parentKey);
+                    }
+                    return;
+                }
+
+                for (const [key, child] of Object.entries(value)) {
+                    const normalizedKey = key.toLowerCase();
+
+                    const isVideo =
+                        normalizedKey.includes("video");
+
+                    const isImage =
+                        normalizedKey.includes("image") ||
+                        normalizedKey.includes("photo") ||
+                        normalizedKey.includes("thumbnail");
+
+                    if (
+                        typeof child === "string" &&
+                        (
+                            mediaKeys.includes(normalizedKey) ||
+                            isVideo ||
+                            isImage
+                        )
+                    ) {
+                        addUrl(
+                            child,
+                            isVideo ? "video" :
+                            isImage ? "image" : "media"
+                        );
+                    }
+
+                    walk(child, depth + 1, normalizedKey);
+                }
+            }
+
+            walk(data);
+
+            /*
+             * Fallback: ambil URL HTTP dari objek jika nama field
+             * tidak cocok, tapi jangan mengambil tautan Pinterest.
+             */
+
+            if (found.length === 0) {
+                function fallback(value, depth = 0) {
+                    if (depth > 9 || value == null) return;
+
+                    if (typeof value === "string") {
+                        addUrl(value);
+                        return;
+                    }
+
+                    if (typeof value !== "object") return;
+
+                    if (Array.isArray(value)) {
+                        value.forEach(item => fallback(item, depth + 1));
+                        return;
+                    }
+
+                    Object.values(value).forEach(
+                        item => fallback(item, depth + 1)
+                    );
+                }
+
+                fallback(data);
+            }
+
+            return found;
+        }
+
+        function renderMedia(media) {
+            currentMediaUrl = media.url;
+            result.classList.add("show");
+            preview.replaceChildren();
+
+            const lowerUrl = media.url.toLowerCase();
+            const looksLikeVideo =
+                media.kind === "video" ||
+                /\.(mp4|webm|mov)(?:$|[?#])/i.test(lowerUrl);
+
+            if (looksLikeVideo) {
+                const video = document.createElement("video");
+
+                video.src = media.url;
+                video.controls = true;
+                video.playsInline = true;
+                video.preload = "metadata";
+
+                video.onerror = () => {
+                    showMessage(
+                        "Video tidak bisa dipratinjau. Coba buka media langsung."
+                    );
+                };
+
+                preview.appendChild(video);
+                resultTag.textContent = "VIDEO";
+            } else {
+                const image = document.createElement("img");
+
+                image.src = media.url;
+                image.alt = "Pinterest media preview";
+                image.loading = "lazy";
+
+                image.onerror = () => {
+                    image.remove();
+
+                    const info = document.createElement("p");
+                    info.style.cssText =
+                        "color:#999;font-size:12px;text-align:center";
+                    info.textContent =
+                        "Preview tidak tersedia. Coba buka media langsung.";
+
+                    preview.appendChild(info);
+                };
+
+                preview.appendChild(image);
+                resultTag.textContent = "MEDIA";
+            }
+
+            openBtn.href = media.url;
+            saveBtn.href = media.url;
+
+            const filename = looksLikeVideo
+                ? "dzakksystem-pinterest-video"
+                : "dzakksystem-pinterest-media";
+
+            saveBtn.download = filename;
+
+            result.scrollIntoView({
+                behavior: "smooth",
+                block: "nearest"
+            });
+        }
+
+        async function downloadPinterest() {
+            clearMessage();
+            result.classList.remove("show");
+
+            const inputUrl = pinUrl.value.trim();
+
+            if (!inputUrl) {
+                showMessage("Masukkan link Pinterest terlebih dahulu.", true);
+                pinUrl.focus();
+                return;
+            }
+
+            if (!isPinterestUrl(inputUrl)) {
+                showMessage(
+                    "Link tidak valid. Gunakan link Pinterest atau pin.it.",
+                    true
+                );
+                return;
+            }
+
+            if (
+                !API_KEY ||
+                API_KEY === "MASUKKAN_API_KEY_LU_DI_SINI"
+            ) {
+                showMessage(
+                    "Isi API_KEY di bagian script dengan API key milik lu.",
+                    true
+                );
+                return;
+            }
+
+            setLoading(true);
+
+            try {
+                const apiUrl = new URL(API_ENDPOINT);
+
+                apiUrl.searchParams.set("apikey", API_KEY);
+                apiUrl.searchParams.set("url", inputUrl);
+
+                const response = await fetch(apiUrl.toString(), {
+                    method: "GET",
+                    headers: {
+                        "Accept": "application/json"
+                    }
+                });
+
+                const rawText = await response.text();
+
+                let data;
+
+                try {
+                    data = JSON.parse(rawText);
+                } catch {
+                    throw new Error(
+                        "Respons API bukan JSON. Periksa endpoint API."
+                    );
+                }
+
+                if (!response.ok) {
+                    throw new Error(
+                        data.message ||
+                        data.error ||
+                        `API error: HTTP ${response.status}`
+                    );
+                }
+
+                console.log("Pinterest API response:", data);
+
+                if (
+                    data &&
+                    (
+                        data.success === false ||
+                        data.status === false
+                    )
+                ) {
+                    throw new Error(
+                        data.message ||
+                        data.error ||
+                        "API gagal memproses link."
+                    );
+                }
+
+                const mediaList = findMedia(data);
+
+                if (!mediaList.length) {
+                    throw new Error(
+                        "URL media tidak ditemukan dalam respons API. " +
+                        "Cek Console browser untuk melihat format respons."
+                    );
+                }
+
+                renderMedia(mediaList[0]);
+
+                if (mediaList.length > 1) {
+                    showMessage(
+                        `Berhasil! Ditemukan ${mediaList.length} URL media. ` +
+                        "Menampilkan hasil pertama."
+                    );
+                } else {
+                    showMessage("Berhasil mendapatkan URL media Pinterest.");
+                }
+
+            } catch (error) {
+                console.error("Pinterest Downloader error:", error);
+
+                let text = error.message || "Terjadi kesalahan.";
+
+                if (
+                    error instanceof TypeError &&
+                    /fetch/i.test(error.message)
+                ) {
+                    text =
+                        "Gagal menghubungi API. Bisa jadi server API " +
+                        "memblokir CORS atau sedang tidak tersedia.";
+                }
+
+                showMessage(text, true);
+            } finally {
+                setLoading(false);
+            }
+        }
+
+        downloadBtn.addEventListener("click", downloadPinterest);
+
+        pinUrl.addEventListener("keydown", event => {
+            if (event.key === "Enter") {
+                downloadPinterest();
+            }
+        });
+    </script>
+</body>
+</html>

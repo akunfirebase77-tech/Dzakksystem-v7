@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>Bubble Studio | DzakkSystem</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<style>
+:root {
+    --accent: #ffffff;
+    --bubble-color: 23, 27, 39;
+    --bubble-alpha: .78;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 24px 15px 45px;
+    background:
+        radial-gradient(ellipse at top, #242424 0%, #101010 45%, #050505 100%);
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+}
+
+button, input {
+    font: inherit;
+}
+
+button, a, input {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.container {
+    max-width: 560px;
+    width: 100%;
+    margin: auto;
+}
+
+/* HEADER */
+.header {
+    margin: 0 0 25px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.brand-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: #fff;
+    color: #080808;
+    font-size: 21px;
+    font-weight: 900;
+}
+
+.brand-text h1 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -.6px;
+}
+
+.brand-text p {
+    color: #858585;
+    margin: 4px 0 0;
+    font-size: 10px;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+}
+
+.header-caption {
+    margin-top: 22px;
+}
+
+.header-caption h2 {
+    margin: 0 0 7px;
+    font-size: clamp(24px, 6vw, 31px);
+    font-weight: 800;
+    letter-spacing: -1.1px;
+}
+
+.header-caption p {
+    color: #a1a1a1;
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* PANEL */
+.panel {
+    padding: 17px;
+    margin-bottom: 14px;
+    background: linear-gradient(145deg, #171717, #101010);
+    border: 1px solid #303030;
+    border-radius: 17px;
+    box-shadow: 0 12px 30px #0002;
+}
+
+.panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.panel-heading h3 {
+    font-size: 13px;
+    font-weight: 800;
+    margin: 0;
+}
+
+.panel-number {
+    font-size: 10px;
+    color: #777;
+    letter-spacing: 1px;
+}
+
+/* PREVIEW */
+.preview-panel {
+    padding: 12px;
+    background: #0b0b0b;
+    border: 1px solid #333;
+    border-radius: 19px;
+    margin-bottom: 15px;
+}
+
+.preview-top {
+    padding: 4px 4px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.preview-label {
+    font-size: 10px;
+    color: #a1a1a1;
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+
+.live-indicator {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 9px;
+    color: #c7c7c7;
+    letter-spacing: 1px;
+}
+
+.live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #fff;
+}
+
+.preview-frame {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #171717;
+    border: 1px solid #303030;
+}
+
+#captureArea {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    background-color: #242424;
+    background-image:
+        radial-gradient(circle at 25% 20%, #505050 0%, transparent 40%),
+        linear-gradient(135deg, #151515, #383838);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+/* BUBBLE LEBAR */
+.bubble {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 22px 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    position: relative;
+    border-radius: 21px;
+    border: 1px solid rgba(255,255,255,.25);
+    background: rgba(var(--bubble-color), var(--bubble-alpha));
+    color: #fff;
+    font-size: 15px;
+    line-height: 1.7;
+    font-weight: 600;
+    text-align: left;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+    box-shadow: 0 8px 25px rgba(0,0,0,.2);
+}
+
+#messageText {
+    width: 100%;
+    min-width: 0;
+    text-align: left;
+}
+
+.bubble-date {
+    width: 100%;
+    margin-top: 12px;
+    font-size: 10px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    text-align: right;
+    opacity: .7;
+}
+
+/* NORMAL */
+.bubble.normal {
+    border-radius: 21px;
+    font-family: 'Inter', sans-serif;
+    box-shadow: 0 8px 25px rgba(0,0,0,.2);
+    transform: none;
+}
+
+/* COMIC 3D */
+.bubble.comic {
+    border: 3px solid #111;
+    border-radius: 18px 18px 18px 5px;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    box-shadow: 5px 6px 0 #111;
+    transform: rotate(-1deg);
+}
+
+.bubble.comic .bubble-date {
+    font-family: 'Inter', sans-serif;
+}
+
+/* STATUS */
+.info-line {
+    padding: 12px 3px 3px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: #8b8b8b;
+    font-size: 10px;
+}
+
+.info-line strong {
+    color: #ddd;
+    font-weight: 600;
+}
+
+/* THEME BUTTONS */
+.theme-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.theme-button {
+    min-height: 49px;
+    border-radius: 12px;
+    border: 1px solid #383838;
+    background: #111;
+    color: #c7c7c7;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .18s ease;
+}
+
+.theme-button.active {
+    background: #fff;
+    color: #080808;
+    border-color: #fff;
+}
+
+/* COLOR */
+.color-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#bubbleColor {
+    flex: 0 0 54px;
+    width: 54px;
+    height: 47px;
+    padding: 4px;
+    border-radius: 12px;
+    background: #111;
+    border: 1px solid #414141;
+    cursor: pointer;
+}
+
+.color-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.color-info strong {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.color-info span {
+    color: #909090;
+    font-size: 11px;
+}
+
+.color-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 11px;
+    margin-top: 17px;
+}
+
+.color-preset {
+    width: 29px;
+    height: 29px;
+    padding: 0;
+    border-radius: 50%;
+    border: 2px solid #555;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    cursor: pointer;
+}
+
+.color-preset.active {
+    outline-color: #fff;
+}
+
+/* TRANSPARANSI */
+.opacity-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 17px;
+}
+
+.opacity-heading strong {
+    font-size: 12px;
+}
+
+#opacityValue {
+    font-size: 11px;
+    font-weight: 800;
+    color: #fff;
+    background: #292929;
+    padding: 6px 9px;
+    border-radius: 7px;
+}
+
+#opacitySlider {
+    display: block;
+    width: 100%;
+    margin: 0;
+    height: 6px;
+    accent-color: #fff;
+    cursor: pointer;
+}
+
+.opacity-labels {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 12px;
+    font-size: 10px;
+    color: #969696;
+}
+
+.hint {
+    color: #898989;
+    font-size: 10px;
+    line-height: 1.7;
+    margin: 13px 0 0;
+}
+
+/* BACKGROUND GRID */
+.background-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.bg-option {
+    padding: 0;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 11px;
+    border: 1px solid #383838;
+    background: #101010;
+    color: #ddd;
+    cursor: pointer;
+}
+
+.bg-option.active {
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 1px #fff;
+}
+
+.bg-thumbnail {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background:
+        radial-gradient(circle at 30% 20%, #656565, transparent 55%),
+        linear-gradient(135deg, #111, #444);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.bg-name {
+    display: block;
+    padding: 8px 3px;
+    min-height: 30px;
+    font-size: 10px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+/* DOWNLOAD */
+.download-button {
+    width: 100%;
+    min-height: 49px;
+    padding: 13px;
+    border: 1px solid #fff;
+    border-radius: 12px;
+    background: #fff;
+    color: #080808;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .18s ease;
+}
+
+.download-button:active {
+    transform: scale(.985);
+}
+
+.download-button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+.back-button {
+    display: block;
+    width: 100%;
+    min-height: 45px;
+    padding: 13px;
+    margin-top: 10px;
+    text-align: center;
+    text-decoration: none;
+    color: #ddd;
+    background: #121212;
+    border: 1px solid #363636;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.footer {
+    padding: 10px 0;
+    text-align: center;
+    color: #666;
+    font-size: 10px;
+    letter-spacing: .5px;
+}
+
+/* TOAST */
+#toast {
+    position: fixed;
+    z-index: 20;
+    left: 50%;
+    bottom: 20px;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: calc(100% - 30px);
+    padding: 12px 16px;
+    border: 1px solid #444;
+    border-radius: 11px;
+    background: #fff;
+    color: #080808;
+    font-size: 11px;
+    font-weight: 800;
+    text-align: center;
+    box-shadow: 0 8px 30px #0008;
+    display: none;
+}
+
+@media (max-width: 380px) {
+    body {
+        padding: 18px 10px 30px;
+    }
+
+    .panel {
+        padding: 13px;
+    }
+
+    #captureArea {
+        padding: 20px;
+    }
+
+    .bubble {
+        padding: 17px 18px;
+        font-size: 13px;
+    }
+
+    .background-grid {
+        gap: 7px;
+    }
+
+    .color-presets {
+        gap: 9px;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+    <header class="header">
+        <div class="brand">
+            <div class="brand-icon">B.</div>
+            <div class="brand-text">
+                <h1>DzakkSystem</h1>
+                <p>Bubble Studio</p>
+            </div>
+        </div>
+
+        <div class="header-caption">
+            <h2>Bubble <span style="color:#aaa">Creator.</span></h2>
+            <p>Buat bubble pesan dengan gaya kamu sendiri.<br>Simple, clean, dan siap disimpan.</p>
+        </div>
+    </header>
+
+    <section class="preview-panel">
+        <div class="preview-top">
+            <span class="preview-label">LIVE PREVIEW</span>
+            <span class="live-indicator">
+                <span class="live-dot"></span>
+                REALTIME
+            </span>
+        </div>
+
+        <div class="preview-frame">
+            <div id="captureArea">
+                <div id="bubble" class="bubble normal">
+                    <div id="messageText">Tidak ada teks.</div>
+                    <div class="bubble-date" id="messageDate"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-line">
+            <span>Format gambar</span>
+            <strong>PNG · HD 3x</strong>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="panel-heading">
+            <h3>Tema Bubble</h3>
+            <span class="panel-number">01 / STYLE</span>
+        </div>
+
+        <div class="theme-buttons">
+            <button type="button" class="theme-button" data-theme="comic">
+                Comic 3D
+            </button>
+            <button type="button" class="theme-button active" data-theme="normal">
+                Normal
+            </button>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="panel-heading">
+            <h3>Warna Bubble</h3>
+            <span class="panel-number">02 / COLOR</span>
+        </div>
+
+        <div class="color-row">
+            <input type="color" id="bubbleColor" value="#171B27" aria-label="Pilih warna bubble">
+            <div class="color-info">
+                <strong>Custom Color</strong>
+                <span id="colorHex">#171B27</span>
+            </div>
+        </div>
+
+        <div class="color-presets" id="colorPresets"></div>
+    </section>
+
+    <section class="panel">
+        <div class="panel-heading">
+            <h3>Transparansi</h3>
+            <span class="panel-number">03 / OPACITY</span>
+        </div>
+
+        <div class="opacity-heading">
+            <strong>Atur transparansi bubble</strong>
+            <span id="opacityValue">22%</span>
+        </div>
+
+        <input
+            type="range"
+            id="opacitySlider"
+            min="0"
+            max="95"
+            value="22"
+            step="1"
+            aria-label="Atur transparansi bubble"
+        >
+
+        <div class="opacity-labels">
+            <span>← Lebih pekat</span>
+            <span>Lebih transparan →</span>
+        </div>
+
+        <p class="hint">
+            Geser ke kiri untuk membuat bubble lebih pekat. Geser ke kanan untuk
+            memperlihatkan lebih banyak background di balik bubble.
+        </p>
+    </section>
+
+    <section class="panel">
+        <div class="panel-heading">
+            <h3>Background</h3>
+            <span class="panel-number">04 / WALLPAPER</span>
+        </div>
+
+        <div class="background-grid" id="backgroundGrid"></div>
+
+        <p class="hint">
+            Ubah nama dan URL gambar di script. Background menggunakan mode cover
+            agar gambar memenuhi area tanpa terlihat gepeng.
+        </p>
+    </section>
+
+    <section class="panel">
+        <div class="panel-heading">
+            <h3>Export Gambar</h3>
+            <span class="panel-number">05 / EXPORT</span>
+        </div>
+
+        <button type="button" class="download-button" id="downloadButton">
+            ↓ &nbsp; Download Bubble PNG HD
+        </button>
+
+        <a href="lihat.html" class="back-button" id="backButton">
+            ← &nbsp; Kembali
+        </a>
+
+        <p class="hint">
+            Hanya gambar preview yang disimpan. Panel pengaturan tidak akan masuk
+            ke dalam hasil PNG.
+        </p>
+    </section>
+
+    <footer class="footer">
+        DZAKKSYSTEM · BUBBLE STUDIO
+    </footer>
+
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ==========================================
+   1. BACKGROUND
+   Isi URL gambar langsung di sini.
+   ========================================== */
+  
+const backgrounds = [
+    { name: "sad background 1", url: "https://i.imgur.com/FtnVMnq.jpeg" },
+    { name: "sad background 2", url: "https://i.imgur.com/0nzWuWu.jpeg" },
+    { name: "Apple background", url: "https://i.imgur.com/DgssibK.jpeg" },
+    { name: "banana background", url: "https://i.imgur.com/VVSWNQd.jpeg" },
+    { name: "gojo background", url: "https://i.imgur.com/t80OH8U.jpeg" },
+    { name: "Itachi background", url: "https://i.imgur.com/UiSqys7.jpeg" },
+    { name: "Galaxy background", url: "https://i.imgur.com/LOS4UxB.jpeg" },
+    { name: "blackhole", url: "https://i.imgur.com/KU0LJn5.jpeg" }
+];
+
+/* ==========================================
+   2. WARNA PRESET
+   ========================================== */
+
+const presetColors = [
+    "#171B27",
+    "#FFFFFF",
+    "#000000",
+    "#FF5C7A",
+    "#FF9F43",
+    "#FFD43B",
+    "#3DDC97",
+    "#00B8D9",
+    "#448AFF",
+    "#8B5CF6",
+    "#E879F9",
+    "#795548"
+];
+
+/* ==========================================
+   3. ELEMEN
+   ========================================== */
+
+const captureArea = document.getElementById("captureArea");
+const bubble = document.getElementById("bubble");
+const messageText = document.getElementById("messageText");
+const messageDate = document.getElementById("messageDate");
+const bubbleColor = document.getElementById("bubbleColor");
+const colorHex = document.getElementById("colorHex");
+const opacitySlider = document.getElementById("opacitySlider");
+const opacityValue = document.getElementById("opacityValue");
+const colorPresets = document.getElementById("colorPresets");
+const backgroundGrid = document.getElementById("backgroundGrid");
+const downloadButton = document.getElementById("downloadButton");
+const backButton = document.getElementById("backButton");
+const toast = document.getElementById("toast");
+
+let toastTimeout;
+
+/* ==========================================
+   4. TOAST
+   ========================================== */
+
+function showToast(message) {
+    toast.textContent = message;
+    toast.style.display = "block";
+
+    clearTimeout(toastTimeout);
+
+    toastTimeout = setTimeout(() => {
+        toast.style.display = "none";
+    }, 2400);
+}
+
+/* ==========================================
+   5. TEKS DARI URL
+   Contoh: bubble2.html?text=Halo
+   ========================================== */
+
+const params = new URLSearchParams(window.location.search);
+const questionId = params.get("id");
+const initialText = params.get("text");
+
+messageText.textContent = initialText || "Tidak ada teks.";
+
+if (questionId) {
+    backButton.href = "detail.html?id=" + encodeURIComponent(questionId);
+} else {
+    backButton.href = "lihat.html";
+}
+
+/* ==========================================
+   6. TANGGAL
+   ========================================== */
+
+function updateDate() {
+    const now = new Date();
+
+    messageDate.textContent = now.toLocaleDateString("id-ID", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+    });
+}
+
+/* ==========================================
+   7. TEMA BUBBLE
+   ========================================== */
+
+function setTheme(theme) {
+    bubble.classList.remove("comic", "normal");
+    bubble.classList.add(theme);
+
+    document.querySelectorAll(".theme-button").forEach(button => {
+        button.classList.toggle(
+            "active",
+            button.dataset.theme === theme
+        );
+    });
+}
+
+document.querySelectorAll(".theme-button").forEach(button => {
+    button.addEventListener("click", () => {
+        setTheme(button.dataset.theme);
+    });
+});
+
+/* ==========================================
+   8. WARNA BUBBLE
+   ========================================== */
+
+function hexToRgb(hex) {
+    const clean = hex.replace("#", "");
+    const number = parseInt(clean, 16);
+
+    return {
+        r: (number >> 16) & 255,
+        g: (number >> 8) & 255,
+        b: number & 255
+    };
+}
+
+function applyColor(hex) {
+    if (!/^#[0-9a-fA-F]{6}$/.test(hex)) return;
+
+    const color = hex.toUpperCase();
+    const rgb = hexToRgb(color);
+
+    captureArea.style.setProperty(
+        "--bubble-color",
+        `${rgb.r}, ${rgb.g}, ${rgb.b}`
+    );
+
+    bubbleColor.value = color;
+    colorHex.textContent = color;
+
+    document.querySelectorAll(".color-preset").forEach(button => {
+        button.classList.toggle(
+            "active",
+            button.dataset.color.toUpperCase() === color
+        );
+    });
+
+    updateOpacity();
+}
+
+function renderColorPresets() {
+    colorPresets.innerHTML = "";
+
+    presetColors.forEach(color => {
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "color-preset";
+        button.dataset.color = color;
+        button.style.backgroundColor = color;
+        button.title = color;
+        button.setAttribute("aria-label", "Warna " + color);
+
+        button.addEventListener("click", () => {
+            applyColor(color);
+        });
+
+        colorPresets.appendChild(button);
+    });
+}
+
+bubbleColor.addEventListener("input", () => {
+    applyColor(bubbleColor.value);
+});
+
+/* ==========================================
+   9. TRANSPARANSI
+   ========================================== */
+
+function updateOpacity() {
+    const transparency = Number(opacitySlider.value);
+    const opacity = 1 - transparency / 100;
+
+    captureArea.style.setProperty(
+        "--bubble-alpha",
+        opacity.toFixed(2)
+    );
+
+    opacityValue.textContent = transparency + "%";
+}
+
+opacitySlider.addEventListener("input", updateOpacity);
+
+/* ==========================================
+   10. BACKGROUND THUMBNAILS
+   ========================================== */
+
+function renderBackgrounds() {
+    backgroundGrid.innerHTML = "";
+
+    backgrounds.forEach((background, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "bg-option";
+        button.dataset.index = String(index);
+
+        const thumbnail = document.createElement("span");
+        thumbnail.className = "bg-thumbnail";
+
+        if (background.url.trim()) {
+            thumbnail.style.backgroundImage =
+                `url("${background.url.trim().replace(/["\\]/g, "")}")`;
+        }
+
+        const name = document.createElement("span");
+        name.className = "bg-name";
+        name.textContent = background.name;
+
+        button.append(thumbnail, name);
+
+        button.addEventListener("click", () => {
+            selectBackground(index);
+        });
+
+        backgroundGrid.appendChild(button);
+    });
+}
+
+/* ==========================================
+   11. PILIH BACKGROUND
+   ========================================== */
+
+function selectBackground(index) {
+    const background = backgrounds[index];
+
+    if (!background || !background.url.trim()) {
+        showToast(
+            'Isi URL background "' +
+            (background ? background.name : "") +
+            '" di script terlebih dahulu.'
+        );
+        return;
+    }
+
+    let parsedUrl;
+
+    try {
+        parsedUrl = new URL(background.url.trim(), window.location.href);
+    } catch {
+        showToast("URL background tidak valid.");
+        return;
+    }
+
+    if (!["http:", "https:"].includes(parsedUrl.protocol)) {
+        showToast("Gunakan URL gambar HTTP atau HTTPS.");
+        return;
+    }
+
+    const image = new Image();
+    image.crossOrigin = "anonymous";
+
+    image.onload = () => {
+        captureArea.style.backgroundImage =
+            `url("${parsedUrl.href.replace(/["\\]/g, "")}")`;
+
+        captureArea.style.backgroundPosition = "center";
+        captureArea.style.backgroundSize = "cover";
+        captureArea.style.backgroundRepeat = "no-repeat";
+
+        document.querySelectorAll(".bg-option").forEach(button => {
+            button.classList.toggle(
+                "active",
+                Number(button.dataset.index) === index
+            );
+        });
+
+        showToast("Background " + background.name + " dipilih!");
+    };
+
+    image.onerror = () => {
+        showToast("Gambar gagal dimuat. Periksa URL dan izin CORS.");
+    };
+
+    image.src = parsedUrl.href;
+}
+
+/* ==========================================
+   12. DOWNLOAD PNG HD
+   ========================================== */
+
+downloadButton.addEventListener("click", async () => {
+    if (typeof html2canvas !== "function") {
+        showToast("Library gambar gagal dimuat. Periksa koneksi internet.");
+        return;
+    }
+
+    downloadButton.disabled = true;
+    downloadButton.textContent = "Menyiapkan gambar...";
+
+    try {
+        const canvas = await html2canvas(captureArea, {
+            scale: 3,
+            useCORS: true,
+            allowTaint: false,
+            backgroundColor: "#242424",
+            logging: false
+        });
+
+        const blob = await new Promise(resolve => {
+            canvas.toBlob(resolve, "image/png");
+        });
+
+        if (!blob) {
+            throw new Error("PNG gagal dibuat.");
+        }
+
+        const objectUrl = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+
+        link.href = objectUrl;
+        link.download = "bubble-dzakksystem.png";
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        setTimeout(() => URL.revokeObjectURL(objectUrl), 1500);
+
+        showToast("Bubble berhasil disimpan!");
+    } catch (error) {
+        console.error(error);
+        showToast("Gagal membuat PNG. Periksa background atau izin CORS.");
+    } finally {
+        downloadButton.disabled = false;
+        downloadButton.textContent = "↓  Download Bubble PNG HD";
+    }
+});
+
+/* ==========================================
+   13. INISIALISASI
+   ========================================== */
+
+renderColorPresets();
+renderBackgrounds();
+applyColor("#171B27");
+updateOpacity();
+updateDate();
+setTheme("normal");
+</script>
+</body>
+</html>

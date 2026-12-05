@@ -1,0 +1,2472 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<title>Friend List — DzakkSystem v7</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+html,body{
+    width:100%;
+    min-height:100%;
+    font-family:"Poppins",sans-serif;
+    color:#fff;
+    background:#03070d;
+}
+
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+/* BACKGROUND */
+
+.bg-video{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:-4;
+}
+
+.bg-overlay{
+    position:fixed;
+    inset:0;
+    background:
+        radial-gradient(circle at 20% 10%,rgba(0,110,255,.13),transparent 35%),
+        radial-gradient(circle at 90% 80%,rgba(0,70,180,.12),transparent 35%),
+        rgba(2,6,12,.76);
+    z-index:-3;
+}
+
+.bg-blur{
+    position:fixed;
+    inset:0;
+    backdrop-filter:blur(7px);
+    -webkit-backdrop-filter:blur(7px);
+    z-index:-2;
+}
+
+/* MAIN */
+
+.container{
+    width:min(760px,calc(100% - 28px));
+    margin:0 auto;
+    padding:28px 0 50px;
+}
+
+/* TOP */
+
+.topbar{
+    display:flex;
+    align-items:center;
+    gap:13px;
+    margin-bottom:22px;
+}
+
+.back-btn{
+    width:43px;
+    height:43px;
+    border-radius:14px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    color:#fff;
+    text-decoration:none;
+
+    background:rgba(10,20,35,.72);
+    border:1px solid rgba(90,150,255,.2);
+
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+
+    transition:.22s ease;
+}
+
+.back-btn:hover{
+    transform:translateY(-2px);
+    border-color:rgba(80,150,255,.45);
+}
+
+.title-box{
+    flex:1;
+}
+
+.title-box h1{
+    font-size:22px;
+    font-weight:600;
+    letter-spacing:-.3px;
+}
+
+.title-box p{
+    margin-top:2px;
+    font-size:11px;
+    color:#7e8b9d;
+}
+
+/* GLASS */
+
+.glass{
+    background:rgba(7,15,27,.76);
+    border:1px solid rgba(90,150,255,.17);
+    border-radius:20px;
+
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+
+    box-shadow:
+        0 20px 50px rgba(0,0,0,.22);
+}
+
+/* SEARCH */
+
+.search-box{
+    padding:16px;
+    margin-bottom:16px;
+}
+
+.search-label{
+    font-size:11px;
+    color:#7f8da0;
+    margin-bottom:8px;
+}
+
+.search-row{
+    display:flex;
+    gap:9px;
+}
+
+.search-input{
+    flex:1;
+    min-width:0;
+
+    height:46px;
+    padding:0 14px;
+
+    border-radius:13px;
+    outline:none;
+
+    color:#fff;
+    background:rgba(0,0,0,.25);
+    border:1px solid rgba(100,150,220,.18);
+
+    font-family:inherit;
+    font-size:12px;
+
+    transition:.2s ease;
+}
+
+.search-input::placeholder{
+    color:#596779;
+}
+
+.search-input:focus{
+    border-color:rgba(60,145,255,.55);
+    background:rgba(0,0,0,.35);
+}
+
+.search-btn{
+    width:48px;
+    height:46px;
+
+    border:0;
+    border-radius:13px;
+
+    color:#fff;
+    background:linear-gradient(135deg,#087cff,#0752bb);
+
+    cursor:pointer;
+    font-size:15px;
+
+    transition:.2s ease;
+}
+
+.search-btn:hover{
+    transform:translateY(-2px);
+}
+
+.search-result{
+    margin-top:12px;
+}
+
+/* SECTIONS */
+
+.section{
+    margin-top:20px;
+}
+
+.section-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    margin-bottom:9px;
+    padding:0 4px;
+}
+
+.section-title{
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+    font-size:13px;
+    font-weight:600;
+}
+
+.section-title i{
+    color:#459aff;
+    font-size:13px;
+}
+
+.section-count{
+    min-width:24px;
+    height:22px;
+    padding:0 7px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:8px;
+
+    color:#80a8dc;
+    background:rgba(40,110,190,.1);
+    border:1px solid rgba(70,140,230,.13);
+
+    font-size:10px;
+}
+
+/* USER CARD */
+
+.user-card{
+    position:relative;
+
+    display:flex;
+    align-items:center;
+    gap:13px;
+
+    padding:14px;
+
+    margin-bottom:9px;
+
+    background:rgba(8,17,29,.78);
+    border:1px solid rgba(80,140,220,.14);
+    border-radius:17px;
+
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+
+    transition:.22s ease;
+}
+
+.user-card:hover{
+    transform:translateY(-2px);
+    border-color:rgba(80,150,255,.3);
+    background:rgba(10,22,38,.88);
+}
+
+.avatar{
+    width:48px;
+    height:48px;
+
+    flex-shrink:0;
+
+    border-radius:15px;
+    object-fit:cover;
+
+    background:#08111d;
+    border:1px solid rgba(100,160,255,.2);
+}
+
+.user-info{
+    min-width:0;
+    flex:1;
+}
+
+.user-name-row{
+    display:flex;
+    align-items:center;
+    gap:6px;
+}
+
+.display-name{
+    max-width:170px;
+
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+
+    font-size:13px;
+    font-weight:600;
+}
+
+.verified{
+    color:#4b9cff;
+    font-size:11px;
+}
+
+.username{
+    margin-top:2px;
+
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+
+    color:#78879a;
+    font-size:10px;
+}
+
+.uid{
+    margin-top:3px;
+
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+
+    color:#566476;
+    font-size:9px;
+}
+
+.status-row{
+    display:flex;
+    align-items:center;
+    gap:6px;
+
+    margin-top:5px;
+
+    color:#778598;
+    font-size:9px;
+}
+
+.status-dot{
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:#697483;
+    box-shadow:0 0 0 2px rgba(105,116,131,.08);
+}
+
+.status-dot.online{
+    background:#36d875;
+    box-shadow:0 0 8px rgba(54,216,117,.42);
+}
+
+.status-text.online{
+    color:#53db88;
+}
+
+.status-text.offline{
+    color:#687687;
+}
+
+/* RIGHT AREA */
+
+.card-right{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    flex-shrink:0;
+}
+
+.streak-badge{
+    min-width:43px;
+    height:32px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:5px;
+
+    padding:0 8px;
+
+    border-radius:10px;
+
+    background:rgba(80,90,105,.08);
+    border:1px solid rgba(120,130,145,.1);
+
+    color:#6e7a89;
+    font-size:10px;
+    font-weight:600;
+
+    transition:.2s ease;
+}
+
+.streak-badge i{
+    font-size:12px;
+    color:#66717f;
+}
+
+.streak-badge.active{
+    background:rgba(255,85,35,.08);
+    border-color:rgba(255,100,45,.18);
+    color:#ff8a59;
+}
+
+.streak-badge.active i{
+    color:#ff6033;
+}
+
+.unreplied-badge{
+    min-width:23px;
+    height:23px;
+
+    display:none;
+    align-items:center;
+    justify-content:center;
+
+    padding:0 6px;
+
+    border-radius:50px;
+
+    background:#e93646;
+    color:#fff;
+
+    box-shadow:0 0 13px rgba(233,54,70,.28);
+
+    font-size:9px;
+    font-weight:700;
+}
+
+.unreplied-badge.show{
+    display:flex;
+}
+
+/* BUTTONS */
+
+.action-btn{
+    height:34px;
+
+    padding:0 12px;
+
+    border:1px solid rgba(80,150,255,.18);
+    border-radius:10px;
+
+    color:#fff;
+    background:rgba(20,45,75,.55);
+
+    font-family:inherit;
+    font-size:10px;
+    font-weight:500;
+
+    cursor:pointer;
+
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+
+    transition:.2s ease;
+}
+
+.action-btn:hover{
+    transform:translateY(-1px);
+    border-color:rgba(80,150,255,.4);
+    background:rgba(25,60,100,.7);
+}
+
+.action-btn.primary{
+    background:linear-gradient(135deg,#087cff,#0752bb);
+    border-color:transparent;
+}
+
+.action-btn.danger{
+    color:#ff8b96;
+    background:rgba(190,40,60,.08);
+    border-color:rgba(220,70,85,.14);
+}
+
+.action-btn.success{
+    color:#61e396;
+    background:rgba(40,190,105,.08);
+    border-color:rgba(40,190,105,.15);
+}
+
+.action-btn.small{
+    height:32px;
+    padding:0 10px;
+}
+
+/* SEARCH RESULT */
+
+.search-result-card{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    padding:14px;
+
+    border-radius:15px;
+
+    background:rgba(10,21,36,.72);
+    border:1px solid rgba(75,145,240,.16);
+}
+
+.result-info{
+    flex:1;
+    min-width:0;
+}
+
+.result-name{
+    font-size:13px;
+    font-weight:600;
+}
+
+.result-username{
+    color:#758397;
+    font-size:10px;
+    margin-top:2px;
+}
+
+.result-uid{
+    color:#536274;
+    font-size:9px;
+    margin-top:3px;
+}
+
+.result-status{
+    margin-top:5px;
+}
+
+/* REQUEST CARD */
+
+.request-card{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    padding:13px;
+
+    margin-bottom:9px;
+
+    border-radius:16px;
+
+    background:rgba(9,19,32,.76);
+    border:1px solid rgba(75,145,240,.13);
+}
+
+.request-info{
+    flex:1;
+    min-width:0;
+}
+
+.request-name{
+    font-size:12px;
+    font-weight:600;
+}
+
+.request-username{
+    color:#748398;
+    font-size:9px;
+    margin-top:2px;
+}
+
+.request-actions{
+    display:flex;
+    gap:6px;
+}
+
+/* EMPTY */
+
+.empty{
+    padding:25px 16px;
+
+    text-align:center;
+
+    border-radius:16px;
+
+    color:#59687a;
+    background:rgba(7,15,27,.52);
+    border:1px dashed rgba(80,140,220,.12);
+
+    font-size:10px;
+}
+
+.empty i{
+    display:block;
+    margin-bottom:8px;
+
+    color:#3e526b;
+    font-size:22px;
+}
+
+/* TOAST */
+
+.toast{
+    position:fixed;
+    left:50%;
+    bottom:24px;
+
+    transform:translate(-50%,20px);
+
+    max-width:calc(100% - 30px);
+
+    padding:11px 16px;
+
+    border-radius:12px;
+
+    background:rgba(7,14,25,.94);
+    border:1px solid rgba(90,150,255,.2);
+
+    color:#dce8f8;
+
+    font-size:10px;
+
+    opacity:0;
+    pointer-events:none;
+
+    transition:.25s ease;
+
+    z-index:100;
+}
+
+.toast.show{
+    opacity:1;
+    transform:translate(-50%,0);
+}
+
+/* LOADING */
+
+.loading{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+
+    padding:20px;
+
+    color:#68788c;
+    font-size:10px;
+}
+
+.loading i{
+    color:#428fff;
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+    .container{
+        width:calc(100% - 20px);
+        padding-top:18px;
+    }
+
+    .title-box h1{
+        font-size:19px;
+    }
+
+    .user-card{
+        padding:12px;
+    }
+
+    .avatar{
+        width:45px;
+        height:45px;
+    }
+
+    .display-name{
+        max-width:120px;
+    }
+
+    .card-right{
+        gap:5px;
+    }
+
+    .streak-badge{
+        min-width:38px;
+        height:29px;
+        padding:0 6px;
+    }
+
+    .action-btn{
+        height:31px;
+        padding:0 9px;
+    }
+
+    .request-card{
+        align-items:flex-start;
+    }
+
+    .request-actions{
+        flex-direction:column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<video class="bg-video"
+       autoplay
+       muted
+       loop
+       playsinline>
+    <source src="https://files.catbox.moe/b1eiej.mp4" type="video/mp4">
+</video>
+
+<div class="bg-overlay"></div>
+<div class="bg-blur"></div>
+
+<main class="container">
+
+    <div class="topbar">
+
+        <a href="profil.html" class="back-btn">
+            <i class="fa-solid fa-arrow-left"></i>
+        </a>
+
+        <div class="title-box">
+            <h1>Friend List</h1>
+            <p>Teman, permintaan dan status aktivitas</p>
+        </div>
+
+    </div>
+
+
+    <!-- SEARCH -->
+
+    <section class="glass search-box">
+
+        <div class="search-label">
+            Cari pengguna berdasarkan UID
+        </div>
+
+        <div class="search-row">
+
+            <input
+                id="searchInput"
+                class="search-input"
+                type="text"
+                autocomplete="off"
+                placeholder="Contoh: Dzk-8F4A21C9"
+            >
+
+            <button id="searchBtn" class="search-btn">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+
+        </div>
+
+        <div id="searchResult" class="search-result"></div>
+
+    </section>
+
+
+    <!-- REQUESTS -->
+
+    <section class="section">
+
+        <div class="section-head">
+
+            <div class="section-title">
+                <i class="fa-solid fa-user-plus"></i>
+                Friend Request
+            </div>
+
+            <div id="requestCount" class="section-count">
+                0
+            </div>
+
+        </div>
+
+        <div id="requestsList">
+            <div class="loading">
+                <i class="fa-solid fa-spinner fa-spin"></i>
+                Memuat permintaan...
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- FRIENDS -->
+
+    <section class="section">
+
+        <div class="section-head">
+
+            <div class="section-title">
+                <i class="fa-solid fa-user-group"></i>
+                My Friends
+            </div>
+
+            <div id="friendCount" class="section-count">
+                0
+            </div>
+
+        </div>
+
+        <div id="friendsList">
+            <div class="loading">
+                <i class="fa-solid fa-spinner fa-spin"></i>
+                Memuat teman...
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- SENT -->
+
+    <section class="section">
+
+        <div class="section-head">
+
+            <div class="section-title">
+                <i class="fa-solid fa-paper-plane"></i>
+                Sent Requests
+            </div>
+
+            <div id="sentCount" class="section-count">
+                0
+            </div>
+
+        </div>
+
+        <div id="sentList">
+            <div class="loading">
+                <i class="fa-solid fa-spinner fa-spin"></i>
+                Memuat...
+            </div>
+        </div>
+
+    </section>
+
+</main>
+
+
+<div id="toast" class="toast"></div>
+
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+
+import {
+    getDatabase,
+    ref,
+    get,
+    update,
+    onValue,
+    onDisconnect,
+    serverTimestamp
+}
+from "https://www.gstatic.com/firebasejs/12.0.0/firebase-database.js";
+
+
+/* =========================================================
+   FIREBASE
+========================================================= */
+
+const firebaseConfig = {
+    apiKey: "AIzaSyCpPRQdXEDX57Nr3fk0vo8_jvdPl5SPbA",
+    authDomain: "penyimpanan-87946.firebaseapp.com",
+    databaseURL: "https://penyimpanan-87946-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "penyimpanan-87946",
+    storageBucket: "penyimpanan-87946.firebasestorage.app",
+    messagingSenderId: "645444224007",
+    appId: "1:645444224007:web:dd54504e128448bb5216a2",
+    measurementId: "G-0570XVQ4JV"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+
+/* =========================================================
+   CURRENT USER
+========================================================= */
+
+function normalizeUsername(value){
+    return String(value || "").trim().toLowerCase();
+}
+
+const currentUsername =
+    normalizeUsername(localStorage.getItem("username"));
+
+
+/* =========================================================
+   ELEMENTS
+========================================================= */
+
+const searchInput = document.getElementById("searchInput");
+const searchBtn = document.getElementById("searchBtn");
+const searchResult = document.getElementById("searchResult");
+
+const requestsList = document.getElementById("requestsList");
+const sentList = document.getElementById("sentList");
+const friendsList = document.getElementById("friendsList");
+
+const requestCount = document.getElementById("requestCount");
+const sentCount = document.getElementById("sentCount");
+const friendCount = document.getElementById("friendCount");
+
+const toast = document.getElementById("toast");
+
+
+/* =========================================================
+   DATA
+========================================================= */
+
+let allUsers = {};
+let myData = null;
+
+let realtimeUnsubs = [];
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+let toastTimer;
+
+function showToast(message){
+
+    toast.textContent = message;
+
+    toast.classList.add("show");
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+    }, 2500);
+}
+
+
+/* =========================================================
+   SAFE HTML
+========================================================= */
+
+function escapeHtml(value){
+
+    return String(value ?? "")
+        .replace(/&/g,"&amp;")
+        .replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;")
+        .replace(/"/g,"&quot;")
+        .replace(/'/g,"&#039;");
+}
+
+
+/* =========================================================
+   PROFILE IMAGE
+========================================================= */
+
+const defaultProfile =
+    "https://i.imgur.com/P1qJoOk.png";
+
+
+function getProfileImage(user){
+
+    return user?.profileImage ||
+           defaultProfile;
+}
+
+
+/* =========================================================
+   DISPLAY NAME
+========================================================= */
+
+function getDisplayName(user,key){
+
+    return user?.displayName ||
+           user?.username ||
+           key ||
+           "Unknown";
+}
+
+
+/* =========================================================
+   VERIFIED
+========================================================= */
+
+function isVerified(user){
+
+    return user?.role === "owner" ||
+           user?.role === "co-owner";
+}
+
+
+/* =========================================================
+   CHAT ID
+========================================================= */
+
+function getChatId(a,b){
+
+    return [
+        normalizeUsername(a),
+        normalizeUsername(b)
+    ]
+    .sort()
+    .join("_");
+}
+
+
+/* =========================================================
+   DATE
+========================================================= */
+
+function dateKey(date = new Date()){
+
+    const y = date.getFullYear();
+
+    const m = String(
+        date.getMonth() + 1
+    ).padStart(2,"0");
+
+    const d = String(
+        date.getDate()
+    ).padStart(2,"0");
+
+    return `${y}-${m}-${d}`;
+}
+
+
+function getYesterday(){
+
+    const d = new Date();
+
+    d.setDate(
+        d.getDate() - 1
+    );
+
+    return dateKey(d);
+}
+
+
+/* =========================================================
+   STREAK
+========================================================= */
+
+function isStreakAlive(streak){
+
+    if(!streak) return false;
+
+    if(streak.enabled === false) return false;
+
+    if(!Number(streak.count)) return false;
+
+    const last =
+        String(streak.lastCompletedDate || "");
+
+    return last === dateKey() ||
+           last === getYesterday();
+}
+
+
+function renderStreak(streak){
+
+    const count =
+        Number(streak?.count || 0);
+
+    const active =
+        isStreakAlive(streak);
+
+    return `
+        <div class="streak-badge ${active ? "active" : ""}">
+            <i class="fa-solid fa-fire"></i>
+            <span>${count}</span>
+        </div>
+    `;
+}
+
+
+/* =========================================================
+   UNREPLIED MESSAGES
+========================================================= */
+
+/*
+   Yang dihitung adalah pesan dari teman
+   setelah pesan terakhir yang dikirim oleh kita.
+
+   Contoh:
+
+   Teman -> "halo"
+   Teman -> "bro"
+   Kita  -> "iya"
+
+   Hasil = 0
+
+   Teman -> "halo"
+   Teman -> "bro"
+
+   Hasil = 2
+*/
+
+function getUnrepliedCount(messages){
+
+    if(!messages) return 0;
+
+    const list =
+        Object.values(messages)
+        .filter(Boolean)
+        .sort(
+            (a,b) =>
+                Number(a.timestamp || 0) -
+                Number(b.timestamp || 0)
+        );
+
+    let lastMineIndex = -1;
+
+    for(let i = list.length - 1; i >= 0; i--){
+
+        if(
+            normalizeUsername(list[i].sender)
+            === currentUsername
+        ){
+            lastMineIndex = i;
+            break;
+        }
+    }
+
+    let count = 0;
+
+    const start =
+        lastMineIndex + 1;
+
+    for(let i = start; i < list.length; i++){
+
+        if(
+            normalizeUsername(list[i].sender)
+            !== currentUsername
+        ){
+            count++;
+        }
+    }
+
+    return count;
+}
+
+
+/* =========================================================
+   ONLINE STATUS
+========================================================= */
+
+function getStatus(user){
+
+    const online =
+        user?.status?.online === true;
+
+    const lastSeen =
+        Number(user?.status?.lastSeen || 0);
+
+    return {
+        online,
+        lastSeen
+    };
+}
+
+
+function formatLastSeen(timestamp){
+
+    if(!timestamp){
+        return "Belum diketahui";
+    }
+
+    const diff =
+        Math.max(
+            0,
+            Date.now() - timestamp
+        );
+
+    const seconds =
+        Math.floor(diff / 1000);
+
+    if(seconds < 60){
+        return "Baru saja";
+    }
+
+    const minutes =
+        Math.floor(seconds / 60);
+
+    if(minutes < 60){
+        return `Terakhir aktif ${minutes} menit lalu`;
+    }
+
+    const hours =
+        Math.floor(minutes / 60);
+
+    if(hours < 24){
+        return `Terakhir aktif ${hours} jam lalu`;
+    }
+
+    const days =
+        Math.floor(hours / 24);
+
+    if(days < 30){
+        return `Terakhir aktif ${days} hari lalu`;
+    }
+
+    return "Terakhir aktif cukup lama";
+}
+
+
+function statusHtml(user){
+
+    const status =
+        getStatus(user);
+
+    if(status.online){
+
+        return `
+            <div class="status-row">
+                <span class="status-dot online"></span>
+                <span class="status-text online">
+                    Online
+                </span>
+            </div>
+        `;
+    }
+
+    return `
+        <div class="status-row">
+            <span class="status-dot"></span>
+            <span class="status-text offline">
+                ${escapeHtml(
+                    formatLastSeen(status.lastSeen)
+                )}
+            </span>
+        </div>
+    `;
+}
+
+
+/* =========================================================
+   PRESENCE CURRENT USER
+========================================================= */
+
+function setupPresence(){
+
+    if(!currentUsername){
+        return;
+    }
+
+    const connectedRef =
+        ref(db,".info/connected");
+
+    const statusRef =
+        ref(
+            db,
+            `users/${currentUsername}/status`
+        );
+
+    onValue(
+        connectedRef,
+        async snapshot => {
+
+            if(snapshot.val() !== true){
+                return;
+            }
+
+            try{
+
+                await onDisconnect(statusRef)
+                    .set({
+                        online:false,
+                        lastSeen:serverTimestamp()
+                    });
+
+                await update(statusRef,{
+                    online:true,
+                    lastSeen:serverTimestamp()
+                });
+
+            }catch(error){
+
+                console.error(
+                    "Presence error:",
+                    error
+                );
+
+            }
+
+        }
+    );
+}
+
+
+/* =========================================================
+   GET USERS
+========================================================= */
+
+async function loadUsers(){
+
+    const snap =
+        await get(
+            ref(db,"users")
+        );
+
+    allUsers =
+        snap.val() || {};
+
+    myData =
+        allUsers[currentUsername] || null;
+}
+
+
+/* =========================================================
+   FRIEND CHECK
+========================================================= */
+
+function isFriend(key){
+
+    return Boolean(
+        myData?.friends?.[key]
+    );
+}
+
+
+/* =========================================================
+   REQUEST CHECK
+========================================================= */
+
+function hasSentRequest(key){
+
+    return Boolean(
+        myData?.sentRequests?.[key]
+    );
+}
+
+
+function hasReceivedRequest(key){
+
+    return Boolean(
+        myData?.receivedRequests?.[key]
+    );
+}
+
+
+/* =========================================================
+   SEND FRIEND REQUEST
+========================================================= */
+
+async function sendFriendRequest(targetKey){
+
+    targetKey =
+        normalizeUsername(targetKey);
+
+    if(!targetKey){
+        return;
+    }
+
+    if(targetKey === currentUsername){
+
+        showToast(
+            "Kamu tidak bisa menambahkan akun sendiri."
+        );
+
+        return;
+    }
+
+    if(!allUsers[targetKey]){
+
+        showToast(
+            "Pengguna tidak ditemukan."
+        );
+
+        return;
+    }
+
+    if(isFriend(targetKey)){
+
+        showToast(
+            "Kalian sudah berteman."
+        );
+
+        return;
+    }
+
+    if(hasSentRequest(targetKey)){
+
+        showToast(
+            "Permintaan sudah dikirim."
+        );
+
+        return;
+    }
+
+    if(hasReceivedRequest(targetKey)){
+
+        showToast(
+            "Pengguna ini sudah mengirim permintaan kepadamu."
+        );
+
+        return;
+    }
+
+    try{
+
+        await update(
+            ref(db),
+            {
+                [`users/${currentUsername}/sentRequests/${targetKey}`]:
+                    true,
+
+                [`users/${targetKey}/receivedRequests/${currentUsername}`]:
+                    true
+            }
+        );
+
+        showToast(
+            "Permintaan pertemanan dikirim."
+        );
+
+        await refreshData();
+
+        searchByUID();
+
+    }catch(error){
+
+        console.error(error);
+
+        showToast(
+            "Gagal mengirim permintaan."
+        );
+
+    }
+}
+
+
+/* =========================================================
+   ACCEPT
+========================================================= */
+
+async function acceptRequest(targetKey){
+
+    targetKey =
+        normalizeUsername(targetKey);
+
+    try{
+
+        await update(
+            ref(db),
+            {
+                [`users/${currentUsername}/friends/${targetKey}`]:
+                    true,
+
+                [`users/${targetKey}/friends/${currentUsername}`]:
+                    true,
+
+                [`users/${currentUsername}/receivedRequests/${targetKey}`]:
+                    null,
+
+                [`users/${targetKey}/sentRequests/${currentUsername}`]:
+                    null
+            }
+        );
+
+        showToast(
+            "Permintaan diterima."
+        );
+
+        await refreshData();
+
+    }catch(error){
+
+        console.error(error);
+
+        showToast(
+            "Gagal menerima permintaan."
+        );
+
+    }
+}
+
+
+/* =========================================================
+   DECLINE
+========================================================= */
+
+async function declineRequest(targetKey){
+
+    targetKey =
+        normalizeUsername(targetKey);
+
+    try{
+
+        await update(
+            ref(db),
+            {
+                [`users/${currentUsername}/receivedRequests/${targetKey}`]:
+                    null,
+
+                [`users/${targetKey}/sentRequests/${currentUsername}`]:
+                    null
+            }
+        );
+
+        showToast(
+            "Permintaan ditolak."
+        );
+
+        await refreshData();
+
+    }catch(error){
+
+        console.error(error);
+
+        showToast(
+            "Gagal menolak permintaan."
+        );
+
+    }
+}
+
+
+/* =========================================================
+   CANCEL
+========================================================= */
+
+async function cancelRequest(targetKey){
+
+    targetKey =
+        normalizeUsername(targetKey);
+
+    try{
+
+        await update(
+            ref(db),
+            {
+                [`users/${currentUsername}/sentRequests/${targetKey}`]:
+                    null,
+
+                [`users/${targetKey}/receivedRequests/${currentUsername}`]:
+                    null
+            }
+        );
+
+        showToast(
+            "Permintaan dibatalkan."
+        );
+
+        await refreshData();
+
+        searchByUID();
+
+    }catch(error){
+
+        console.error(error);
+
+        showToast(
+            "Gagal membatalkan permintaan."
+        );
+
+    }
+}
+
+
+/* =========================================================
+   REMOVE FRIEND
+========================================================= */
+
+async function removeFriend(targetKey){
+
+    targetKey =
+        normalizeUsername(targetKey);
+
+    const confirmed =
+        confirm(
+            "Hapus pengguna ini dari daftar teman?"
+        );
+
+    if(!confirmed){
+        return;
+    }
+
+    try{
+
+        await update(
+            ref(db),
+            {
+                [`users/${currentUsername}/friends/${targetKey}`]:
+                    null,
+
+                [`users/${targetKey}/friends/${currentUsername}`]:
+                    null
+            }
+        );
+
+        showToast(
+            "Teman dihapus."
+        );
+
+        await refreshData();
+
+    }catch(error){
+
+        console.error(error);
+
+        showToast(
+            "Gagal menghapus teman."
+        );
+
+    }
+}
+
+
+/* =========================================================
+   OPEN CHAT
+========================================================= */
+
+window.openChat = function(friendUsername){
+
+    const friend =
+        normalizeUsername(friendUsername);
+
+    if(!isFriend(friend)){
+
+        showToast(
+            "Kalian belum berteman."
+        );
+
+        return;
+    }
+
+    /*
+       URL user diprioritaskan oleh chat.html.
+       Ini mencegah chat salah target karena
+       localStorage lama.
+    */
+
+    localStorage.setItem(
+        "chatWith",
+        friend
+    );
+
+    window.location.href =
+        `chat.html?user=${encodeURIComponent(friend)}`;
+};
+
+
+/* =========================================================
+   GET FRIEND LIVE DATA
+========================================================= */
+
+function listenFriendData(friendKey, renderCallback){
+
+    const chatId =
+        getChatId(
+            currentUsername,
+            friendKey
+        );
+
+    const userRef =
+        ref(
+            db,
+            `users/${friendKey}`
+        );
+
+    const chatRef =
+        ref(
+            db,
+            `privateChats/${chatId}`
+        );
+
+    let friendUser =
+        allUsers[friendKey] || {};
+
+    let chatData = {};
+
+    const unsubUser =
+        onValue(
+            userRef,
+            snapshot => {
+
+                friendUser =
+                    snapshot.val() || {};
+
+                allUsers[friendKey] =
+                    friendUser;
+
+                renderCallback(
+                    friendUser,
+                    chatData
+                );
+
+            }
+        );
+
+    const unsubChat =
+        onValue(
+            chatRef,
+            snapshot => {
+
+                chatData =
+                    snapshot.val() || {};
+
+                renderCallback(
+                    friendUser,
+                    chatData
+                );
+
+            }
+        );
+
+    realtimeUnsubs.push(
+        unsubUser,
+        unsubChat
+    );
+}
+
+
+/* =========================================================
+   CREATE FRIEND CARD
+========================================================= */
+
+function createFriendCard(
+    key,
+    user,
+    chatData
+){
+
+    const name =
+        getDisplayName(user,key);
+
+    const image =
+        getProfileImage(user);
+
+    const verified =
+        isVerified(user);
+
+    const streak =
+        chatData?.streak || {};
+
+    const messages =
+        chatData?.messages || {};
+
+    const unreplied =
+        getUnrepliedCount(messages);
+
+    const chatId =
+        getChatId(
+            currentUsername,
+            key
+        );
+
+    return `
+        <div
+            class="user-card"
+            data-friend-card="${escapeHtml(key)}"
+            data-chat-id="${escapeHtml(chatId)}"
+        >
+
+            <img
+                class="avatar"
+                src="${escapeHtml(image)}"
+                alt=""
+            >
+
+            <div class="user-info">
+
+                <div class="user-name-row">
+
+                    <div class="display-name">
+                        ${escapeHtml(name)}
+                    </div>
+
+                    ${
+                        verified
+                        ?
+                        `<i class="fa-solid fa-circle-check verified"></i>`
+                        :
+                        ""
+                    }
+
+                </div>
+
+                <div class="username">
+                    @${escapeHtml(
+                        user?.username || key
+                    )}
+                </div>
+
+                <div class="uid">
+                    UID: ${escapeHtml(
+                        user?.uid || "-"
+                    )}
+                </div>
+
+                ${statusHtml(user)}
+
+            </div>
+
+            <div class="card-right">
+
+                ${renderStreak(streak)}
+
+                <div
+                    class="unreplied-badge ${unreplied > 0 ? "show" : ""}"
+                    title="Pesan belum dibalas"
+                >
+                    ${unreplied > 99 ? "99+" : unreplied}
+                </div>
+
+                <button
+                    class="action-btn small primary"
+                    onclick="openChat('${escapeHtml(key)}')"
+                >
+                    <i class="fa-solid fa-message"></i>
+                    Chat
+                </button>
+
+            </div>
+
+        </div>
+    `;
+}
+
+
+/* =========================================================
+   CREATE REQUEST
+========================================================= */
+
+function createRequestCard(
+    key,
+    user
+){
+
+    const name =
+        getDisplayName(user,key);
+
+    const image =
+        getProfileImage(user);
+
+    const verified =
+        isVerified(user);
+
+    return `
+        <div class="request-card">
+
+            <img
+                class="avatar"
+                src="${escapeHtml(image)}"
+                alt=""
+            >
+
+            <div class="request-info">
+
+                <div class="request-name">
+                    ${escapeHtml(name)}
+
+                    ${
+                        verified
+                        ?
+                        `<i class="fa-solid fa-circle-check verified"></i>`
+                        :
+                        ""
+                    }
+                </div>
+
+                <div class="request-username">
+                    @${escapeHtml(
+                        user?.username || key
+                    )}
+                </div>
+
+            </div>
+
+            <div class="request-actions">
+
+                <button
+                    class="action-btn success small"
+                    onclick="acceptRequest('${escapeHtml(key)}')"
+                >
+                    <i class="fa-solid fa-check"></i>
+                    Terima
+                </button>
+
+                <button
+                    class="action-btn danger small"
+                    onclick="declineRequest('${escapeHtml(key)}')"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                    Tolak
+                </button>
+
+            </div>
+
+        </div>
+    `;
+}
+
+
+/* =========================================================
+   CREATE SENT
+========================================================= */
+
+function createSentCard(
+    key,
+    user
+){
+
+    const name =
+        getDisplayName(user,key);
+
+    const image =
+        getProfileImage(user);
+
+    return `
+        <div class="request-card">
+
+            <img
+                class="avatar"
+                src="${escapeHtml(image)}"
+                alt=""
+            >
+
+            <div class="request-info">
+
+                <div class="request-name">
+                    ${escapeHtml(name)}
+                </div>
+
+                <div class="request-username">
+                    @${escapeHtml(
+                        user?.username || key
+                    )}
+                </div>
+
+            </div>
+
+            <button
+                class="action-btn danger small"
+                onclick="cancelRequest('${escapeHtml(key)}')"
+            >
+                <i class="fa-solid fa-ban"></i>
+                Batal
+            </button>
+
+        </div>
+    `;
+}
+
+
+/* =========================================================
+   RENDER REQUESTS
+========================================================= */
+
+function renderRequests(){
+
+    const requests =
+        myData?.receivedRequests || {};
+
+    const keys =
+        Object.keys(requests)
+        .filter(
+            key =>
+                Boolean(allUsers[key])
+        );
+
+    requestCount.textContent =
+        keys.length;
+
+    if(keys.length === 0){
+
+        requestsList.innerHTML = `
+            <div class="empty">
+                <i class="fa-regular fa-envelope"></i>
+                Tidak ada permintaan pertemanan.
+            </div>
+        `;
+
+        return;
+    }
+
+    requestsList.innerHTML =
+        keys
+        .map(
+            key =>
+                createRequestCard(
+                    key,
+                    allUsers[key]
+                )
+        )
+        .join("");
+}
+
+
+/* =========================================================
+   RENDER SENT
+========================================================= */
+
+function renderSent(){
+
+    const sent =
+        myData?.sentRequests || {};
+
+    const keys =
+        Object.keys(sent)
+        .filter(
+            key =>
+                Boolean(allUsers[key])
+        );
+
+    sentCount.textContent =
+        keys.length;
+
+    if(keys.length === 0){
+
+        sentList.innerHTML = `
+            <div class="empty">
+                <i class="fa-solid fa-paper-plane"></i>
+                Tidak ada permintaan terkirim.
+            </div>
+        `;
+
+        return;
+    }
+
+    sentList.innerHTML =
+        keys
+        .map(
+            key =>
+                createSentCard(
+                    key,
+                    allUsers[key]
+                )
+        )
+        .join("");
+}
+
+
+/* =========================================================
+   FRIEND LIST
+========================================================= */
+
+function renderFriends(){
+
+    const friends =
+        myData?.friends || {};
+
+    const keys =
+        Object.keys(friends)
+        .filter(
+            key =>
+                Boolean(allUsers[key])
+        );
+
+    friendCount.textContent =
+        keys.length;
+
+    if(keys.length === 0){
+
+        friendsList.innerHTML = `
+            <div class="empty">
+                <i class="fa-solid fa-user-group"></i>
+                Belum ada teman.
+            </div>
+        `;
+
+        return;
+    }
+
+    /*
+       Render awal menggunakan data lokal.
+       Setelah itu setiap teman memiliki listener
+       realtime sendiri untuk status, streak,
+       dan pesan.
+    */
+
+    friendsList.innerHTML =
+        keys
+        .map(
+            key =>
+                createFriendCard(
+                    key,
+                    allUsers[key],
+                    {}
+                )
+        )
+        .join("");
+
+    keys.forEach(key => {
+
+        listenFriendData(
+            key,
+            (user, chatData) => {
+
+                const oldCard =
+                    friendsList.querySelector(
+                        `[data-friend-card="${CSS.escape(key)}"]`
+                    );
+
+                if(!oldCard){
+                    return;
+                }
+
+                oldCard.outerHTML =
+                    createFriendCard(
+                        key,
+                        user,
+                        chatData
+                    );
+
+            }
+        );
+
+    });
+}
+
+
+/* =========================================================
+   CLEAR OLD LISTENERS
+========================================================= */
+
+function clearRealtimeListeners(){
+
+    realtimeUnsubs.forEach(
+        unsub => {
+
+            try{
+                unsub();
+            }catch{}
+
+        }
+    );
+
+    realtimeUnsubs = [];
+}
+
+
+/* =========================================================
+   REFRESH
+========================================================= */
+
+async function refreshData(){
+
+    clearRealtimeListeners();
+
+    try{
+
+        await loadUsers();
+
+        if(!myData){
+
+            showToast(
+                "Data akun tidak ditemukan."
+            );
+
+            return;
+        }
+
+        renderRequests();
+        renderSent();
+        renderFriends();
+
+    }catch(error){
+
+        console.error(error);
+
+        requestsList.innerHTML = `
+            <div class="empty">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                Gagal memuat data.
+            </div>
+        `;
+
+        friendsList.innerHTML = `
+            <div class="empty">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                Gagal memuat daftar teman.
+            </div>
+        `;
+
+    }
+}
+
+
+/* =========================================================
+   SEARCH BY UID
+========================================================= */
+
+function searchByUID(){
+
+    const query =
+        searchInput.value
+        .trim()
+        .toLowerCase();
+
+    if(!query){
+
+        searchResult.innerHTML = "";
+
+        return;
+    }
+
+    let foundKey = null;
+    let foundUser = null;
+
+    for(
+        const [key,user]
+        of Object.entries(allUsers)
+    ){
+
+        if(
+            String(user?.uid || "")
+            .toLowerCase()
+            === query
+        ){
+
+            foundKey = key;
+            foundUser = user;
+
+            break;
+        }
+    }
+
+    if(!foundUser){
+
+        searchResult.innerHTML = `
+            <div class="empty">
+                <i class="fa-solid fa-user-slash"></i>
+                UID tidak ditemukan.
+            </div>
+        `;
+
+        return;
+    }
+
+    const name =
+        getDisplayName(
+            foundUser,
+            foundKey
+        );
+
+    const image =
+        getProfileImage(foundUser);
+
+    const verified =
+        isVerified(foundUser);
+
+    const status =
+        getStatus(foundUser);
+
+    let action = "";
+
+    if(foundKey === currentUsername){
+
+        action = `
+            <span
+                style="
+                    color:#657386;
+                    font-size:9px;
+                "
+            >
+                Ini akun kamu
+            </span>
+        `;
+
+    }else if(isFriend(foundKey)){
+
+        action = `
+            <button
+                class="action-btn small"
+                onclick="openChat('${escapeHtml(foundKey)}')"
+            >
+                <i class="fa-solid fa-message"></i>
+                Chat
+            </button>
+        `;
+
+    }else if(hasSentRequest(foundKey)){
+
+        action = `
+            <button
+                class="action-btn danger small"
+                onclick="cancelRequest('${escapeHtml(foundKey)}')"
+            >
+                <i class="fa-solid fa-clock"></i>
+                Pending
+            </button>
+        `;
+
+    }else if(hasReceivedRequest(foundKey)){
+
+        action = `
+            <button
+                class="action-btn success small"
+                onclick="acceptRequest('${escapeHtml(foundKey)}')"
+            >
+                <i class="fa-solid fa-check"></i>
+                Terima
+            </button>
+        `;
+
+    }else{
+
+        action = `
+            <button
+                class="action-btn primary small"
+                onclick="sendFriendRequest('${escapeHtml(foundKey)}')"
+            >
+                <i class="fa-solid fa-user-plus"></i>
+                Add Friend
+            </button>
+        `;
+
+    }
+
+    searchResult.innerHTML = `
+
+        <div class="search-result-card">
+
+            <img
+                class="avatar"
+                src="${escapeHtml(image)}"
+                alt=""
+            >
+
+            <div class="result-info">
+
+                <div class="result-name">
+                    ${escapeHtml(name)}
+
+                    ${
+                        verified
+                        ?
+                        `<i class="fa-solid fa-circle-check verified"></i>`
+                        :
+                        ""
+                    }
+                </div>
+
+                <div class="result-username">
+                    @${escapeHtml(
+                        foundUser?.username ||
+                        foundKey
+                    )}
+                </div>
+
+                <div class="result-uid">
+                    UID: ${escapeHtml(
+                        foundUser?.uid || "-"
+                    )}
+                </div>
+
+                <div class="result-status">
+
+                    ${
+                        status.online
+                        ?
+                        `
+                        <div class="status-row">
+                            <span class="status-dot online"></span>
+                            <span class="status-text online">
+                                Online
+                            </span>
+                        </div>
+                        `
+                        :
+                        `
+                        <div class="status-row">
+                            <span class="status-dot"></span>
+                            <span class="status-text offline">
+                                ${escapeHtml(
+                                    formatLastSeen(
+                                        status.lastSeen
+                                    )
+                                )}
+                            </span>
+                        </div>
+                        `
+                    }
+
+                </div>
+
+            </div>
+
+            ${action}
+
+        </div>
+    `;
+}
+
+
+/* =========================================================
+   EVENTS
+========================================================= */
+
+searchBtn.addEventListener(
+    "click",
+    searchByUID
+);
+
+
+searchInput.addEventListener(
+    "keydown",
+    event => {
+
+        if(event.key === "Enter"){
+
+            event.preventDefault();
+
+            searchByUID();
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   GLOBAL FUNCTIONS
+========================================================= */
+
+window.acceptRequest =
+    acceptRequest;
+
+window.declineRequest =
+    declineRequest;
+
+window.cancelRequest =
+    cancelRequest;
+
+window.removeFriend =
+    removeFriend;
+
+window.sendFriendRequest =
+    sendFriendRequest;
+
+
+/* =========================================================
+   INIT
+========================================================= */
+
+if(!currentUsername){
+
+    showToast(
+        "Username tidak ditemukan. Silakan login kembali."
+    );
+
+}else{
+
+    setupPresence();
+
+    refreshData();
+
+}
+
+</script>
+
+</body>
+</html>

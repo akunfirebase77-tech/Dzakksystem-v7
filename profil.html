@@ -1,0 +1,1635 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<title>Profile | DzakkSystem v7</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+:root{
+    --blue:#168cff;
+    --blue-dark:#0755a8;
+    --blue-light:#55b5ff;
+
+    --bg:#03070d;
+    --card:rgba(9,16,27,.88);
+    --card2:rgba(13,23,38,.85);
+
+    --border:rgba(90,170,255,.22);
+
+    --text:#f5f9ff;
+    --muted:#8d9aae;
+
+    --green:#36e58a;
+    --red:#ff4d64;
+    --yellow:#ffc857;
+}
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    min-height:100vh;
+
+    background:
+        radial-gradient(
+            circle at 50% -10%,
+            rgba(0,125,255,.22),
+            transparent 35%
+        ),
+        linear-gradient(
+            180deg,
+            #03070d,
+            #010307
+        );
+
+    color:var(--text);
+
+    font-family:"Poppins",sans-serif;
+
+    overflow-x:hidden;
+}
+
+
+/* BACKGROUND */
+
+.bg{
+    position:fixed;
+    inset:0;
+    z-index:-3;
+    overflow:hidden;
+}
+
+.bg video{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    opacity:.18;
+}
+
+.bg::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+        linear-gradient(
+            180deg,
+            rgba(1,5,10,.72),
+            rgba(1,4,8,.94)
+        );
+}
+
+
+/* TOP BAR */
+
+.topbar{
+    width:100%;
+    padding:18px 16px 8px;
+}
+
+.topbar-inner{
+    max-width:850px;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.back-btn{
+    width:43px;
+    height:43px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:14px;
+    background:rgba(10,20,34,.72);
+    border:1px solid var(--border);
+    color:white;
+    text-decoration:none;
+    transition:.2s;
+}
+
+.back-btn:hover{
+    background:rgba(22,140,255,.16);
+    border-color:rgba(22,140,255,.5);
+    transform:translateY(-1px);
+}
+
+.page-title{
+    font-size:18px;
+    font-weight:700;
+}
+
+.logout-btn{
+    border:0;
+    width:43px;
+    height:43px;
+    border-radius:14px;
+    background:rgba(255,60,75,.09);
+    border:1px solid rgba(255,60,75,.18);
+    color:#ff6477;
+    cursor:pointer;
+    font-size:15px;
+}
+
+
+/* CONTAINER */
+
+.container{
+    width:calc(100% - 28px);
+    max-width:850px;
+    margin:12px auto 50px;
+}
+
+
+/* PROFILE HERO */
+
+.profile-card{
+    position:relative;
+    padding:24px;
+    border-radius:25px;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(17,31,51,.92),
+            rgba(5,10,18,.92)
+        );
+    border:1px solid var(--border);
+    box-shadow:
+        0 20px 70px rgba(0,0,0,.38),
+        inset 0 1px rgba(255,255,255,.035);
+    overflow:hidden;
+    background-size: cover;
+    background-position: center;
+}
+
+/* Overlay gelap agar teks tetap terbaca jika banner profil gambar terpilih */
+.profile-card::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background: rgba(4, 9, 16, 0.78);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.profile-main, .uid-box {
+    position: relative;
+    z-index: 2;
+}
+
+.profile-card::after{
+    content:"";
+    position:absolute;
+    width:180px;
+    height:180px;
+    left:-120px;
+    bottom:-100px;
+    background:rgba(0,105,255,.10);
+    filter:blur(45px);
+    border-radius:50%;
+    z-index: 1;
+}
+
+.profile-main{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+
+/* AVATAR */
+
+.avatar-wrap{
+    width:94px;
+    height:94px;
+    position:relative;
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.avatar-ring{
+    position:absolute;
+    inset:0;
+    border-radius:50%;
+    border:2px solid rgba(55,166,255,.25);
+    border-top-color:var(--blue);
+    border-right-color:var(--blue-light);
+    animation:spin 5s linear infinite;
+}
+
+@keyframes spin{
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+.avatar{
+    width:78px;
+    height:78px;
+    border-radius:50%;
+    object-fit:cover;
+    border:3px solid #091522;
+    background:#0c1725;
+    box-shadow:0 0 25px rgba(0,130,255,.25);
+}
+
+.profile-text{
+    min-width:0;
+}
+
+.display-name{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    font-size:21px;
+    font-weight:700;
+    word-break:break-word;
+}
+
+.verified{
+    display:none;
+    width:18px;
+    height:18px;
+    align-items:center;
+    justify-content:center;
+    border-radius:50%;
+    background:#168cff;
+    color:white;
+    font-size:10px;
+    box-shadow:0 0 12px rgba(22,140,255,.55);
+}
+
+.username{
+    margin-top:3px;
+    color:var(--muted);
+    font-size:13px;
+}
+
+.bio-preview{
+    margin-top:8px;
+    color:#b5c0cf;
+    font-size:12px;
+    line-height:1.5;
+}
+
+
+/* ROLE */
+
+.role-line{
+    margin-top:10px;
+}
+
+.role-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:5px 10px;
+    border-radius:999px;
+    background:rgba(22,140,255,.10);
+    border:1px solid rgba(22,140,255,.20);
+    color:#72c0ff;
+    font-size:10px;
+    font-weight:700;
+}
+
+
+/* UID */
+
+.uid-box{
+    margin-top:22px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    padding:12px 13px;
+    border-radius:14px;
+    background:rgba(0,0,0,.25);
+    border:1px solid rgba(255,255,255,.08);
+}
+
+.uid-info small{
+    display:block;
+    color:#748196;
+    font-size:10px;
+}
+
+.uid-info strong{
+    display:block;
+    margin-top:2px;
+    font-size:13px;
+    letter-spacing:.5px;
+}
+
+.copy-uid{
+    border:0;
+    width:36px;
+    height:36px;
+    border-radius:11px;
+    background:rgba(22,140,255,.11);
+    border:1px solid rgba(22,140,255,.20);
+    color:#65baff;
+    cursor:pointer;
+}
+
+
+/* SECTION */
+
+.section{
+    margin-top:17px;
+    padding:20px;
+    border-radius:22px;
+    background:var(--card);
+    border:1px solid var(--border);
+    box-shadow:
+        0 15px 45px rgba(0,0,0,.25),
+        inset 0 1px rgba(255,255,255,.04);
+}
+
+.section-title{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    margin-bottom:17px;
+    font-size:15px;
+    font-weight:700;
+}
+
+.section-title i{
+    color:var(--blue);
+}
+
+
+/* FORM */
+
+.field{
+    margin-bottom:15px;
+}
+
+.field:last-child{
+    margin-bottom:0;
+}
+
+.field label{
+    display:block;
+    margin-bottom:7px;
+    color:#a9b5c5;
+    font-size:11px;
+    font-weight:600;
+}
+
+.input-wrap{
+    position:relative;
+}
+
+.input-wrap input,
+.input-wrap textarea{
+    width:100%;
+    outline:none;
+    color:white;
+    background:rgba(2,7,13,.75);
+    border:1px solid rgba(100,150,210,.18);
+    border-radius:13px;
+    padding:13px 14px;
+    font-family:inherit;
+    font-size:12px;
+    transition:.2s;
+}
+
+.input-wrap textarea{
+    min-height:90px;
+    resize:vertical;
+}
+
+.input-wrap input:focus,
+.input-wrap textarea:focus{
+    border-color:rgba(22,140,255,.70);
+    box-shadow:
+        0 0 0 3px rgba(22,140,255,.10),
+        0 0 15px rgba(22,140,255,.2);
+}
+
+.input-wrap input:disabled{
+    opacity:.55;
+    cursor:not-allowed;
+}
+
+.input-icon{
+    position:absolute;
+    right:13px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#64748a;
+    font-size:12px;
+}
+
+
+/* PASSWORD STATUS */
+
+.password-status{
+    display:none;
+    margin-top:7px;
+    font-size:11px;
+    font-weight:600;
+}
+
+.password-status.error{
+    display:block;
+    color:var(--red);
+}
+
+.password-status.success{
+    display:block;
+    color:var(--green);
+}
+
+
+/* PASSWORD RULES */
+
+.rules{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:7px;
+    margin-top:12px;
+}
+
+.rules div{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    color:#707d90;
+    font-size:10px;
+    transition:.2s;
+}
+
+.rules i{
+    font-size:8px;
+}
+
+.rules div.valid{
+    color:var(--green);
+}
+
+.rules div.valid i{
+    font-size:10px;
+}
+
+
+/* PASSWORD MATCH */
+
+.match-status{
+    display:none;
+    margin-top:7px;
+    font-size:11px;
+    font-weight:600;
+}
+
+.match-status.error{
+    display:block;
+    color:var(--red);
+}
+
+.match-status.success{
+    display:block;
+    color:var(--green);
+}
+
+
+/* BANNER CAROUSEL */
+
+.banner-carousel-wrap{
+    position:relative;
+    margin-bottom:10px;
+}
+
+.banner-carousel{
+    display:flex;
+    gap:12px;
+    overflow-x:auto;
+    padding:6px 2px 14px;
+    scroll-snap-type:x mandatory;
+    scrollbar-width:thin;
+    scrollbar-color: rgba(22,140,255,.4) rgba(0,0,0,.2);
+    -webkit-overflow-scrolling:touch;
+}
+
+.banner-carousel::-webkit-scrollbar{
+    height:6px;
+}
+
+.banner-carousel::-webkit-scrollbar-thumb{
+    background: rgba(22,140,255,.4);
+    border-radius: 10px;
+}
+
+.banner-option{
+    position:relative;
+    flex:0 0 160px;
+    aspect-ratio:16/9;
+    border-radius:14px;
+    overflow:hidden;
+    cursor:pointer;
+    border:2px solid rgba(255,255,255,.08);
+    background:#08111d;
+    transition:.25s ease;
+}
+
+.banner-option img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+
+.banner-option:hover{
+    transform:translateY(-2px);
+    border-color:rgba(22,140,255,.5);
+    box-shadow: 0 8px 20px rgba(0,110,255,.2);
+}
+
+.banner-option.selected{
+    border-color:var(--green);
+    box-shadow:
+        0 0 0 2px rgba(54,229,138,.15),
+        0 0 22px rgba(54,229,138,.25);
+}
+
+.banner-check{
+    position:absolute;
+    right:6px;
+    top:6px;
+    width:20px;
+    height:20px;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    border-radius:50%;
+    background:var(--green);
+    color:#06100b;
+    font-size:10px;
+}
+
+.banner-option.selected .banner-check{
+    display:flex;
+}
+
+.banner-label{
+    position:absolute;
+    bottom:0;
+    inset-x:0;
+    padding:4px 6px;
+    background:rgba(0,0,0,.65);
+    font-size:9px;
+    text-align:center;
+    color:#ddd;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+/* BANNER PREVIEW CONTAINER */
+.banner-preview-box{
+    margin-top:12px;
+    padding:14px;
+    border-radius:16px;
+    background:rgba(3,7,14,.6);
+    border:1px solid rgba(255,255,255,.06);
+    text-align:center;
+}
+
+.banner-preview-box small{
+    display:block;
+    color:var(--muted);
+    font-size:10px;
+    margin-bottom:8px;
+}
+
+.banner-preview-frame{
+    width:100%;
+    height:90px;
+    border-radius:10px;
+    background-size: cover;
+    background-position: center;
+    border:1px solid rgba(22,140,255,.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.banner-preview-frame::after{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+}
+
+.banner-preview-frame span{
+    position: relative;
+    z-index: 2;
+    display: block;
+    margin-top: 32px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #fff;
+}
+
+
+/* PP PICKER */
+
+.pp-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+}
+
+.pp-option{
+    position:relative;
+    aspect-ratio:1;
+    border-radius:15px;
+    overflow:hidden;
+    cursor:pointer;
+    border:2px solid rgba(255,255,255,.08);
+    background:#08111d;
+    transition:.2s;
+}
+
+.pp-option img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+
+.pp-option:hover{
+    transform:translateY(-2px);
+    border-color:rgba(22,140,255,.4);
+}
+
+.pp-option.selected{
+    border-color:var(--green);
+    box-shadow:
+        0 0 0 2px rgba(54,229,138,.10),
+        0 0 20px rgba(54,229,138,.13);
+}
+
+.pp-check{
+    position:absolute;
+    right:5px;
+    top:5px;
+    width:19px;
+    height:19px;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    border-radius:50%;
+    background:var(--green);
+    color:#06100b;
+    font-size:9px;
+}
+
+.pp-option.selected .pp-check{
+    display:flex;
+}
+
+
+/* FRIEND LIST */
+
+.friend-list-btn{
+    width:100%;
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-top:18px;
+    padding:15px 16px;
+    border-radius:16px;
+    text-decoration:none;
+    color:white;
+    background:rgba(10,20,35,.72);
+    border:1px solid rgba(80,150,255,.22);
+    backdrop-filter:blur(14px);
+    transition:.25s ease;
+}
+
+.friend-list-btn > i:first-child{
+    width:42px;
+    height:42px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    border-radius:12px;
+    background:rgba(0,110,255,.14);
+    color:#4da3ff;
+    font-size:18px;
+}
+
+.friend-list-btn span{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    gap:3px;
+    min-width:0;
+}
+
+.friend-list-btn strong{
+    font-size:14px;
+    font-weight:600;
+}
+
+.friend-list-btn small{
+    color:#8b98aa;
+    font-size:10px;
+    line-height:1.4;
+}
+
+.friend-list-btn .arrow{
+    color:#6d7b8f;
+    font-size:12px;
+    flex-shrink:0;
+}
+
+.friend-list-btn:hover{
+    transform:translateY(-2px);
+    border-color:rgba(80,150,255,.45);
+    background:rgba(15,30,50,.85);
+}
+
+
+/* BUTTONS */
+
+.save-btn{
+    width:100%;
+    margin-top:18px;
+    border:0;
+    padding:13px 15px;
+    border-radius:14px;
+    background:
+        linear-gradient(
+            135deg,
+            #168cff,
+            #0759b7
+        );
+    color:white;
+    font-family:inherit;
+    font-size:12px;
+    font-weight:700;
+    cursor:pointer;
+    box-shadow:
+        0 10px 30px rgba(0,110,255,.22);
+    transition:.2s;
+}
+
+.save-btn:hover{
+    transform:translateY(-1px);
+    box-shadow: 0 12px 35px rgba(0,110,255,.35);
+}
+
+.save-btn:disabled{
+    opacity:.55;
+    cursor:not-allowed;
+    transform:none;
+}
+
+.message{
+    display:none;
+    margin-top:10px;
+    padding:10px 12px;
+    border-radius:12px;
+    font-size:11px;
+    text-align:center;
+}
+
+.message.success{
+    display:block;
+    color:#62efa4;
+    background:rgba(54,229,138,.08);
+    border:1px solid rgba(54,229,138,.15);
+}
+
+.message.error{
+    display:block;
+    color:#ff7181;
+    background:rgba(255,77,100,.08);
+    border:1px solid rgba(255,77,100,.15);
+}
+
+
+/* DANGER */
+
+.logout-full{
+    width:100%;
+    margin-top:17px;
+    padding:13px;
+    border-radius:14px;
+    background:rgba(255,65,82,.06);
+    border:1px solid rgba(255,65,82,.16);
+    color:#ff6477;
+    font-family:inherit;
+    font-size:12px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.logout-full:hover{
+    background:rgba(255,65,82,.12);
+}
+
+
+/* LOADING */
+
+.loading{
+    position:fixed;
+    inset:0;
+    z-index:999;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#02060b;
+}
+
+.loader-box{
+    text-align:center;
+}
+
+.spinner{
+    width:34px;
+    height:34px;
+    margin:auto;
+    border:3px solid rgba(255,255,255,.08);
+    border-top-color:var(--blue);
+    border-radius:50%;
+    animation:spin .8s linear infinite;
+}
+
+.loader-box p{
+    margin-top:12px;
+    color:#77859a;
+    font-size:11px;
+}
+
+
+/* TOAST */
+
+.toast{
+    position:fixed;
+    left:50%;
+    bottom:22px;
+    z-index:1000;
+    transform:translate(-50%,20px);
+    opacity:0;
+    pointer-events:none;
+    padding:11px 15px;
+    border-radius:13px;
+    background:rgba(10,18,30,.94);
+    border:1px solid rgba(100,160,230,.20);
+    box-shadow:0 15px 40px rgba(0,0,0,.35);
+    color:white;
+    font-size:11px;
+    transition:.25s;
+    white-space:nowrap;
+}
+
+.toast.show{
+    opacity:1;
+    transform:translate(-50%,0);
+}
+
+
+/* RESPONSIVE */
+
+@media(max-width:520px){
+    .profile-card{
+        padding:19px;
+    }
+    .profile-main{
+        gap:14px;
+    }
+    .avatar-wrap{
+        width:78px;
+        height:78px;
+    }
+    .avatar{
+        width:66px;
+        height:66px;
+    }
+    .display-name{
+        font-size:18px;
+    }
+    .pp-grid{
+        grid-template-columns:repeat(3,1fr);
+    }
+    .rules{
+        grid-template-columns:1fr;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg">
+    <video autoplay muted loop playsinline>
+        <source src="https://files.catbox.moe/b1eiej.mp4" type="video/mp4">
+    </video>
+</div>
+
+<div class="loading" id="loading">
+    <div class="loader-box">
+        <div class="spinner"></div>
+        <p>Memuat profil...</p>
+    </div>
+</div>
+
+<header class="topbar">
+    <div class="topbar-inner">
+        <a href="home.html" class="back-btn">
+            <i class="fa-solid fa-arrow-left"></i>
+        </a>
+        <div class="page-title">Profile</div>
+        <button class="logout-btn" id="logoutTop">
+            <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+    </div>
+</header>
+
+<main class="container">
+
+    <!-- PROFILE CARD (DENGAN BACKGROUND BANNER PROFIL) -->
+    <section class="profile-card" id="profileCardBox">
+        <div class="profile-main">
+            <div class="avatar-wrap">
+                <div class="avatar-ring"></div>
+                <img id="profileAvatar" class="avatar" src="https://i.imgur.com/P1qJoOk.png" alt="Profile">
+            </div>
+            <div class="profile-text">
+                <div class="display-name">
+                    <span id="profileDisplayName">Loading...</span>
+                    <span id="verified" class="verified" title="Verified Owner">
+                        <i class="fa-solid fa-check"></i>
+                    </span>
+                </div>
+                <div class="username" id="profileUsername">@loading</div>
+                <div class="bio-preview" id="profileBio">Belum ada bio.</div>
+                <div class="role-line">
+                    <span class="role-badge">
+                        <i class="fa-solid fa-crown"></i>
+                        <span id="profileRole">USER</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="uid-box">
+            <div class="uid-info">
+                <small>UID</small>
+                <strong id="profileUID">Loading...</strong>
+            </div>
+            <button class="copy-uid" id="copyUID" title="Salin UID">
+                <i class="fa-regular fa-copy"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- EDIT PROFILE -->
+    <section class="section">
+        <div class="section-title">
+            <i class="fa-solid fa-user-pen"></i>
+            Edit Profile
+        </div>
+
+        <div class="field">
+            <label>Display Name</label>
+            <div class="input-wrap">
+                <input type="text" id="displayNameInput" maxlength="30" placeholder="Masukkan display name">
+            </div>
+        </div>
+
+        <div class="field">
+            <label>Username Akun</label>
+            <div class="input-wrap">
+                <input type="text" id="usernameInput" disabled>
+                <i class="fa-solid fa-lock input-icon"></i>
+            </div>
+        </div>
+
+        <div class="field">
+            <label>Bio</label>
+            <div class="input-wrap">
+                <textarea id="bioInput" maxlength="120" placeholder="Tulis sesuatu tentang kamu..."></textarea>
+            </div>
+        </div>
+    </section>
+
+    <!-- BANNER PROFIL BARU -->
+    <section class="section">
+        <div class="section-title">
+            <i class="fa-solid fa-image-landscape"></i>
+            Banner Profil
+        </div>
+
+        <div class="banner-carousel-wrap">
+            <div class="banner-carousel" id="bannerCarousel">
+                <!-- Diisi via JavaScript menggunakan array profileBanners -->
+            </div>
+        </div>
+
+        <div class="banner-preview-box">
+            <small>Preview Banner Terpilih</small>
+            <div class="banner-preview-frame" id="bannerPreviewFrame">
+                <span id="bannerPreviewText">Banner Preview</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOTO PROFIL (12 PILIHAN SESUAI PERMINTAAN) -->
+    <section class="section">
+        <div class="section-title">
+            <i class="fa-solid fa-user-circle"></i>
+            Foto Profil
+        </div>
+
+        <div class="pp-grid" id="ppGrid">
+        </div>
+
+        <a href="friends.html" class="friend-list-btn">
+            <i class="fa-solid fa-user-group"></i>
+            <span>
+                <strong>Friend List</strong>
+                <small>Lihat teman dan permintaan pertemanan</small>
+            </span>
+            <i class="fa-solid fa-chevron-right arrow"></i>
+        </a>
+
+        <button class="save-btn" id="saveProfile">
+            <i class="fa-solid fa-floppy-disk"></i>
+            Simpan Profil
+        </button>
+
+        <div id="profileMessage" class="message"></div>
+    </section>
+
+    <!-- PASSWORD -->
+    <section class="section">
+        <div class="section-title">
+            <i class="fa-solid fa-key"></i>
+            Ganti Password
+        </div>
+
+        <div class="field">
+            <label>Masukkan password kamu</label>
+            <div class="input-wrap">
+                <input type="password" id="oldPassword" autocomplete="current-password" placeholder="Masukkan password lama">
+                <i class="fa-solid fa-lock input-icon"></i>
+            </div>
+            <div id="oldPasswordStatus" class="password-status"></div>
+        </div>
+
+        <div class="field">
+            <label>Masukkan password baru</label>
+            <div class="input-wrap">
+                <input type="password" id="newPassword" autocomplete="new-password" placeholder="Masukkan password baru">
+                <i class="fa-solid fa-lock input-icon"></i>
+            </div>
+            <div class="rules">
+                <div id="rule1"><i class="fa-solid fa-circle"></i> Min. 8 Karakter</div>
+                <div id="rule2"><i class="fa-solid fa-circle"></i> Huruf Kecil</div>
+                <div id="rule3"><i class="fa-solid fa-circle"></i> Huruf Besar</div>
+                <div id="rule4"><i class="fa-solid fa-circle"></i> Angka</div>
+                <div id="rule5"><i class="fa-solid fa-circle"></i> Simbol</div>
+            </div>
+        </div>
+
+        <div class="field">
+            <label>Konfirmasi password</label>
+            <div class="input-wrap">
+                <input type="password" id="confirmPassword" autocomplete="new-password" placeholder="Ulangi password baru">
+                <i class="fa-solid fa-shield-halved input-icon"></i>
+            </div>
+            <div id="matchStatus" class="match-status"></div>
+        </div>
+
+        <button class="save-btn" id="changePassword">
+            <i class="fa-solid fa-lock"></i>
+            Ganti Password
+        </button>
+
+        <div id="passwordMessage" class="message"></div>
+    </section>
+
+    <button class="logout-full" id="logoutBottom">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        Keluar dari Akun
+    </button>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+
+import {
+    initializeApp
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+
+import {
+    getDatabase,
+    ref,
+    get,
+    update
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-database.js";
+
+
+const firebaseConfig = {
+    apiKey: "AIzaSyCpPRQdXEDX57Nr3fk0vo8_jvdPl5SPbA",
+    authDomain: "penyimpanan-87946.firebaseapp.com",
+    databaseURL: "https://penyimpanan-87946-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "penyimpanan-87946",
+    storageBucket: "penyimpanan-87946.firebasestorage.app",
+    messagingSenderId: "645444224007",
+    appId: "1:645444224007:web:dd54504e128448bb5216a2",
+    measurementId: "G-0570XVQ4JV"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+
+/* PROFILE PICTURES (12 PILIHAN SESUAI PERMINTAAN) */
+const profilePictures = [
+    { name: "Default", url: "https://i.imgur.com/P1qJoOk.png" },
+    { name: "Reverse card", url: "https://i.imgur.com/Oe5l0lZ.jpeg" },
+    { name: "Flying Bird", url: "https://i.imgur.com/q9VnyaB.jpeg" },
+    { name: "Galaksi cat", url: "https://i.imgur.com/u3TMSZ0.jpeg" },
+    { name: "confused cat", url: "https://i.imgur.com/qNLFnED.jpeg" },
+    { name: "anime kid", url: "https://i.imgur.com/9fHCoWI.jpeg" },
+    { name: "Kilua", url: "https://i.imgur.com/WjcU58W.jpeg" },
+    { name: "Sleppy cat", url: "https://i.imgur.com/afvAn06.jpeg" },
+    { name: "Haimiya mio", url: "https://i.imgur.com/IXO54Bw.jpeg" },
+    { name: "Purple anime", url: "https://i.imgur.com/NidYSby.jpeg" },
+    { name: "gak tau", url: "https://i.imgur.com/d5PKTnt.jpeg" },
+    { name: "soldier", url: "https://i.imgur.com/9Lxqe6Q.jpeg" }
+];
+
+
+/* PROFILE BANNERS (12 PILIHAN SESUAI PERMINTAAN) */
+const profileBanners = [
+    { name: "Banner 1", url: "https://i.imgur.com/osY8ivA.jpeg" },
+    { name: "Banner 2", url: "https://i.imgur.com/xEsNvRT.jpeg" },
+    { name: "Banner 3", url: "https://i.imgur.com/o2Q6APT.jpeg" },
+    { name: "Banner 4", url: "https://i.imgur.com/u6D8khE.jpeg" },
+    { name: "Banner 5", url: "https://i.imgur.com/H285DUk.jpeg" },
+    { name: "Banner 6", url: "https://i.imgur.com/UqR75OH.jpeg" },
+    { name: "Banner 7", url: "https://imgur.com/3HVfB2e.jpeg" },
+    { name: "Banner 8", url: "https://i.imgur.com/0rLFXBj.jpeg" },
+    { name: "Banner 9", url: "https://i.imgur.com/HVRXHYl.jpeg" },
+    { name: "Banner 10", url: "https://i.imgur.com/4fVUW44.jpeg" },
+    { name: "Banner 11", url: "https://i.imgur.com/szAbapi.jpeg" },
+    { name: "Banner 12", url: "https://i.imgur.com/FEIjpm1.jpeg" }
+];
+
+
+/* ELEMENTS */
+const loading = document.getElementById("loading");
+const profileCardBox = document.getElementById("profileCardBox");
+const profileAvatar = document.getElementById("profileAvatar");
+const profileDisplayName = document.getElementById("profileDisplayName");
+const profileUsername = document.getElementById("profileUsername");
+const profileBio = document.getElementById("profileBio");
+const profileRole = document.getElementById("profileRole");
+const profileUID = document.getElementById("profileUID");
+const verified = document.getElementById("verified");
+const displayNameInput = document.getElementById("displayNameInput");
+const usernameInput = document.getElementById("usernameInput");
+const bioInput = document.getElementById("bioInput");
+const ppGrid = document.getElementById("ppGrid");
+const bannerCarousel = document.getElementById("bannerCarousel");
+const bannerPreviewFrame = document.getElementById("bannerPreviewFrame");
+const bannerPreviewText = document.getElementById("bannerPreviewText");
+const oldPassword = document.getElementById("oldPassword");
+const newPassword = document.getElementById("newPassword");
+const confirmPassword = document.getElementById("confirmPassword");
+const oldPasswordStatus = document.getElementById("oldPasswordStatus");
+const matchStatus = document.getElementById("matchStatus");
+const saveProfile = document.getElementById("saveProfile");
+const changePassword = document.getElementById("changePassword");
+const profileMessage = document.getElementById("profileMessage");
+const passwordMessage = document.getElementById("passwordMessage");
+const toast = document.getElementById("toast");
+
+let username = "";
+let userData = null;
+let currentPassword = "";
+let selectedProfileImage = "https://i.imgur.com/P1qJoOk.png";
+let selectedProfileBanner = "";
+
+
+/* TOAST */
+function showToast(text){
+    toast.textContent = text;
+    toast.classList.add("show");
+    setTimeout(() => {
+        toast.classList.remove("show");
+    }, 2200);
+}
+
+
+/* MESSAGE */
+function showMessage(element, text, type){
+    element.textContent = text;
+    element.className = "message " + type;
+    setTimeout(() => {
+        element.className = "message";
+        element.textContent = "";
+    }, 3500);
+}
+
+
+/* GENERATE UID */
+function generateUID(){
+    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    let result = "DZK-";
+    for(let i = 0; i < 8; i++){
+        result += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    return result;
+}
+
+
+/* PROFILE PICTURE GRID */
+function renderProfilePictures(){
+    ppGrid.innerHTML = "";
+    profilePictures.forEach((item) => {
+        const button = document.createElement("div");
+        button.className = "pp-option";
+        button.dataset.url = item.url;
+        button.innerHTML = `
+            <img src="${item.url}" alt="${item.name}">
+            <span class="pp-check"><i class="fa-solid fa-check"></i></span>
+        `;
+        button.addEventListener("click", () => {
+            selectedProfileImage = item.url;
+            document.querySelectorAll(".pp-option").forEach(el => el.classList.remove("selected"));
+            button.classList.add("selected");
+            profileAvatar.src = selectedProfileImage;
+        });
+        ppGrid.appendChild(button);
+    });
+}
+
+function selectCurrentPicture(){
+    document.querySelectorAll(".pp-option").forEach(el => {
+        el.classList.toggle("selected", el.dataset.url === selectedProfileImage);
+    });
+}
+
+
+/* BANNER CAROUSEL */
+function renderBannerCarousel(){
+    bannerCarousel.innerHTML = "";
+    profileBanners.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "banner-option";
+        card.dataset.url = item.url;
+        card.innerHTML = `
+            <img src="${item.url}" alt="${item.name}">
+            <div class="banner-label">${item.name}</div>
+            <span class="banner-check"><i class="fa-solid fa-check"></i></span>
+        `;
+        card.addEventListener("click", () => {
+            selectedProfileBanner = item.url;
+            document.querySelectorAll(".banner-option").forEach(el => el.classList.remove("selected"));
+            card.classList.add("selected");
+            updateBannerPreview();
+        });
+        bannerCarousel.appendChild(card);
+    });
+}
+
+function selectCurrentBanner(){
+    document.querySelectorAll(".banner-option").forEach(el => {
+        el.classList.toggle("selected", el.dataset.url === selectedProfileBanner);
+    });
+    updateBannerPreview();
+}
+
+function updateBannerPreview(){
+    if(selectedProfileBanner){
+        bannerPreviewFrame.style.backgroundImage = `url('${selectedProfileBanner}')`;
+        bannerPreviewText.textContent = "Banner Terpilih";
+        profileCardBox.style.backgroundImage = `url('${selectedProfileBanner}')`;
+    } else {
+        bannerPreviewFrame.style.backgroundImage = "none";
+        bannerPreviewText.textContent = "Belum ada banner";
+        profileCardBox.style.backgroundImage = "none";
+    }
+}
+
+
+/* LOAD USER */
+async function loadUser(){
+    username = localStorage.getItem("username");
+    if(!username){
+        window.location.href = "login.html";
+        return;
+    }
+
+    try{
+        const userRef = ref(db, `users/${username.toLowerCase()}`);
+        const snapshot = await get(userRef);
+
+        if(!snapshot.exists()){
+            localStorage.removeItem("username");
+            window.location.href = "login.html";
+            return;
+        }
+
+        userData = snapshot.val();
+        const originalUsername = userData.username || username;
+        const role = String(userData.role || "guest").toLowerCase();
+        const displayName = userData.displayName || originalUsername;
+        const bio = userData.bio || "";
+        selectedProfileImage = userData.profileImage || profilePictures[0].url;
+        selectedProfileBanner = userData.profileBanner || "";
+
+        let uid = userData.uid;
+        if(!uid){
+            uid = generateUID();
+            await update(userRef, { uid: uid });
+            userData.uid = uid;
+        }
+
+        currentPassword = userData.password || "";
+
+        profileDisplayName.textContent = displayName;
+        profileUsername.textContent = "@" + originalUsername;
+        profileBio.textContent = bio || "Belum ada bio.";
+        profileRole.textContent = role.toUpperCase();
+        profileUID.textContent = uid;
+        profileAvatar.src = selectedProfileImage;
+
+        displayNameInput.value = displayName;
+        usernameInput.value = "@" + originalUsername;
+        bioInput.value = bio;
+
+        if(role === "owner" || role === "co-owner"){
+            verified.style.display = "inline-flex";
+        }
+
+        renderProfilePictures();
+        selectCurrentPicture();
+
+        renderBannerCarousel();
+        selectCurrentBanner();
+
+        loading.style.display = "none";
+    }catch(error){
+        console.error(error);
+        loading.innerHTML = `
+            <div class="loader-box">
+                <i class="fa-solid fa-triangle-exclamation" style="color:#ff566b; font-size:30px;"></i>
+                <p>Gagal memuat profil</p>
+            </div>
+        `;
+    }
+}
+
+
+/* SAVE PROFILE */
+saveProfile.addEventListener("click", async () => {
+    if(!userData || !username) return;
+
+    const displayName = displayNameInput.value.trim();
+    const bio = bioInput.value.trim();
+
+    if(!displayName){
+        showMessage(profileMessage, "Display name tidak boleh kosong.", "error");
+        return;
+    }
+
+    if(displayName.length > 30){
+        showMessage(profileMessage, "Display name maksimal 30 karakter.", "error");
+        return;
+    }
+
+    saveProfile.disabled = true;
+    saveProfile.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan...`;
+
+    try{
+        const userRef = ref(db, `users/${username.toLowerCase()}`);
+        await update(userRef, {
+            displayName: displayName,
+            bio: bio,
+            profileImage: selectedProfileImage,
+            profileBanner: selectedProfileBanner
+        });
+
+        userData.displayName = displayName;
+        userData.bio = bio;
+        userData.profileImage = selectedProfileImage;
+        userData.profileBanner = selectedProfileBanner;
+
+        profileDisplayName.textContent = displayName;
+        profileBio.textContent = bio || "Belum ada bio.";
+        profileAvatar.src = selectedProfileImage;
+        updateBannerPreview();
+
+        showMessage(profileMessage, "Profil berhasil disimpan.", "success");
+        showToast("Profil berhasil diperbarui");
+    }catch(error){
+        console.error(error);
+        showMessage(profileMessage, "Gagal menyimpan profil.", "error");
+    }
+
+    saveProfile.disabled = false;
+    saveProfile.innerHTML = `<i class="fa-solid fa-floppy-disk"></i> Simpan Profil`;
+});
+
+
+/* OLD PASSWORD CHECK */
+oldPassword.addEventListener("input", () => {
+    const entered = oldPassword.value;
+    if(!entered){
+        oldPasswordStatus.style.display = "none";
+        oldPasswordStatus.textContent = "";
+        oldPasswordStatus.className = "password-status";
+        return;
+    }
+    if(entered === currentPassword){
+        oldPasswordStatus.textContent = "Password sesuai";
+        oldPasswordStatus.className = "password-status success";
+    }else{
+        oldPasswordStatus.textContent = "Password tidak sesuai";
+        oldPasswordStatus.className = "password-status error";
+    }
+});
+
+
+/* PASSWORD RULES */
+function updateRule(id, valid){
+    const element = document.getElementById(id);
+    const icon = element.querySelector("i");
+    element.classList.toggle("valid", valid);
+    if(valid){
+        icon.className = "fa-solid fa-check";
+    }else{
+        icon.className = "fa-solid fa-circle";
+    }
+}
+
+function checkPasswordRules(){
+    const value = newPassword.value;
+    const min8 = value.length >= 8;
+    const lowercase = /[a-z]/.test(value);
+    const uppercase = /[A-Z]/.test(value);
+    const number = /[0-9]/.test(value);
+    const symbol = /[^A-Za-z0-9]/.test(value);
+
+    updateRule("rule1", min8);
+    updateRule("rule2", lowercase);
+    updateRule("rule3", uppercase);
+    updateRule("rule4", number);
+    updateRule("rule5", symbol);
+
+    return (min8 && lowercase && uppercase && number && symbol);
+}
+
+
+/* PASSWORD MATCH */
+function checkPasswordMatch(){
+    const newPass = newPassword.value;
+    const confirm = confirmPassword.value;
+    if(!confirm){
+        matchStatus.style.display = "none";
+        matchStatus.textContent = "";
+        matchStatus.className = "match-status";
+        return false;
+    }
+    if(newPass === confirm){
+        matchStatus.textContent = "Password cocok";
+        matchStatus.className = "match-status success";
+        return true;
+    }else{
+        matchStatus.textContent = "Password tidak cocok";
+        matchStatus.className = "match-status error";
+        return false;
+    }
+}
+
+newPassword.addEventListener("input", () => {
+    checkPasswordRules();
+    checkPasswordMatch();
+});
+
+confirmPassword.addEventListener("input", () => {
+    checkPasswordMatch();
+});
+
+
+/* CHANGE PASSWORD */
+changePassword.addEventListener("click", async () => {
+    if(!userData || !username) return;
+
+    const oldPass = oldPassword.value;
+    const newPass = newPassword.value;
+    const confirmPass = confirmPassword.value;
+
+    if(oldPass !== currentPassword){
+        showMessage(passwordMessage, "Password lama tidak sesuai.", "error");
+        oldPassword.focus();
+        return;
+    }
+
+    if(!checkPasswordRules()){
+        showMessage(passwordMessage, "Password baru belum memenuhi semua aturan.", "error");
+        newPassword.focus();
+        return;
+    }
+
+    if(!confirmPass || newPass !== confirmPass){
+        showMessage(passwordMessage, "Konfirmasi password tidak cocok.", "error");
+        confirmPassword.focus();
+        return;
+    }
+
+    if(newPass === currentPassword){
+        showMessage(passwordMessage, "Password baru harus berbeda dari password lama.", "error");
+        return;
+    }
+
+    changePassword.disabled = true;
+    changePassword.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Mengubah...`;
+
+    try{
+        const userRef = ref(db, `users/${username.toLowerCase()}`);
+        await update(userRef, { password: newPass });
+
+        currentPassword = newPass;
+        userData.password = newPass;
+
+        oldPassword.value = "";
+        newPassword.value = "";
+        confirmPassword.value = "";
+        oldPasswordStatus.style.display = "none";
+        matchStatus.style.display = "none";
+
+        ["rule1", "rule2", "rule3", "rule4", "rule5"].forEach(id => {
+            updateRule(id, false);
+        });
+
+        showMessage(passwordMessage, "Password berhasil diubah.", "success");
+        showToast("Password berhasil diubah");
+    }catch(error){
+        console.error(error);
+        showMessage(passwordMessage, "Gagal mengubah password.", "error");
+    }
+
+    changePassword.disabled = false;
+    changePassword.innerHTML = `<i class="fa-solid fa-lock"></i> Ganti Password`;
+});
+
+
+/* COPY UID */
+document.getElementById("copyUID").addEventListener("click", async () => {
+    const uid = profileUID.textContent;
+    try{
+        await navigator.clipboard.writeText(uid);
+        showToast("UID berhasil disalin");
+    }catch(error){
+        showToast("Gagal menyalin UID");
+    }
+});
+
+
+/* LOGOUT */
+function logout(){
+    localStorage.removeItem("username");
+    localStorage.removeItem("login");
+    localStorage.removeItem("role");
+    window.location.href = "login.html";
+}
+
+document.getElementById("logoutTop").addEventListener("click", logout);
+document.getElementById("logoutBottom").addEventListener("click", logout);
+
+loadUser();
+
+</script>
+
+</body>
+</html>

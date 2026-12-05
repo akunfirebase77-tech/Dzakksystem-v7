@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DzakkSystem | IQC Generator</title>
+
+    <style>
+        @font-face {
+            font-family: 'MADE Evolve Sans';
+            src: url('./fonts/MADE Evolve Sans Medium EVO (PERSONAL USE).otf')
+                 format('opentype');
+            font-weight: 500;
+            font-style: normal;
+        }
+
+        :root {
+            --bg: #080808;
+            --panel: #111111;
+            --panel-light: #191919;
+            --border: #292929;
+            --text: #ffffff;
+            --muted: #a0a0a0;
+            --accent: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            padding: 24px 16px 40px;
+            background:
+                radial-gradient(
+                    circle at top,
+                    #202020 0%,
+                    #0c0c0c 38%,
+                    #050505 75%
+                );
+            color: var(--text);
+            font-family: 'MADE Evolve Sans', Arial, sans-serif;
+        }
+
+        button,
+        input,
+        select {
+            font: inherit;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 15px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #111;
+            color: white;
+            text-decoration: none;
+            transition: .2s;
+        }
+
+        .back-button:hover {
+            background: #252525;
+            border-color: #555;
+        }
+
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #c7c7c7;
+            font-size: 12px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #fff;
+            box-shadow: 0 0 10px #ffffff70;
+        }
+
+        .heading {
+            margin-bottom: 25px;
+        }
+
+        .eyebrow {
+            margin-bottom: 9px;
+            color: #a6a6a6;
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: clamp(28px, 6vw, 43px);
+            line-height: 1.15;
+            letter-spacing: -1px;
+        }
+
+        .heading p {
+            max-width: 550px;
+            margin-top: 12px;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            align-items: start;
+        }
+
+        .panel {
+            min-width: 0;
+            padding: 22px;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            background: linear-gradient(145deg, #151515, #0b0b0b);
+            box-shadow: 0 15px 45px #00000050;
+        }
+
+        .panel-title {
+            margin-bottom: 5px;
+            font-size: 18px;
+        }
+
+        .panel-description {
+            margin-bottom: 23px;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .field {
+            margin-bottom: 17px;
+        }
+
+        .field label {
+            display: block;
+            margin-bottom: 8px;
+            color: #dedede;
+            font-size: 12px;
+        }
+
+        .field input,
+        .field select {
+            width: 100%;
+            min-height: 44px;
+            padding: 12px 13px;
+            outline: none;
+            border: 1px solid #303030;
+            border-radius: 11px;
+            background: #090909;
+            color: white;
+            font-size: 13px;
+            transition: border .2s, box-shadow .2s;
+        }
+
+        .field input:focus,
+        .field select:focus {
+            border-color: #858585;
+            box-shadow: 0 0 0 3px #ffffff0b;
+        }
+
+        .field input::placeholder {
+            color: #656565;
+        }
+
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .hint {
+            margin-top: 7px;
+            color: #858585;
+            font-size: 10px;
+            line-height: 1.5;
+        }
+
+        .primary-button,
+        .secondary-button {
+            width: 100%;
+            min-height: 45px;
+            padding: 12px 16px;
+            border-radius: 11px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .primary-button {
+            border: 1px solid white;
+            background: white;
+            color: black;
+            font-weight: bold;
+        }
+
+        .primary-button:hover {
+            background: #d8d8d8;
+            transform: translateY(-1px);
+        }
+
+        .primary-button:disabled {
+            cursor: wait;
+            opacity: .55;
+            transform: none;
+        }
+
+        .secondary-button {
+            border: 1px solid #393939;
+            background: #171717;
+            color: white;
+        }
+
+        .secondary-button:hover {
+            background: #262626;
+        }
+
+        .preview-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 300px;
+            margin-bottom: 15px;
+            padding: 14px;
+            overflow: hidden;
+            border: 1px dashed #333;
+            border-radius: 15px;
+            background:
+                linear-gradient(45deg, #111 25%, transparent 25%),
+                linear-gradient(-45deg, #111 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #111 75%),
+                linear-gradient(-45deg, transparent 75%, #111 75%);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+        }
+
+        .preview-placeholder {
+            max-width: 240px;
+            color: #777;
+            text-align: center;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .preview-placeholder .symbol {
+            display: block;
+            margin-bottom: 12px;
+            color: #eee;
+            font-size: 35px;
+        }
+
+        #previewImage {
+            display: none;
+            max-width: 100%;
+            max-height: 520px;
+            border-radius: 10px;
+            object-fit: contain;
+        }
+
+        .preview-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .message {
+            display: none;
+            margin-top: 14px;
+            padding: 12px;
+            border: 1px solid #333;
+            border-radius: 10px;
+            background: #151515;
+            color: #ddd;
+            font-size: 12px;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        .message.show {
+            display: block;
+        }
+
+        .footer {
+            margin-top: 25px;
+            color: #777;
+            text-align: center;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 680px) {
+            body {
+                padding: 18px 12px 30px;
+            }
+
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            .panel {
+                padding: 18px;
+            }
+
+            .preview-box {
+                min-height: 250px;
+            }
+
+            .heading p {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+
+        <header class="topbar">
+            <a class="back-button" href="tools.html">
+                <span>←</span>
+                <span>Kembali</span>
+            </a>
+
+            <div class="status">
+                <span class="status-dot"></span>
+                <span>IQC GENERATOR</span>
+            </div>
+        </header>
+
+        <section class="heading">
+            <div class="eyebrow">DZAKKSYSTEM TOOLS</div>
+            <h1>iPhone Quote<br>Generator.</h1>
+            <p>
+                Buat gambar percakapan bergaya iPhone dengan pengaturan
+                teks, waktu, baterai, operator, sinyal, dan emoji.
+            </p>
+        </section>
+
+        <div class="layout">
+
+            <section class="panel">
+                <h2 class="panel-title">Konfigurasi</h2>
+                <p class="panel-description">
+                    Atur detail gambar sesuai kebutuhan kamu.
+                </p>
+
+                <form id="iqcForm">
+
+                    <div class="field">
+                        <label for="messageInput">Teks pesan</label>
+                        <input
+                            type="text"
+                            id="messageInput"
+                            value="Selamat pagi, semoga hari Anda menyenangkan."
+                            placeholder="Masukkan teks pesan..."
+                            maxlength="500"
+                            required
+                        >
+                    </div>
+
+                    <div class="two-columns">
+                        <div class="field">
+                            <label for="timeInput">Waktu</label>
+                            <input
+                                type="text"
+                                id="timeInput"
+                                placeholder="09:30"
+                                value="09:30"
+                                maxlength="10"
+                                required
+                            >
+                        </div>
+
+                        <div class="field">
+                            <label for="batteryInput">Baterai (%)</label>
+                            <input
+                                type="number"
+                                id="batteryInput"
+                                min="1"
+                                max="100"
+                                value="60"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="providerInput">Nama operator</label>
+                        <input
+                            type="text"
+                            id="providerInput"
+                            value="INDOSAT OORE..."
+                            placeholder="Contoh: Telkomsel"
+                            maxlength="40"
+                            required
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="signalInput">Kekuatan sinyal</label>
+                        <select id="signalInput">
+                            <option value="1">1 bar</option>
+                            <option value="2">2 bar</option>
+                            <option value="3">3 bar</option>
+                            <option value="4" selected>4 bar</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="emojiInput">Gaya emoji</label>
+                        <select id="emojiInput">
+                            <option value="apple" selected>Apple</option>
+                            <option value="google">Google</option>
+                        </select>
+                    </div>
+
+                    <button
+                        class="primary-button"
+                        id="generateButton"
+                        type="submit"
+                    >
+                        Generate Image
+                    </button>
+
+                    <p class="hint">
+                        Generator ini memakai layanan API pihak ketiga.
+                        Proses pembuatan bergantung pada ketersediaan server.
+                    </p>
+
+                </form>
+            </section>
+
+            <section class="panel">
+                <h2 class="panel-title">Preview</h2>
+                <p class="panel-description">
+                    Hasil gambar akan muncul di area berikut.
+                </p>
+
+                <div class="preview-box">
+                    <div class="preview-placeholder" id="placeholder">
+                        <span class="symbol">▧</span>
+                        Gambar belum dibuat.<br>
+                        Isi pengaturan lalu tekan Generate Image.
+                    </div>
+
+                    <img
+                        id="previewImage"
+                        alt="Hasil gambar iPhone Quote"
+                    >
+                </div>
+
+                <div class="preview-actions">
+                    <button
+                        class="secondary-button"
+                        type="button"
+                        id="downloadButton"
+                        disabled
+                    >
+                        ↓ Download
+                    </button>
+
+                    <button
+                        class="secondary-button"
+                        type="button"
+                        id="openButton"
+                        disabled
+                    >
+                        ↗ Buka Gambar
+                    </button>
+                </div>
+
+                <div class="message" id="statusMessage"></div>
+            </section>
+
+        </div>
+
+        <footer class="footer">
+            DzakkSystem Tools<br>
+            IQC Generator · Gunakan secara bijak
+        </footer>
+
+    </main>
+
+    <script>
+        const form = document.getElementById("iqcForm");
+        const messageInput = document.getElementById("messageInput");
+        const timeInput = document.getElementById("timeInput");
+        const batteryInput = document.getElementById("batteryInput");
+        const providerInput = document.getElementById("providerInput");
+        const signalInput = document.getElementById("signalInput");
+        const emojiInput = document.getElementById("emojiInput");
+
+        const generateButton = document.getElementById("generateButton");
+        const downloadButton = document.getElementById("downloadButton");
+        const openButton = document.getElementById("openButton");
+
+        const previewImage = document.getElementById("previewImage");
+        const placeholder = document.getElementById("placeholder");
+        const statusMessage = document.getElementById("statusMessage");
+
+        let currentImageUrl = "";
+        let currentObjectUrl = "";
+
+        function showStatus(message) {
+            statusMessage.textContent = message;
+            statusMessage.classList.add("show");
+        }
+
+        function hideStatus() {
+            statusMessage.textContent = "";
+            statusMessage.classList.remove("show");
+        }
+
+        function buildApiUrl() {
+            const message = messageInput.value.trim();
+            const time = timeInput.value.trim();
+            const battery = Number(batteryInput.value);
+            const provider = providerInput.value.trim();
+            const signal = Number(signalInput.value);
+            const emoji = emojiInput.value;
+
+            if (!message) {
+                throw new Error("Teks pesan tidak boleh kosong.");
+            }
+
+            if (!time) {
+                throw new Error("Waktu harus diisi.");
+            }
+
+            if (!Number.isFinite(battery) || battery < 1 || battery > 100) {
+                throw new Error("Baterai harus berada di antara 1–100.");
+            }
+
+            if (!provider) {
+                throw new Error("Nama operator harus diisi.");
+            }
+
+            const params = new URLSearchParams({
+                time: time,
+                messageText: message,
+                carrierName: provider,
+                batteryPercentage: String(battery),
+                signalStrength: String(signal),
+                emojiStyle: emoji
+            });
+
+            return "https://brat.siputzx.my.id/iphone-quoted?" +
+                params.toString();
+        }
+
+        function resetPreview() {
+            previewImage.style.display = "none";
+            previewImage.removeAttribute("src");
+            placeholder.style.display = "block";
+            downloadButton.disabled = true;
+            openButton.disabled = true;
+            currentImageUrl = "";
+
+            if (currentObjectUrl) {
+                URL.revokeObjectURL(currentObjectUrl);
+                currentObjectUrl = "";
+            }
+        }
+
+        form.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            let apiUrl;
+
+            try {
+                apiUrl = buildApiUrl();
+            } catch (error) {
+                showStatus(error.message);
+                return;
+            }
+
+            resetPreview();
+            hideStatus();
+
+            generateButton.disabled = true;
+            generateButton.textContent = "Sedang Membuat...";
+
+            showStatus(
+                "Menghubungi server untuk membuat gambar. " +
+                "Mohon tunggu beberapa saat..."
+            );
+
+            currentImageUrl = apiUrl;
+
+            const image = new Image();
+            let finished = false;
+
+            const timeout = setTimeout(function () {
+                if (finished) return;
+
+                finished = true;
+                generateButton.disabled = false;
+                generateButton.textContent = "Generate Image";
+
+                showStatus(
+                    "Server terlalu lama merespons. Coba lagi nanti, " +
+                    "atau periksa apakah layanan API sedang aktif."
+                );
+            }, 45000);
+
+            image.onload = function () {
+                if (finished) return;
+
+                finished = true;
+                clearTimeout(timeout);
+
+                previewImage.src = apiUrl;
+                previewImage.style.display = "block";
+                placeholder.style.display = "none";
+
+                downloadButton.disabled = false;
+                openButton.disabled = false;
+
+                generateButton.disabled = false;
+                generateButton.textContent = "Generate Image";
+
+                showStatus("Gambar berhasil dibuat.");
+            };
+
+            image.onerror = function () {
+                if (finished) return;
+
+                finished = true;
+                clearTimeout(timeout);
+
+                generateButton.disabled = false;
+                generateButton.textContent = "Generate Image";
+
+                showStatus(
+                    "Gambar gagal dimuat. Server API mungkin sedang " +
+                    "bermasalah atau format respons tidak sesuai. " +
+                    "Silakan coba lagi nanti."
+                );
+            };
+
+            image.src = apiUrl;
+        });
+
+        downloadButton.addEventListener("click", async function () {
+            if (!currentImageUrl) return;
+
+            downloadButton.disabled = true;
+            downloadButton.textContent = "Mengunduh...";
+
+            try {
+                const response = await fetch(currentImageUrl);
+
+                if (!response.ok) {
+                    throw new Error("Server tidak mengirim gambar.");
+                }
+
+                const blob = await response.blob();
+
+                if (!blob.type.startsWith("image/")) {
+                    throw new Error("Respons server bukan file gambar.");
+                }
+
+                if (currentObjectUrl) {
+                    URL.revokeObjectURL(currentObjectUrl);
+                }
+
+                currentObjectUrl = URL.createObjectURL(blob);
+
+                const link = document.createElement("a");
+                link.href = currentObjectUrl;
+                link.download = "dzakksystem-iqc.png";
+
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+
+                showStatus("Proses download dimulai.");
+            } catch (error) {
+                showStatus(
+                    "Download langsung tidak berhasil. " +
+                    "Kemungkinan server membatasi akses lintas situs. " +
+                    "Tekan Buka Gambar, lalu simpan gambar melalui browser."
+                );
+            } finally {
+                downloadButton.disabled = false;
+                downloadButton.textContent = "↓ Download";
+            }
+        });
+
+        openButton.addEventListener("click", function () {
+            if (!currentImageUrl) return;
+
+            window.open(currentImageUrl, "_blank", "noopener,noreferrer");
+        });
+
+        // Mengisi waktu dengan waktu lokal Indonesia saat halaman dibuka.
+        try {
+            const now = new Date();
+
+            const jakartaTime = new Intl.DateTimeFormat("id-ID", {
+                timeZone: "Asia/Jakarta",
+                hour: "2-digit",
+                minute: "2-digit",
+                hour12: false
+            }).format(now);
+
+            timeInput.value = jakartaTime;
+        } catch (error) {
+            // Jika format waktu tidak tersedia, gunakan nilai bawaan.
+            timeInput.value = "09:30";
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#020712">
+<title>Daftar | DzakkSystem V7</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+:root {
+    --primary: #00f2ff;
+    --secondary: #0066ff;
+    --bg-dark: #020712;
+    --glass: rgba(8,16,34,.94);
+    --border: rgba(255,255,255,.1);
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --green: #00e676;
+    --yellow: #ffd600;
+    --red: #ff4b4b;
+    --orange: #ff9800;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    min-height: 100%;
+    background: var(--bg-dark);
+    scrollbar-width: thin;
+    scrollbar-color: var(--secondary) var(--bg-dark);
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 30px 14px;
+    overflow-x: hidden;
+    background:
+        radial-gradient(ellipse at 50% 12%, rgba(0,102,255,.15), transparent 48%),
+        linear-gradient(145deg, #020712, #050d1d 55%, #020712);
+    color: var(--text);
+}
+
+body::-webkit-scrollbar { width: 5px; }
+body::-webkit-scrollbar-track { background: var(--bg-dark); }
+body::-webkit-scrollbar-thumb {
+    background: var(--secondary);
+    border-radius: 10px;
+}
+
+/* DARK GRID BACKGROUND — TANPA VIDEO */
+.grid-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: .55;
+    background-image:
+        linear-gradient(rgba(0,242,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,242,255,.035) 1px, transparent 1px);
+    background-size: 32px 32px;
+    mask-image: linear-gradient(to bottom, black, transparent 95%);
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+        linear-gradient(180deg, rgba(2,7,18,.1), rgba(2,7,18,.55)),
+        radial-gradient(circle at 50% 35%, rgba(0,102,255,.09), transparent 65%);
+}
+
+.glow-orb {
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    left: 50%;
+    top: 10%;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: rgba(0,102,255,.16);
+    filter: blur(80px);
+    z-index: 1;
+    pointer-events: none;
+    animation: glowPulse 5s ease-in-out infinite alternate;
+}
+
+@keyframes glowPulse {
+    from { opacity: .4; }
+    to { opacity: .9; }
+}
+
+/* MAIN CARD */
+#wrapper {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    max-width: 410px;
+    margin: auto;
+    animation: appear .65s ease both;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+    position: relative;
+    width: 100%;
+    padding: 29px 27px 24px;
+    border-radius: 23px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-top-color: rgba(255,255,255,.22);
+    background: var(--glass);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    box-shadow:
+        0 24px 70px rgba(0,0,0,.5),
+        0 0 35px rgba(0,102,255,.08),
+        inset 0 1px rgba(255,255,255,.025);
+    overflow: hidden;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 12%;
+    width: 76%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--primary), transparent);
+    opacity: .7;
+    pointer-events: none;
+}
+
+/* HEADER */
+.logo-container {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.logo {
+    width: 57px;
+    height: 57px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 12px;
+    border: 1px solid rgba(0,242,255,.4);
+    border-radius: 17px;
+    background: linear-gradient(145deg, rgba(0,242,255,.15), rgba(0,102,255,.1));
+    color: var(--primary);
+    font-size: 23px;
+    box-shadow: 0 0 25px rgba(0,242,255,.1);
+    transform: rotate(-4deg);
+    transition: .3s;
+}
+
+.logo:hover { transform: rotate(0) scale(1.04); }
+
+.title {
+    font-family: "Rajdhani", sans-serif;
+    font-size: 30px;
+    line-height: 1.15;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    color: white;
+}
+
+.title span {
+    color: var(--primary);
+    text-shadow: 0 0 14px rgba(0,242,255,.28);
+}
+
+.desc {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: .5px;
+}
+
+.section-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #cbd5e1;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.1px;
+    margin-bottom: 13px;
+}
+
+.section-label i { color: var(--primary); }
+
+/* INPUTS */
+.input-group {
+    position: relative;
+    margin-bottom: 13px;
+}
+
+.input-group .icon-left {
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    transform: translateY(-50%);
+    color: #718096;
+    font-size: 13px;
+    z-index: 2;
+    transition: .25s;
+    pointer-events: none;
+}
+
+.input-group input {
+    display: block;
+    width: 100%;
+    height: 47px;
+    padding: 0 43px;
+    outline: none;
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 12px;
+    background: rgba(0,0,0,.3);
+    color: white;
+    font-size: 12px;
+    transition: border-color .25s, background .25s, box-shadow .25s;
+}
+
+.input-group input::placeholder { color: #64748b; }
+
+.input-group input:focus {
+    border-color: rgba(0,242,255,.65);
+    background: rgba(0,0,0,.45);
+    box-shadow: 0 0 0 3px rgba(0,242,255,.06);
+}
+
+.input-group:focus-within .icon-left { color: var(--primary); }
+
+.toggle-password {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #718096;
+    cursor: pointer;
+    font-size: 13px;
+    padding: 5px;
+    z-index: 3;
+}
+
+.toggle-password:hover { color: white; }
+
+/* PASSWORD STRENGTH */
+.strength-box {
+    margin: 1px 0 15px;
+    padding: 12px;
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 12px;
+    background: rgba(0,0,0,.2);
+}
+
+.strength-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 9px;
+}
+
+.strength-title {
+    color: #cbd5e1;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.level {
+    color: #64748b;
+    font-family: "Rajdhani", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-align: right;
+}
+
+.bar {
+    height: 5px;
+    width: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    background: rgba(255,255,255,.09);
+}
+
+.fill {
+    width: 0%;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--red);
+    transition: width .3s ease, background .3s ease;
+}
+
+.strength-note {
+    margin-top: 8px;
+    color: #94a3b8;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+/* PASSWORD CHECKLIST */
+.rules {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 12px;
+    background: rgba(255,255,255,.018);
+}
+
+.rules div {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #78869a;
+    font-size: 10px;
+    transition: color .2s;
+}
+
+.rules i {
+    font-size: 10px;
+    color: #596579;
+}
+
+.rules .ok { color: #dbeafe; }
+.rules .ok i { color: var(--green); }
+
+/* PASSWORD MATCH */
+.match-note {
+    display: none;
+    margin: -5px 0 12px 3px;
+    font-size: 10px;
+}
+
+.match-note.show { display: block; }
+.match-note.good { color: var(--green); }
+.match-note.bad { color: var(--red); }
+
+/* ROBOT ADVICE PANEL */
+.robot-advice {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 2px 0 15px;
+    padding: 11px;
+    border: 1px solid rgba(0,242,255,.15);
+    border-radius: 12px;
+    background: linear-gradient(110deg, rgba(0,242,255,.055), rgba(0,102,255,.04));
+    transition: border-color .25s;
+}
+
+.advice-icon {
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid rgba(0,242,255,.25);
+    border-radius: 10px;
+    background: rgba(0,242,255,.08);
+    color: var(--primary);
+    font-size: 14px;
+}
+
+.advice-content { min-width: 0; }
+
+.advice-title {
+    margin-bottom: 3px;
+    color: var(--primary);
+    font-family: "Rajdhani", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .5px;
+}
+
+.advice-text {
+    color: #a8b6c9;
+    font-size: 10px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* ROLE BADGE */
+.role-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    margin-bottom: 14px;
+    padding: 9px;
+    border: 1px solid rgba(0,242,255,.19);
+    border-radius: 9px;
+    background: rgba(0,242,255,.035);
+    color: #91dcff;
+    font-family: "Rajdhani", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* REGISTER BUTTON */
+button#registerBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 47px;
+    padding: 10px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(105deg, #00e5ff, #0875ff);
+    color: #020712;
+    box-shadow: 0 7px 22px rgba(0,102,255,.22);
+    cursor: pointer;
+    font-family: "Rajdhani", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: transform .2s, filter .2s, box-shadow .2s;
+}
+
+button#registerBtn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+    box-shadow: 0 10px 28px rgba(0,102,255,.32);
+}
+
+button#registerBtn:active { transform: scale(.985); }
+
+button:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+/* STATUS */
+.status {
+    min-height: 0;
+    margin-top: 0;
+    text-align: center;
+    font-size: 11px;
+    line-height: 1.6;
+    opacity: 0;
+    transition: opacity .2s;
+    overflow-wrap: anywhere;
+}
+
+.status.show {
+    min-height: 18px;
+    margin-top: 11px;
+    opacity: 1;
+}
+
+.status.error { color: #ff7272; }
+.status.success { color: #00e676; }
+
+/* BOTTOM */
+.bottom {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255,255,255,.07);
+    text-align: center;
+    color: #7e8ba0;
+    font-size: 11px;
+}
+
+.bottom a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.bottom a:hover { text-decoration: underline; }
+
+/* ==================================================
+   DZAKK BOT — PREMIUM METALLIC ROBOT
+   ================================================== */
+
+#robot {
+    --robot-glow: rgba(0,242,255,.6);
+    position: fixed;
+    z-index: 20;
+    right: 16px;
+    bottom: 17px;
+    width: 82px;
+    height: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 8px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: filter .25s;
+    animation: robotFloat 3.4s ease-in-out infinite;
+}
+
+#robot:active { cursor: grabbing; }
+
+@keyframes robotFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+/* ANTENNA */
+.robot-antenna {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 3px;
+    height: 13px;
+    transform: translateX(-50%);
+    border-radius: 5px;
+    background: linear-gradient(#d7faff, #168cff);
+    box-shadow: 0 0 7px var(--robot-glow);
+}
+
+.robot-antenna::before {
+    content: "";
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    left: 50%;
+    top: -4px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: #a8fbff;
+    border: 1px solid white;
+    box-shadow: 0 0 5px #00f2ff, 0 0 13px #00aaff;
+    animation: antennaPulse 1.7s ease-in-out infinite;
+}
+
+@keyframes antennaPulse {
+    50% { opacity: .5; box-shadow: 0 0 3px #00f2ff; }
+}
+
+/* HELMET */
+.robot-helmet {
+    position: relative;
+    z-index: 2;
+    width: 66px;
+    height: 52px;
+    margin-top: 10px;
+    border: 1px solid #5d7897;
+    border-radius: 21px 21px 16px 16px;
+    background:
+        linear-gradient(135deg, rgba(255,255,255,.19), transparent 24%),
+        linear-gradient(145deg, #344b65 0%, #101d30 32%, #050b16 72%, #263d58 100%);
+    box-shadow:
+        inset 0 2px 2px rgba(255,255,255,.2),
+        inset 0 -5px 8px rgba(0,0,0,.8),
+        0 0 0 2px rgba(0,242,255,.08),
+        0 0 19px rgba(0,102,255,.27);
+}
+
+/* HELMET TOP DETAIL */
+.robot-helmet::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 18px;
+    width: 28px;
+    height: 2px;
+    border-radius: 5px;
+    background: linear-gradient(90deg, transparent, #00f2ff, transparent);
+    box-shadow: 0 0 6px #00f2ff;
+}
+
+.robot-helmet::after {
+    content: "";
+    position: absolute;
+    top: 11px;
+    left: 8px;
+    width: 9px;
+    height: 2px;
+    transform: rotate(-35deg);
+    background: rgba(255,255,255,.3);
+}
+
+/* SIDE EAR MODULES */
+.robot-ear {
+    position: absolute;
+    top: 29px;
+    width: 8px;
+    height: 20px;
+    border: 1px solid #47718f;
+    border-radius: 4px;
+    background: linear-gradient(90deg, #07101e, #24415c);
+    box-shadow: 0 0 7px rgba(0,242,255,.2);
+}
+
+.robot-ear.left { left: 2px; }
+.robot-ear.right { right: 2px; }
+
+.robot-ear::after {
+    content: "";
+    position: absolute;
+    top: 5px;
+    left: 2px;
+    width: 2px;
+    height: 8px;
+    border-radius: 4px;
+    background: #00dfff;
+    box-shadow: 0 0 5px #00dfff;
+}
+
+/* FACE VISOR */
+.robot-face {
+    position: absolute;
+    inset: 14px 6px 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    overflow: hidden;
+    border: 1px solid rgba(0,242,255,.55);
+    border-radius: 13px 13px 11px 11px;
+    background:
+        linear-gradient(145deg, rgba(0,242,255,.1), transparent 50%),
+        linear-gradient(180deg, #071b30, #020711);
+    box-shadow:
+        inset 0 0 12px rgba(0,242,255,.12),
+        0 0 9px rgba(0,242,255,.12);
+}
+
+/* EYES */
+.robot-eye {
+    position: relative;
+    width: 10px;
+    height: 12px;
+    flex: 0 0 10px;
+    border-radius: 4px 4px 5px 5px;
+    background: linear-gradient(180deg, #d9ffff, #00dfff 45%, #007dff);
+    box-shadow: 0 0 5px #00f2ff, 0 0 12px rgba(0,242,255,.85);
+    transition: height .15s, background .2s, transform .2s, box-shadow .2s;
+}
+
+.robot-eye::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 2px;
+    height: 3px;
+    border-radius: 2px;
+    background: white;
+}
+
+#robot.blink .robot-eye { height: 2px; }
+
+#robot.happy .robot-eye {
+    height: 8px;
+    border-radius: 3px 3px 8px 8px;
+    background: linear-gradient(180deg, #d8ffeb, #00e676);
+    box-shadow: 0 0 9px rgba(0,230,118,.9);
+}
+
+#robot.warning .robot-eye {
+    background: linear-gradient(180deg, #fffbd0, #ffd600);
+    box-shadow: 0 0 9px rgba(255,214,0,.85);
+}
+
+#robot.error .robot-eye {
+    background: linear-gradient(180deg, #ffd4d4, #ff3333);
+    box-shadow: 0 0 10px rgba(255,75,75,.9);
+    transform: scaleY(1.15);
+}
+
+/* MOUTH */
+.robot-mouth {
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    width: 10px;
+    height: 2px;
+    transform: translateX(-50%);
+    border-radius: 5px;
+    background: #00dfff;
+    box-shadow: 0 0 5px #00dfff;
+}
+
+#robot.happy .robot-mouth {
+    width: 12px;
+    height: 5px;
+    border-radius: 2px 2px 9px 9px;
+    background: #00e676;
+    box-shadow: 0 0 6px #00e676;
+}
+
+#robot.error .robot-mouth {
+    width: 9px;
+    height: 3px;
+    background: #ff4b4b;
+    box-shadow: 0 0 5px #ff4b4b;
+}
+
+/* BODY */
+.robot-body {
+    position: relative;
+    width: 43px;
+    height: 22px;
+    margin-top: -2px;
+    border: 1px solid #425c79;
+    border-radius: 7px 7px 12px 12px;
+    background:
+        linear-gradient(135deg, rgba(255,255,255,.13), transparent 30%),
+        linear-gradient(145deg, #243c55, #07101e 65%, #172c43);
+    box-shadow:
+        inset 0 1px rgba(255,255,255,.13),
+        0 4px 9px rgba(0,0,0,.45);
+}
+
+.robot-body::before {
+    content: "";
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    width: 12px;
+    height: 8px;
+    transform: translateX(-50%);
+    border: 1px solid rgba(0,242,255,.6);
+    border-radius: 3px;
+    background: linear-gradient(135deg, #00dfff, #0066ff);
+    box-shadow: 0 0 8px rgba(0,242,255,.5);
+}
+
+.robot-body::after {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: 7px;
+    width: 4px;
+    height: 2px;
+    border-radius: 2px;
+    background: #00dfff;
+    box-shadow: 24px 0 #00dfff;
+}
+
+/* SPEECH BUBBLE */
+.robot-tip {
+    position: absolute;
+    right: 91px;
+    bottom: 15px;
+    width: min(235px, calc(100vw - 115px));
+    padding: 11px 12px;
+    border: 1px solid rgba(0,242,255,.3);
+    border-radius: 13px 13px 3px 13px;
+    background:
+        linear-gradient(135deg, rgba(8,24,48,.98), rgba(2,8,20,.98));
+    color: #dbeafe;
+    box-shadow: 0 10px 35px rgba(0,0,0,.4), 0 0 18px rgba(0,102,255,.08);
+    font-size: 10px;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+    pointer-events: none;
+}
+
+.robot-tip strong {
+    display: block;
+    margin-bottom: 3px;
+    color: var(--primary);
+    font-family: "Rajdhani", sans-serif;
+    font-size: 12px;
+    letter-spacing: .5px;
+}
+
+.robot-tip.hidden { display: none; }
+
+.robot-hint {
+    position: fixed;
+    right: 16px;
+    bottom: 116px;
+    z-index: 19;
+    padding: 5px 8px;
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 7px;
+    background: rgba(2,7,18,.9);
+    color: #8292a9;
+    font-size: 9px;
+    pointer-events: none;
+}
+
+/* MOBILE */
+@media (max-width: 480px) {
+    body {
+        align-items: flex-start;
+        padding: 18px 11px 115px;
+    }
+
+    #wrapper { max-width: 390px; }
+
+    .card {
+        padding: 23px 18px 20px;
+        border-radius: 20px;
+    }
+
+    .logo-container { margin-bottom: 20px; }
+    .logo { width: 51px; height: 51px; font-size: 21px; }
+    .title { font-size: 27px; }
+    .desc { font-size: 9px; }
+    .rules { gap: 8px 5px; padding: 10px; }
+    .rules div { font-size: 9px; }
+    .input-group input { height: 45px; font-size: 12px; }
+
+    #robot {
+        width: 75px;
+        height: 94px;
+        right: 9px;
+        bottom: 9px;
+    }
+
+    .robot-helmet {
+        width: 61px;
+        height: 49px;
+    }
+
+    .robot-face { inset: 13px 5px 7px; }
+    .robot-tip {
+        right: 82px;
+        width: min(220px, calc(100vw - 105px));
+    }
+    .robot-hint { right: 9px; bottom: 103px; }
+}
+
+@media (max-width: 340px) {
+    .card { padding: 20px 13px; }
+    .rules { grid-template-columns: 1fr 1fr; }
+    .rules div { font-size: 8px; }
+    .title { font-size: 24px; }
+    .desc { font-size: 8px; }
+    .strength-note, .advice-text { font-size: 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- DARK BACKGROUND TANPA VIDEO -->
+<div class="overlay"></div>
+<div class="grid-bg"></div>
+<div class="glow-orb"></div>
+
+<!-- REGISTER CARD -->
+<div id="wrapper">
+    <div class="card">
+
+        <div class="logo-container">
+            <div class="logo">
+                <i class="fa-solid fa-user-shield"></i>
+            </div>
+            <h1 class="title">Dzakk<span>System</span></h1>
+            <p class="desc">SECURITY EDUCATION PLATFORM</p>
+        </div>
+
+        <div class="section-label">
+            <i class="fa-solid fa-user-plus"></i>
+            BUAT AKUN BARU
+        </div>
+
+        <div class="input-group">
+            <i class="fa-solid fa-user icon-left"></i>
+            <input type="text" id="username"
+                placeholder="Username unik"
+                autocomplete="username"
+                maxlength="24"
+                autocapitalize="none"
+                spellcheck="false">
+        </div>
+
+        <div class="input-group">
+            <i class="fa-solid fa-lock icon-left"></i>
+            <input type="password" id="password"
+                placeholder="Buat password yang kuat"
+                autocomplete="new-password">
+            <i id="togglePassword"
+                class="fa-solid fa-eye toggle-password"
+                title="Lihat password"></i>
+        </div>
+
+        <!-- PASSWORD STRENGTH -->
+        <div class="strength-box">
+            <div class="strength-top">
+                <span class="strength-title">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    KEAMANAN PASSWORD
+                </span>
+                <span id="level" class="level">BELUM DIISI</span>
+            </div>
+
+            <div class="bar">
+                <div id="fill" class="fill"></div>
+            </div>
+
+            <p id="strengthNote" class="strength-note">
+                Isi password untuk memeriksa kekuatannya.
+            </p>
+        </div>
+
+        <!-- PASSWORD RULES -->
+        <div class="rules">
+            <div id="rule1"><i class="fa-solid fa-circle"></i> Min. 8 karakter</div>
+            <div id="rule2"><i class="fa-solid fa-circle"></i> Huruf kecil</div>
+            <div id="rule3"><i class="fa-solid fa-circle"></i> Huruf besar</div>
+            <div id="rule4"><i class="fa-solid fa-circle"></i> Angka</div>
+            <div id="rule5"><i class="fa-solid fa-circle"></i> Simbol</div>
+        </div>
+
+        <div class="input-group">
+            <i class="fa-solid fa-check-double icon-left"></i>
+            <input type="password" id="confirmPassword"
+                placeholder="Ulangi password"
+                autocomplete="new-password">
+            <i id="toggleConfirm"
+                class="fa-solid fa-eye toggle-password"
+                title="Lihat konfirmasi password"></i>
+        </div>
+
+        <div id="matchNote" class="match-note"></div>
+
+        <!-- ROBOT ADVICE -->
+        <div class="robot-advice" id="robotAdvice">
+            <div class="advice-icon" id="adviceIcon">
+                <i class="fa-solid fa-robot"></i>
+            </div>
+            <div class="advice-content">
+                <div class="advice-title" id="adviceTitle">DZAKK BOT ASSISTANT</div>
+                <div class="advice-text" id="adviceText">
+                    Halo! Aku bakal bantu lu membuat password yang lebih aman.
+                    Targetkan indikator kuning atau hijau!
+                </div>
+            </div>
+        </div>
+
+        <div class="role-badge">
+            <i class="fa-solid fa-tag"></i>
+            DEFAULT ROLE: GUEST
+        </div>
+
+        <button id="registerBtn" type="button">
+            <span>DAFTAR SEKARANG</span>
+            <i class="fa-solid fa-arrow-right"></i>
+        </button>
+
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+
+        <div class="bottom">
+            Sudah punya akses? <a href="login.html">Login di sini</a>
+        </div>
+    </div>
+</div>
+
+<!-- DZAKK BOT PREMIUM METALLIC -->
+<div id="robot" class="normal" role="button" tabindex="0"
+     aria-label="Robot asisten. Bisa digeser.">
+
+    <div class="robot-antenna"></div>
+
+    <div class="robot-ear left"></div>
+    <div class="robot-ear right"></div>
+
+    <div class="robot-helmet">
+        <div class="robot-face">
+            <div class="robot-eye"></div>
+            <div class="robot-eye"></div>
+            <div class="robot-mouth"></div>
+        </div>
+    </div>
+
+    <div class="robot-body"></div>
+
+    <div id="robotTip" class="robot-tip">
+        <strong>DZAKK BOT 🤖</strong>
+        Halo! Yuk bikin password yang kuat. Aku bakal kasih petunjuk di sini!
+    </div>
+</div>
+
+<div class="robot-hint" id="robotHint">Geser robot ↕</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+import {
+    getDatabase,
+    ref,
+    set,
+    get
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-database.js";
+
+/* FIREBASE CONFIG */
+const firebaseConfig = {
+    apiKey: "AIzaSyCpPRQdXEDX57KNr3fk0vo8_jvdPl5SPbA",
+    authDomain: "penyimpanan-87946.firebaseapp.com",
+    databaseURL: "https://penyimpanan-87946-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "penyimpanan-87946",
+    storageBucket: "penyimpanan-87946.firebasestorage.app",
+    messagingSenderId: "645444224007",
+    appId: "1:645444224007:web:dd54504e128448bb5216a2",
+    measurementId: "G-0570XVQ4JV"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+/* ELEMENTS */
+const usernameInput = document.getElementById("username");
+const passwordInput = document.getElementById("password");
+const confirmInput = document.getElementById("confirmPassword");
+const registerBtn = document.getElementById("registerBtn");
+const statusBox = document.getElementById("status");
+
+const fill = document.getElementById("fill");
+const level = document.getElementById("level");
+const strengthNote = document.getElementById("strengthNote");
+
+const togglePassword = document.getElementById("togglePassword");
+const toggleConfirm = document.getElementById("toggleConfirm");
+
+const robot = document.getElementById("robot");
+const robotTip = document.getElementById("robotTip");
+const robotHint = document.getElementById("robotHint");
+
+const adviceTitle = document.getElementById("adviceTitle");
+const adviceText = document.getElementById("adviceText");
+const adviceIcon = document.getElementById("adviceIcon");
+const robotAdvice = document.getElementById("robotAdvice");
+const matchNote = document.getElementById("matchNote");
+
+const defaultButton = registerBtn.innerHTML;
+
+/* STATUS MESSAGE */
+function showStatus(message, type) {
+    statusBox.className = "status show " + type;
+    statusBox.textContent = message;
+}
+
+function resetButton() {
+    registerBtn.disabled = false;
+    registerBtn.innerHTML = defaultButton;
+}
+
+/* ROBOT REACTION */
+function setRobotMood(mood) {
+    robot.classList.remove("happy", "warning", "error", "blink");
+    if (mood && mood !== "normal") robot.classList.add(mood);
+}
+
+function sayRobot(title, message, mood = "normal") {
+    adviceTitle.textContent = title;
+    adviceText.textContent = message;
+
+    robotTip.replaceChildren();
+
+    const titleElement = document.createElement("strong");
+    titleElement.textContent = title;
+
+    const messageElement = document.createElement("span");
+    messageElement.textContent = message;
+
+    robotTip.append(titleElement, messageElement);
+
+    adviceIcon.replaceChildren();
+
+    const icon = document.createElement("i");
+    icon.className =
+        mood === "happy" ? "fa-solid fa-circle-check" :
+        mood === "warning" ? "fa-solid fa-shield-halved" :
+        mood === "error" ? "fa-solid fa-triangle-exclamation" :
+        "fa-solid fa-robot";
+
+    adviceIcon.appendChild(icon);
+
+    robotAdvice.style.borderColor =
+        mood === "happy" ? "rgba(0,230,118,.35)" :
+        mood === "warning" ? "rgba(255,214,0,.35)" :
+        mood === "error" ? "rgba(255,75,75,.35)" :
+        "rgba(0,242,255,.15)";
+
+    adviceTitle.style.color =
+        mood === "happy" ? "#00e676" :
+        mood === "warning" ? "#ffd600" :
+        mood === "error" ? "#ff7272" :
+        "#00f2ff";
+
+    adviceIcon.style.color =
+        mood === "happy" ? "#00e676" :
+        mood === "warning" ? "#ffd600" :
+        mood === "error" ? "#ff7272" :
+        "#00f2ff";
+
+    setRobotMood(mood);
+    robotTip.classList.remove("hidden");
+}
+
+/* PASSWORD VISIBILITY */
+function setupPasswordToggle(button, input) {
+    button.addEventListener("click", () => {
+        const visible = input.type === "password";
+        input.type = visible ? "text" : "password";
+
+        button.classList.toggle("fa-eye", !visible);
+        button.classList.toggle("fa-eye-slash", visible);
+
+        sayRobot(
+            "DZAKK BOT",
+            visible
+                ? "Password sedang ditampilkan. Pastikan tidak ada orang lain yang melihat layar lu."
+                : "Password disembunyikan lagi. Mantap, jaga kerahasiaannya!",
+            "normal"
+        );
+    });
+}
+
+setupPasswordToggle(togglePassword, passwordInput);
+setupPasswordToggle(toggleConfirm, confirmInput);
+
+/* PASSWORD RULES */
+const ruleIds = ["rule1", "rule2", "rule3", "rule4", "rule5"];
+
+function getPasswordChecks(password) {
+    return [
+        password.length >= 8,
+        /[a-z]/.test(password),
+        /[A-Z]/.test(password),
+        /[0-9]/.test(password),
+        /[!@#$%^&*(),.?":{}|<>_\-+=]/.test(password)
+    ];
+}
+
+function updatePasswordStrength() {
+    const password = passwordInput.value;
+    const checks = getPasswordChecks(password);
+    const score = checks.filter(Boolean).length;
+
+    checks.forEach((passed, index) => {
+        const rule = document.getElementById(ruleIds[index]);
+        const icon = rule.querySelector("i");
+
+        rule.classList.toggle("ok", passed);
+        icon.className = passed
+            ? "fa-solid fa-circle-check"
+            : "fa-solid fa-circle";
+    });
+
+    fill.style.width = (score * 20) + "%";
+
+    let color;
+    let label;
+    let note;
+    let mood;
+
+    if (!password.length) {
+        color = "#596579";
+        label = "BELUM DIISI";
+        note = "Isi password untuk memeriksa kekuatannya.";
+        mood = "normal";
+    } else if (score <= 2) {
+        color = "#ff4b4b";
+        label = "LEMAH";
+        note = "Password masih lemah. Lengkapi aturan yang belum terpenuhi.";
+        mood = "error";
+    } else if (score === 3) {
+        color = "#ff9800";
+        label = "SEDANG";
+        note = "Lumayan, tapi masih perlu diperkuat. Targetkan kuning atau hijau.";
+        mood = "warning";
+    } else if (score === 4) {
+        color = "#ffd600";
+        label = "BAGUS";
+        note = "Sudah cukup kuat menurut aturan halaman ini. Tinggal satu syarat lagi!";
+        mood = "warning";
+    } else {
+        color = "#00e676";
+        label = "SANGAT KUAT";
+        note = "Semua syarat terpenuhi! Tetap gunakan password unik dan rahasia.";
+        mood = "happy";
+    }
+
+    fill.style.background = color;
+    fill.style.boxShadow = "0 0 10px " + color;
+    level.textContent = label;
+    level.style.color = color;
+    strengthNote.textContent = note;
+
+    if (!password.length) {
+        sayRobot(
+            "DZAKK BOT ASSISTANT",
+            "Mulai dengan minimal 8 karakter. Campurkan huruf besar, huruf kecil, angka, dan simbol. Targetkan warna kuning atau hijau!",
+            "normal"
+        );
+    } else if (score <= 2) {
+        sayRobot(
+            "PASSWORD MASIH LEMAH",
+            "Tambahkan huruf besar, angka, simbol, atau panjang karakter yang kurang. Jangan pakai nama atau tanggal lahir!",
+            "error"
+        );
+    } else if (score === 3) {
+        sayRobot(
+            "AYO PERKUAT LAGI",
+            "Password lu mulai bagus, tapi belum mencapai target kuning. Lengkapi syarat yang masih abu-abu.",
+            "warning"
+        );
+    } else if (score === 4) {
+        sayRobot(
+            "PASSWORD SUDAH BAGUS",
+            "Indikator kuning! Lengkapi satu aturan lagi supaya indikator mencapai hijau.",
+            "warning"
+        );
+    } else {
+        sayRobot(
+            "PASSWORD LOLOS SYARAT",
+            "Indikator hijau! Gunakan password unik yang tidak dipakai di akun lain. Jangan bagikan ke siapa pun.",
+            "happy"
+        );
+    }
+
+    checkConfirmPassword();
+    return { checks, score };
+}
+
+function checkConfirmPassword() {
+    const password = passwordInput.value;
+    const confirm = confirmInput.value;
+
+    if (!confirm) {
+        confirmInput.style.borderColor = "rgba(255,255,255,.09)";
+        confirmInput.style.boxShadow = "none";
+        matchNote.className = "match-note";
+        matchNote.textContent = "";
+        return false;
+    }
+
+    if (password === confirm) {
+        confirmInput.style.borderColor = "#00e676";
+        confirmInput.style.boxShadow = "0 0 0 2px rgba(0,230,118,.06)";
+        matchNote.className = "match-note show good";
+        matchNote.textContent = "✓ Password cocok.";
+        return true;
+    }
+
+    confirmInput.style.borderColor = "#ff4b4b";
+    confirmInput.style.boxShadow = "0 0 0 2px rgba(255,75,75,.06)";
+    matchNote.className = "match-note show bad";
+    matchNote.textContent = "✕ Password belum cocok.";
+    return false;
+}
+
+passwordInput.addEventListener("input", updatePasswordStrength);
+
+confirmInput.addEventListener("input", () => {
+    checkConfirmPassword();
+
+    if (!confirmInput.value) return;
+
+    if (confirmInput.value === passwordInput.value) {
+        sayRobot(
+            "KONFIRMASI COCOK",
+            "Password dan konfirmasinya cocok. Periksa lagi username sebelum daftar!",
+            "happy"
+        );
+    } else {
+        sayRobot(
+            "PASSWORD BELUM COCOK",
+            "Isi konfirmasi dengan password yang sama persis, termasuk huruf besar dan simbolnya.",
+            "error"
+        );
+    }
+});
+
+[usernameInput, passwordInput, confirmInput].forEach(input => {
+    input.addEventListener("input", () => {
+        if (statusBox.classList.contains("show")) {
+            statusBox.className = "status";
+            statusBox.textContent = "";
+        }
+    });
+});
+
+/* ROBOT BLINK */
+let blinkTimer;
+
+function scheduleBlink() {
+    clearTimeout(blinkTimer);
+
+    blinkTimer = setTimeout(() => {
+        if (!robot.classList.contains("error")) {
+            robot.classList.add("blink");
+            setTimeout(() => robot.classList.remove("blink"), 180);
+        }
+
+        scheduleBlink();
+    }, 2600 + Math.random() * 2200);
+}
+
+scheduleBlink();
+
+/* DRAGGABLE ROBOT */
+let dragging = false;
+let moved = false;
+let startX = 0;
+let startY = 0;
+let initialLeft = 0;
+let initialTop = 0;
+
+robot.addEventListener("pointerdown", event => {
+    if (event.button !== undefined && event.button !== 0) return;
+
+    dragging = true;
+    moved = false;
+
+    const rect = robot.getBoundingClientRect();
+
+    startX = event.clientX;
+    startY = event.clientY;
+    initialLeft = rect.left;
+    initialTop = rect.top;
+
+    robot.style.left = rect.left + "px";
+    robot.style.top = rect.top + "px";
+    robot.style.right = "auto";
+    robot.style.bottom = "auto";
+
+    try {
+        robot.setPointerCapture(event.pointerId);
+    } catch (_) {}
+});
+
+robot.addEventListener("pointermove", event => {
+    if (!dragging) return;
+
+    const dx = event.clientX - startX;
+    const dy = event.clientY - startY;
+
+    if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
+    if (!moved) return;
+
+    const maxLeft = window.innerWidth - robot.offsetWidth;
+    const maxTop = window.innerHeight - robot.offsetHeight;
+
+    robot.style.left =
+        Math.max(0, Math.min(maxLeft, initialLeft + dx)) + "px";
+    robot.style.top =
+        Math.max(0, Math.min(maxTop, initialTop + dy)) + "px";
+});
+
+robot.addEventListener("pointerup", () => {
+    dragging = false;
+    if (moved) robotHint.style.display = "none";
+});
+
+robot.addEventListener("pointercancel", () => {
+    dragging = false;
+});
+
+robot.addEventListener("click", () => {
+    if (moved) {
+        moved = false;
+        return;
+    }
+
+    robotTip.classList.toggle("hidden");
+
+    if (!robotTip.classList.contains("hidden")) {
+        sayRobot(
+            "DZAKK BOT ASSISTANT",
+            "Targetkan indikator kuning atau hijau. Gunakan password unik, hindari data pribadi, dan jangan bagikan password lu.",
+            "normal"
+        );
+    }
+});
+
+robot.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        robotTip.classList.toggle("hidden");
+    }
+});
+
+window.addEventListener("resize", () => {
+    const rect = robot.getBoundingClientRect();
+
+    const left = Math.max(0, Math.min(
+        window.innerWidth - robot.offsetWidth, rect.left
+    ));
+
+    const top = Math.max(0, Math.min(
+        window.innerHeight - robot.offsetHeight, rect.top
+    ));
+
+    robot.style.left = left + "px";
+    robot.style.top = top + "px";
+    robot.style.right = "auto";
+    robot.style.bottom = "auto";
+});
+
+/* REGISTER PROCESS */
+registerBtn.addEventListener("click", register);
+
+async function register() {
+    if (registerBtn.disabled) return;
+
+    const username = usernameInput.value.trim().toLowerCase();
+    const password = passwordInput.value;
+    const confirm = confirmInput.value;
+
+    if (!username) {
+        showStatus("Masukkan username!", "error");
+        sayRobot("USERNAME KOSONG", "Isi username yang ingin lu gunakan.", "error");
+        usernameInput.focus();
+        return;
+    }
+
+    if (username.length < 4) {
+        showStatus("Username minimal 4 karakter!", "error");
+        sayRobot("USERNAME TERLALU PENDEK", "Username harus terdiri dari minimal 4 karakter.", "error");
+        usernameInput.focus();
+        return;
+    }
+
+    if (!/^[a-zA-Z0-9_]+$/.test(username)) {
+        showStatus("Username hanya boleh huruf, angka, dan _", "error");
+        sayRobot("FORMAT USERNAME SALAH", "Gunakan huruf, angka, atau garis bawah (_) saja.", "error");
+        usernameInput.focus();
+        return;
+    }
+
+    if (!password) {
+        showStatus("Masukkan password!", "error");
+        sayRobot("PASSWORD KOSONG", "Buat password terlebih dahulu. Targetkan indikator kuning atau hijau.", "error");
+        passwordInput.focus();
+        return;
+    }
+
+    if (!confirm) {
+        showStatus("Konfirmasi password dulu!", "error");
+        sayRobot("KONFIRMASI KOSONG", "Ketik ulang password lu di kolom konfirmasi.", "error");
+        confirmInput.focus();
+        return;
+    }
+
+    if (password !== confirm) {
+        showStatus("Password tidak sama!", "error");
+        sayRobot("PASSWORD TIDAK COCOK", "Pastikan kedua kolom password sama persis.", "error");
+        confirmInput.focus();
+        return;
+    }
+
+    const checks = getPasswordChecks(password);
+
+    if (!checks.every(Boolean)) {
+        showStatus("Password belum memenuhi semua syarat!", "error");
+        updatePasswordStrength();
+        sayRobot("LENGKAPI PASSWORD", "Pastikan semua syarat terpenuhi sampai indikator menjadi hijau.", "warning");
+        passwordInput.focus();
+        return;
+    }
+
+    registerBtn.disabled = true;
+    registerBtn.innerHTML =
+        '<i class="fa-solid fa-spinner fa-spin"></i> MEMPROSES...';
+
+    sayRobot(
+        "MEMERIKSA AKUN",
+        "Sebentar ya, sedang memeriksa apakah username tersedia.",
+        "normal"
+    );
+
+    try {
+        const userRef = ref(db, "users/" + username);
+        const snapshot = await get(userRef);
+
+        if (snapshot.exists()) {
+            showStatus("Username sudah digunakan!", "error");
+            sayRobot("USERNAME SUDAH ADA", "Coba gunakan username lain yang masih tersedia.", "error");
+            resetButton();
+            usernameInput.focus();
+            return;
+        }
+
+        const now = Date.now();
+
+        await set(userRef, {
+            username: username,
+            password: password,
+            role: "guest",
+            banned: false,
+            createdAt: now,
+            expiredAt: now + (2 * 24 * 60 * 60 * 1000)
+        });
+
+        showStatus(
+            "✓ Akun berhasil dibuat! Mengalihkan ke halaman login...",
+            "success"
+        );
+
+        registerBtn.innerHTML =
+            '<i class="fa-solid fa-circle-check"></i> BERHASIL';
+
+        sayRobot(
+            "AKUN BERHASIL DIBUAT!",
+            "Mantap! Akun lu berhasil dibuat. Sekarang lu akan dialihkan ke halaman login.",
+            "happy"
+        );
+
+        usernameInput.value = "";
+        passwordInput.value = "";
+        confirmInput.value = "";
+
+        updatePasswordStrength();
+        checkConfirmPassword();
+
+        showStatus(
+            "✓ Akun berhasil dibuat! Mengalihkan ke halaman login...",
+            "success"
+        );
+
+        sayRobot(
+            "AKUN BERHASIL DIBUAT!",
+            "Pendaftaran berhasil. Lu akan dialihkan ke halaman login.",
+            "happy"
+        );
+
+        setTimeout(() => {
+            window.location.href = "login.html";
+        }, 1500);
+
+    } catch (err) {
+        console.error("Registration error:", err);
+
+        if (
+            err.code === "PERMISSION_DENIED" ||
+            err.code === "permission_denied"
+        ) {
+            showStatus(
+                "Gagal: izin database ditolak. Periksa Firebase Rules.",
+                "error"
+            );
+            sayRobot(
+                "AKSES DATABASE DITOLAK",
+                "Firebase menolak pendaftaran. Periksa aturan database di Firebase Console.",
+                "error"
+            );
+        } else {
+            showStatus(
+                "Pendaftaran gagal. Periksa koneksi dan coba lagi.",
+                "error"
+            );
+            sayRobot(
+                "TERJADI KESALAHAN",
+                "Pendaftaran belum berhasil. Periksa koneksi internet dan coba lagi.",
+                "error"
+            );
+        }
+
+        resetButton();
+    }
+}
+
+/* ENTER KEY */
+document.addEventListener("keydown", event => {
+    if (
+        event.key === "Enter" &&
+        !registerBtn.disabled &&
+        !robot.contains(event.target)
+    ) {
+        register();
+    }
+});
+
+/* INITIAL STATE */
+window.addEventListener("load", () => {
+    updatePasswordStrength();
+});
+
+/*
+CATATAN KEAMANAN:
+Struktur database lama dipertahankan agar kompatibel dengan
+halaman login yang ada. Namun, menyimpan password sebagai teks
+biasa di Realtime Database tidak aman untuk penggunaan nyata.
+Sebaiknya migrasikan pendaftaran/login ke Firebase Authentication
+dan atur Firebase Database Rules agar data pengguna terlindungi.
+*/
+</script>
+
+</body>
+</html>
